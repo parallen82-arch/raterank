@@ -3,90 +3,385 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RateRank</title>
+  <title>RateRank — FX Value Dashboard</title>
   <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --pos: #065f2d;
+      --pos-bg: #dcfce7;
+      --pos-border: #86efac;
+      --neg: #991b1b;
+      --neg-bg: #fee2e2;
+      --neg-border: #fca5a5;
+      --flat: #1f2937;
+      --flat-bg: #f3f4f6;
+      --flat-border: #d1d5db;
+      --accent: #111827;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 1080px;
-      margin: 2rem auto;
-      padding: 0 1rem;
-      color: #111;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 1.5rem 1rem 3rem;
+      line-height: 1.4;
     }
-    h1 { margin-bottom: 0.25rem; }
-    .subtitle { color: #555; font-size: 0.9rem; margin-bottom: 1.25rem; }
+
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.85rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 0.2rem;
+    }
     .controls {
       display: flex;
-      gap: 0.5rem;
       align-items: center;
-      margin-bottom: 1rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
     }
-    button, select {
-      padding: 0.4rem 0.75rem;
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
-    button.active {
+    .controls label {
+      font-size: 0.88rem;
       font-weight: 600;
-      border: 2px solid #111;
+      color: var(--muted);
     }
+    select, input[type="text"] {
+      background: var(--surface);
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    select:focus, input[type="text"]:focus {
+      outline: 2px solid #9ca3af;
+      outline-offset: 1px;
+    }
+
+    /* KPI Summary Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+    }
+    .kpi-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .kpi-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 0.25rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Main Two-Column Dashboard Grid */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.95rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .panel-subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+    .search-input {
+      width: 210px;
+      padding: 0.35rem 0.65rem !important;
+      font-size: 0.85rem !important;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      max-height: 760px;
+      overflow-y: auto;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
-    th, td {
-      padding: 0.6rem 0.65rem;
+    thead th {
+      position: sticky;
+      top: 0;
+      background: #f9fafb;
+      z-index: 2;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      padding: 0.65rem 0.75rem;
       text-align: left;
-      border-bottom: 1px solid #e5e5e5;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid #f0f1f3;
       vertical-align: middle;
     }
-    th { font-weight: 600; }
-    .pos { color: #0b7a3b; font-weight: 600; }
-    .neg { color: #b91c1c; font-weight: 600; }
+    tbody tr:hover {
+      background: #f9fafb;
+    }
+
+    .num { font-variant-numeric: tabular-nums; }
+    .pos { color: var(--pos); font-weight: 700; }
+    .neg { color: var(--neg); font-weight: 700; }
+    .code-cell {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      font-size: 0.86rem;
+    }
+
+    /* Trend Badges */
     .trend-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 2.1rem;
-      height: 1.75rem;
-      padding: 0 0.45rem;
+      min-width: 2rem;
+      height: 1.65rem;
+      padding: 0 0.4rem;
       border-radius: 6px;
       font-weight: 900;
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       line-height: 1;
     }
-    .trend-up {
-      color: #065f2d;
-      background: #dcfce7;
-      border: 1px solid #86efac;
+    .trend-up { color: var(--pos); background: var(--pos-bg); border: 1px solid var(--pos-border); }
+    .trend-down { color: var(--neg); background: var(--neg-bg); border: 1px solid var(--neg-border); }
+    .trend-flat { color: var(--flat); background: var(--flat-bg); border: 1px solid var(--flat-border); }
+
+    /* 1 Year Rank Range Bar */
+    .rank-bar-wrap {
+      min-width: 170px;
+      max-width: 220px;
     }
-    .trend-down {
-      color: #991b1b;
-      background: #fee2e2;
-      border: 1px solid #fca5a5;
+    .rank-track {
+      position: relative;
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      margin: 6px 0 4px;
     }
-    .trend-flat {
-      color: #111111;
-      background: #f3f4f6;
-      border: 1px solid #d1d5db;
+    .rank-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(90deg, #bbf7d0 0%, #f3f4f6 50%, #fecaca 100%);
+      border-radius: 999px;
     }
-    .code-cell { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
-    .notice { color: #555; padding: 1rem 0; line-height: 1.5; }
+    .rank-avg-tick {
+      position: absolute;
+      top: -3px;
+      width: 2px;
+      height: 14px;
+      background: #374151;
+      transform: translateX(-50%);
+      border-radius: 1px;
+    }
+    .rank-curr-dot {
+      position: absolute;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+    .rank-curr-dot.good { background: #065f2d; }
+    .rank-curr-dot.mid { background: #374151; }
+    .rank-curr-dot.bad { background: #991b1b; }
+    .rank-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      gap: 0.35rem;
+    }
+
+    .legend {
+      display: flex;
+      gap: 0.9rem;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      padding: 0.55rem 1.1rem;
+      border-top: 1px solid var(--border);
+      background: #fafafa;
+      flex-wrap: wrap;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .legend-tick {
+      display: inline-block;
+      width: 2px;
+      height: 10px;
+      background: #374151;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .notice { color: var(--muted); padding: 1.5rem 1.1rem; }
+
+    @media (max-width: 1040px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dashboard-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <h1>RateRank</h1>
-  <div class="subtitle" id="meta">Loading data…</div>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <h1>RateRank</h1>
+        <div class="subtitle" id="meta">Loading data…</div>
+      </div>
+      <div class="controls">
+        <label for="baseSelect">Home currency</label>
+        <select id="baseSelect"></select>
+      </div>
+    </header>
 
-  <div class="controls">
-    <label for="baseSelect">Home currency:</label>
-    <select id="baseSelect"></select>
-    <button id="btnDest" class="active">Destination Rankings</button>
-    <button id="btnBoard">Currency Leaderboard</button>
+    <section class="kpi-grid" id="kpiGrid">
+      <div class="kpi-card">
+        <div class="kpi-label">Best Value Destination</div>
+        <div class="kpi-value" id="kpiBest">—</div>
+        <div class="kpi-sub" id="kpiBestSub">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Weakest Value Destination</div>
+        <div class="kpi-value" id="kpiWorst">—</div>
+        <div class="kpi-sub" id="kpiWorstSub">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Average Pair Score</div>
+        <div class="kpi-value" id="kpiAvg">—</div>
+        <div class="kpi-sub" id="kpiAvgSub">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Momentum Split (50/200d)</div>
+        <div class="kpi-value" id="kpiTrend">—</div>
+        <div class="kpi-sub" id="kpiTrendSub">—</div>
+      </div>
+    </section>
+
+    <main class="dashboard-grid">
+      <!-- Destination Rankings Panel -->
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Destination Rankings</h2>
+            <div class="panel-subtitle" id="destSubtitle">Purchasing power &amp; momentum from your home currency</div>
+          </div>
+          <input
+            type="text"
+            id="destFilter"
+            class="search-input"
+            placeholder="Filter country or code…"
+            aria-label="Filter destination rankings"
+          />
+        </div>
+        <div class="table-scroll" id="destWrap"></div>
+        <div class="legend">
+          <span><strong>1 Year Rank bar:</strong> Best (left) &rarr; Worst (right)</span>
+          <span><span class="legend-dot" style="background:#065f2d;"></span>Current rank</span>
+          <span><span class="legend-tick"></span>1Y Average</span>
+        </div>
+      </section>
+
+      <!-- Global Currency Leaderboard Panel -->
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Currency Leaderboard</h2>
+            <div class="panel-subtitle">Global average strength &amp; consensus trend</div>
+          </div>
+        </div>
+        <div class="table-scroll" id="boardWrap"></div>
+        <div class="legend">
+          <span>Trend derived from consensus 50/200d momentum across pairs</span>
+        </div>
+      </section>
+    </main>
   </div>
-
-  <div id="tableWrap"></div>
 
   <script>
     const COUNTRY_NAMES = {
@@ -133,13 +428,12 @@
     };
 
     let DATA = null;
-    let MODE = "dest";
+    let LEADERBOARD_TRENDS = {};
 
     function formatDate(raw) {
       if (!raw) return "unknown date";
-      const s = String(raw);
-      const match = s.match(/^(\d{4}-\d{2}-\d{2})/);
-      return match ? match[1] : s;
+      const match = String(raw).match(/^(\d{4}-\d{2}-\d{2})/);
+      return match ? match[1] : String(raw);
     }
 
     function formatSpot(val) {
@@ -155,13 +449,13 @@
     function formatScore(val) {
       if (val === undefined || val === null || val === "") return "—";
       const num = Number(val);
-      return Number.isNaN(num) ? String(val) : num;
+      return Number.isNaN(num) ? String(val) : num.toFixed(2).replace(/\.00$/, "");
     }
 
     function formatTrend(tag) {
       const t = String(tag || "").toUpperCase();
-      if (t === "UP") return `<span class="trend-badge trend-up" title="UP">&#8593;</span>`;
-      if (t === "DOWN") return `<span class="trend-badge trend-down" title="DOWN">&#8595;</span>`;
+      if (t === "UP") return `<span class="trend-badge trend-up" title="UP (50d above 200d)">&#8593;</span>`;
+      if (t === "DOWN") return `<span class="trend-badge trend-down" title="DOWN (50d below 200d)">&#8595;</span>`;
       return `<span class="trend-badge trend-flat" title="FLAT">&#8594;</span>`;
     }
 
@@ -170,47 +464,6 @@
         if (obj[k] !== undefined && obj[k] !== null && obj[k] !== "") return obj[k];
       }
       return undefined;
-    }
-
-    function formatRankStats(r) {
-      const direct = pickFirst(r, [
-        "rank_stats", "rank365", "rank_365", "rank_365d", "rank365d",
-        "rank_range", "history_365d", "stats_365d"
-      ]);
-
-      if (direct && typeof direct === "object") {
-        const best = pickFirst(direct, [
-          "best_365d", "best", "min", "best_rank", "rank_best", "low"
-        ]);
-        const worst = pickFirst(direct, [
-          "worst_365d", "worst", "max", "worst_rank", "rank_worst", "high"
-        ]);
-        const avg = pickFirst(direct, [
-          "mean_365d", "avg_365d", "avg", "mean", "avg_rank", "rank_avg"
-        ]);
-        if (best !== undefined && worst !== undefined) {
-          return avg !== undefined ? `${best} / ${worst} (avg ${avg})` : `${best} / ${worst}`;
-        }
-        const pairs = Object.entries(direct).map(([k, v]) => `${k}: ${v}`);
-        return pairs.length ? pairs.join(", ") : "—";
-      }
-
-      if (direct !== undefined) return String(direct);
-
-      const best = pickFirst(r, [
-        "best_365d", "best_rank_365d", "rank_best", "best", "min_rank_365d"
-      ]);
-      const worst = pickFirst(r, [
-        "worst_365d", "worst_rank_365d", "rank_worst", "worst", "max_rank_365d"
-      ]);
-      const avg = pickFirst(r, [
-        "mean_365d", "avg_rank_365d", "rank_avg_365d", "avg_rank", "rank_avg"
-      ]);
-
-      if (best !== undefined && worst !== undefined) {
-        return avg !== undefined ? `${best} / ${worst} (avg ${avg})` : `${best} / ${worst}`;
-      }
-      return "—";
     }
 
     function getName(code) {
@@ -227,15 +480,8 @@
 
     function getRankingsMap(data) {
       const candidates = [
-        data.rankings,
-        data.by_base,
-        data.destinations,
-        data.bases,
-        data.scores_by_base,
-        data.matrix,
-        data.pairs,
-        data.by_home,
-        data.data
+        data.rankings, data.by_base, data.destinations, data.bases,
+        data.scores_by_base, data.matrix, data.pairs, data.by_home, data.data
       ];
       for (const c of candidates) {
         if (c && typeof c === "object" && !Array.isArray(c) && Object.keys(c).length > 0) {
@@ -256,100 +502,208 @@
       return [];
     }
 
-    function render() {
-      if (!DATA) return;
-      const base = document.getElementById("baseSelect").value;
-      const wrap = document.getElementById("tableWrap");
-      const rankingsMap = getRankingsMap(DATA);
+    // Compute consensus trend per currency across all pairs in the rankings matrix
+    function computeLeaderboardTrends(rankingsMap) {
+      const counts = {};
+      Object.values(rankingsMap).forEach((entry) => {
+        normalizeRows(entry).forEach((r) => {
+          const code = getCode(r);
+          if (!code) return;
+          if (!counts[code]) counts[code] = { sum: 0, n: 0 };
+          const t = String(r.momentum ?? r.trend ?? r.direction ?? "").toUpperCase();
+          if (t === "UP") counts[code].sum += 1;
+          else if (t === "DOWN") counts[code].sum -= 1;
+          counts[code].n += 1;
+        });
+      });
+      const result = {};
+      Object.entries(counts).forEach(([code, { sum, n }]) => {
+        if (!n) result[code] = "FLAT";
+        else if (sum / n > 0.15) result[code] = "UP";
+        else if (sum / n < -0.15) result[code] = "DOWN";
+        else result[code] = "FLAT";
+      });
+      return result;
+    }
 
-      if (MODE === "dest") {
-        const rows = normalizeRows(rankingsMap[base]);
-        if (!rows.length) {
-          const topKeys = Object.keys(DATA).join(", ");
-          wrap.innerHTML = `
-            <div class="notice">
-              No destination rankings available for ${base || "this currency"}.<br/>
-              Top-level keys in <code>scores.json</code>: <code>${topKeys || "none"}</code>
-            </div>
-          `;
-          return;
-        }
-        let html = `
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Destination</th>
-                <th>Code</th>
-                <th>Spot (${base}&rarr;)</th>
-                <th>Score</th>
-                <th>Trend</th>
-                <th>365d Rank (Best/Worst)</th>
-              </tr>
-            </thead>
-            <tbody>
-        `;
-        rows.forEach((r, i) => {
-          const code = getCode(r);
-          const score = formatScore(r.score ?? r.avg_score ?? 0);
-          const scoreClass = Number(score) >= 0 ? "pos" : "neg";
-          const spot = r.spot ?? r.rate ?? r.fx_rate;
-          const trend = r.momentum ?? r.trend ?? r.direction;
-          html += `
-            <tr>
-              <td>${i + 1}</td>
-              <td>${getName(code)}</td>
-              <td class="code-cell">${code || "—"}</td>
-              <td>${formatSpot(spot)}</td>
-              <td class="${scoreClass}">${score}</td>
-              <td>${formatTrend(trend)}</td>
-              <td>${formatRankStats(r)}</td>
-            </tr>
-          `;
-        });
-        html += `</tbody></table>`;
-        wrap.innerHTML = html;
-      } else {
-        const rows = normalizeRows(DATA.leaderboard);
-        if (!rows.length) {
-          wrap.innerHTML = `<div class="notice">No leaderboard data available.</div>`;
-          return;
-        }
-        let html = `
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Country / Bloc</th>
-                <th>Code</th>
-                <th>Avg Score</th>
-              </tr>
-            </thead>
-            <tbody>
-        `;
-        rows.forEach((r, i) => {
-          const code = getCode(r);
-          const avg = formatScore(getAvgScore(r));
-          const scoreClass = Number(avg) >= 0 ? "pos" : "neg";
-          html += `
-            <tr>
-              <td>${i + 1}</td>
-              <td>${getName(code)}</td>
-              <td class="code-cell">${code || "—"}</td>
-              <td class="${scoreClass}">${avg}</td>
-            </tr>
-          `;
-        });
-        html += `</tbody></table>`;
-        wrap.innerHTML = html;
+    function renderRankBar(r, currentRank) {
+      const direct = pickFirst(r, [
+        "rank_stats", "rank365", "rank_365", "rank_365d", "rank365d",
+        "rank_range", "history_365d", "stats_365d"
+      ]);
+      const source = direct && typeof direct === "object" ? direct : r;
+      const best = Number(pickFirst(source, ["best_365d", "best", "min", "best_rank", "rank_best", "low"]));
+      const worst = Number(pickFirst(source, ["worst_365d", "worst", "max", "worst_rank", "rank_worst", "high"]));
+      const avg = Number(pickFirst(source, ["mean_365d", "avg_365d", "avg", "mean", "avg_rank", "rank_avg"]));
+
+      if (Number.isNaN(best) || Number.isNaN(worst) || worst <= best) {
+        return `<span class="muted">—</span>`;
       }
+
+      const span = worst - best;
+      const clampPct = (v) => Math.max(0, Math.min(100, ((v - best) / span) * 100));
+      const currPct = clampPct(currentRank);
+      const avgPct = !Number.isNaN(avg) ? clampPct(avg) : null;
+
+      let dotClass = "mid";
+      if (currPct <= 33) dotClass = "good";
+      else if (currPct >= 67) dotClass = "bad";
+
+      const title = `Current: #${currentRank} | Best: #${best} | Worst: #${worst}` +
+        (!Number.isNaN(avg) ? ` | 1Y Avg: ${avg}` : "");
+
+      return `
+        <div class="rank-bar-wrap" title="${title}">
+          <div class="rank-track">
+            <div class="rank-fill"></div>
+            ${avgPct !== null ? `<div class="rank-avg-tick" style="left:${avgPct}%;"></div>` : ""}
+            <div class="rank-curr-dot ${dotClass}" style="left:${currPct}%;"></div>
+          </div>
+          <div class="rank-meta">
+            <span>Best ${best}</span>
+            <span>${!Number.isNaN(avg) ? `Avg ${avg}` : ""}</span>
+            <span>Worst ${worst}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderKPIs(rows, base) {
+      if (!rows.length) return;
+      const best = rows[0];
+      const worst = rows[rows.length - 1];
+      const bestCode = getCode(best);
+      const worstCode = getCode(worst);
+
+      document.getElementById("kpiBest").textContent = `${getName(bestCode)} (${bestCode})`;
+      document.getElementById("kpiBestSub").textContent = `Score ${formatScore(best.score ?? 0)} vs ${base}`;
+
+      document.getElementById("kpiWorst").textContent = `${getName(worstCode)} (${worstCode})`;
+      document.getElementById("kpiWorstSub").textContent = `Score ${formatScore(worst.score ?? 0)} vs ${base}`;
+
+      const avg = rows.reduce((acc, r) => acc + Number(r.score ?? 0), 0) / rows.length;
+      const avgEl = document.getElementById("kpiAvg");
+      avgEl.textContent = formatScore(avg);
+      avgEl.className = `kpi-value ${avg >= 0 ? "pos" : "neg"}`;
+      document.getElementById("kpiAvgSub").textContent = `Across ${rows.length} destination currencies`;
+
+      let up = 0, flat = 0, down = 0;
+      rows.forEach((r) => {
+        const t = String(r.momentum ?? r.trend ?? r.direction ?? "").toUpperCase();
+        if (t === "UP") up++;
+        else if (t === "DOWN") down++;
+        else flat++;
+      });
+      document.getElementById("kpiTrend").textContent = `${up} ↑  ·  ${flat} →  ·  ${down} ↓`;
+      document.getElementById("kpiTrendSub").textContent = `Positive / Neutral / Negative trend`;
+    }
+
+    function renderDestinations() {
+      const base = document.getElementById("baseSelect").value;
+      const query = document.getElementById("destFilter").value.trim().toLowerCase();
+      const wrap = document.getElementById("destWrap");
+      const rankingsMap = getRankingsMap(DATA);
+      const allRows = normalizeRows(rankingsMap[base]);
+
+      document.getElementById("destSubtitle").textContent =
+        `Purchasing power & momentum from ${base} (${getName(base)})`;
+
+      renderKPIs(allRows, base);
+
+      const filtered = allRows
+        .map((r, idx) => ({ r, rank: idx + 1 }))
+        .filter(({ r }) => {
+          if (!query) return true;
+          const code = getCode(r).toLowerCase();
+          const name = getName(getCode(r)).toLowerCase();
+          return code.includes(query) || name.includes(query);
+        });
+
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="notice">No matching destinations found.</div>`;
+        return;
+      }
+
+      let html = `
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Destination</th>
+              <th>Code</th>
+              <th>Spot (${base}&rarr;)</th>
+              <th>Score</th>
+              <th>Trend</th>
+              <th>1 Year Rank</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+      filtered.forEach(({ r, rank }) => {
+        const code = getCode(r);
+        const score = Number(r.score ?? r.avg_score ?? 0);
+        const scoreClass = score >= 0 ? "pos" : "neg";
+        const spot = r.spot ?? r.rate ?? r.fx_rate;
+        const trend = r.momentum ?? r.trend ?? r.direction;
+        html += `
+          <tr>
+            <td class="num">${rank}</td>
+            <td>${getName(code)}</td>
+            <td class="code-cell">${code || "—"}</td>
+            <td class="num">${formatSpot(spot)}</td>
+            <td class="num ${scoreClass}">${formatScore(score)}</td>
+            <td>${formatTrend(trend)}</td>
+            <td>${renderRankBar(r, rank)}</td>
+          </tr>
+        `;
+      });
+      html += `</tbody></table>`;
+      wrap.innerHTML = html;
+    }
+
+    function renderLeaderboard() {
+      const wrap = document.getElementById("boardWrap");
+      const rows = normalizeRows(DATA.leaderboard);
+      if (!rows.length) {
+        wrap.innerHTML = `<div class="notice">No leaderboard data available.</div>`;
+        return;
+      }
+
+      let html = `
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Country / Bloc</th>
+              <th>Code</th>
+              <th>Avg Score</th>
+              <th>Trend</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+      rows.forEach((r, i) => {
+        const code = getCode(r);
+        const avg = Number(getAvgScore(r));
+        const scoreClass = avg >= 0 ? "pos" : "neg";
+        const trend = r.momentum ?? r.trend ?? r.direction ?? LEADERBOARD_TRENDS[code] ?? "FLAT";
+        html += `
+          <tr>
+            <td class="num">${i + 1}</td>
+            <td>${getName(code)}</td>
+            <td class="code-cell">${code || "—"}</td>
+            <td class="num ${scoreClass}">${formatScore(avg)}</td>
+            <td>${formatTrend(trend)}</td>
+          </tr>
+        `;
+      });
+      html += `</tbody></table>`;
+      wrap.innerHTML = html;
     }
 
     async function init() {
       const res = await fetch("/data/scores.json", { cache: "no-store" });
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status}`);
-      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       DATA = await res.json();
 
       const asOf = formatDate(DATA.as_of || DATA.date || DATA.generated_at);
@@ -357,37 +711,29 @@
         `Data through ${asOf} · Frankfurter API v2 (Blended Central Bank & Official Reference Rates)`;
 
       const rankingsMap = getRankingsMap(DATA);
+      LEADERBOARD_TRENDS = computeLeaderboardTrends(rankingsMap);
+
       const select = document.getElementById("baseSelect");
       const bases = Object.keys(rankingsMap).sort();
       bases.forEach((code) => {
         const opt = document.createElement("option");
         opt.value = code;
-        opt.textContent = code;
+        opt.textContent = `${code} — ${getName(code)}`;
         if (code === "GBP") opt.selected = true;
         select.appendChild(opt);
       });
 
-      select.addEventListener("change", render);
-      document.getElementById("btnDest").addEventListener("click", () => {
-        MODE = "dest";
-        document.getElementById("btnDest").classList.add("active");
-        document.getElementById("btnBoard").classList.remove("active");
-        render();
-      });
-      document.getElementById("btnBoard").addEventListener("click", () => {
-        MODE = "board";
-        document.getElementById("btnBoard").classList.add("active");
-        document.getElementById("btnDest").classList.remove("active");
-        render();
-      });
+      select.addEventListener("change", renderDestinations);
+      document.getElementById("destFilter").addEventListener("input", renderDestinations);
 
-      render();
+      renderDestinations();
+      renderLeaderboard();
     }
 
     init().catch((err) => {
       document.getElementById("meta").textContent = "scores.json not generated yet.";
-      document.getElementById("tableWrap").innerHTML =
-        `<div class="notice">Could not load /data/scores.json (${err.message}). Check GitHub Actions and try refreshing.</div>`;
+      document.getElementById("destWrap").innerHTML =
+        `<div class="notice">Could not load /data/scores.json (${err.message}).</div>`;
     });
   </script>
 </body>
