@@ -27,7 +27,7 @@ CURRENCY_ALLOWLIST = [
 
 # Currency-bloc metadata for UI grouping (prevents duplicate Eurozone rows)
 CURRENCY_BLOCS: Dict[str, str] = {
-    "EUR": "Eurozone (20 countries)",
+    "EUR": "Eurozone, 20 countries",
 }
 
 
