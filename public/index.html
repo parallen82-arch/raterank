@@ -165,25 +165,42 @@
       return `<span class="trend-badge trend-flat" title="FLAT">&#8594;</span>`;
     }
 
+    function pickFirst(obj, keys) {
+      for (const k of keys) {
+        if (obj[k] !== undefined && obj[k] !== null && obj[k] !== "") return obj[k];
+      }
+      return undefined;
+    }
+
     function formatRankStats(r) {
-      const direct =
-        r.rank_stats ?? r.rank365 ?? r.rank_365 ?? r.rank_365d ?? r.rank365d ??
-        r.rank_range ?? r.history_365d ?? r.stats_365d;
+      const direct = pickFirst(r, [
+        "rank_stats", "rank365", "rank_365", "rank_365d", "rank365d",
+        "rank_range", "history_365d", "stats_365d"
+      ]);
+
       if (direct && typeof direct === "object") {
-        const best = direct.best ?? direct.min ?? direct.best_rank;
-        const worst = direct.worst ?? direct.max ?? direct.worst_rank;
-        const avg = direct.avg ?? direct.mean ?? direct.avg_rank;
+        const best = pickFirst(direct, ["best", "min", "best_rank", "rank_best", "low"]);
+        const worst = pickFirst(direct, ["worst", "max", "worst_rank", "rank_worst", "high"]);
+        const avg = pickFirst(direct, ["avg", "mean", "avg_rank", "rank_avg"]);
         if (best !== undefined && worst !== undefined) {
           return avg !== undefined ? `${best} / ${worst} (avg ${avg})` : `${best} / ${worst}`;
         }
-      }
-      if (direct !== undefined && direct !== null && direct !== "") {
-        return String(direct);
+        const pairs = Object.entries(direct).map(([k, v]) => `${k}: ${v}`);
+        return pairs.length ? pairs.join(", ") : "—";
       }
 
-      const best = r.best_365d ?? r.best_rank_365d ?? r.rank_best ?? r.best ?? r.min_rank_365d;
-      const worst = r.worst_365d ?? r.worst_rank_365d ?? r.rank_worst ?? r.worst ?? r.max_rank_365d;
-      const avg = r.avg_rank_365d ?? r.rank_avg_365d ?? r.avg_rank ?? r.rank_avg;
+      if (direct !== undefined) return String(direct);
+
+      const best = pickFirst(r, [
+        "best_365d", "best_rank_365d", "rank_best", "best", "min_rank_365d"
+      ]);
+      const worst = pickFirst(r, [
+        "worst_365d", "worst_rank_365d", "rank_worst", "worst", "max_rank_365d"
+      ]);
+      const avg = pickFirst(r, [
+        "avg_rank_365d", "rank_avg_365d", "avg_rank", "rank_avg"
+      ]);
+
       if (best !== undefined && worst !== undefined) {
         return avg !== undefined ? `${best} / ${worst} (avg ${avg})` : `${best} / ${worst}`;
       }
