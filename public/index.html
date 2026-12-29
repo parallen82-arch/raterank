@@ -47,7 +47,7 @@
     .trend-down { color: #b91c1c; font-weight: 700; font-size: 1.15rem; }
     .trend-flat { color: #111111; font-weight: 700; font-size: 1.15rem; }
     .code-cell { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
-    .notice { color: #555; padding: 1rem 0; }
+    .notice { color: #555; padding: 1rem 0; line-height: 1.5; }
   </style>
 </head>
 <body>
@@ -110,6 +110,13 @@
     let DATA = null;
     let MODE = "dest";
 
+    function formatDate(raw) {
+      if (!raw) return "unknown date";
+      const s = String(raw);
+      const match = s.match(/^(\d{4}-\d{2}-\d{2})/);
+      return match ? match[1] : s;
+    }
+
     function formatSpot(val) {
       if (val === undefined || val === null || val === "") return "—";
       const num = Number(val);
@@ -146,7 +153,34 @@
     }
 
     function getRankingsMap(data) {
-      return data.rankings || data.by_base || data.destinations || data.bases || {};
+      const candidates = [
+        data.rankings,
+        data.by_base,
+        data.destinations,
+        data.bases,
+        data.scores_by_base,
+        data.matrix,
+        data.pairs,
+        data.by_home,
+        data.data
+      ];
+      for (const c of candidates) {
+        if (c && typeof c === "object" && !Array.isArray(c) && Object.keys(c).length > 0) {
+          return c;
+        }
+      }
+      return {};
+    }
+
+    function normalizeRows(entry) {
+      if (Array.isArray(entry)) return entry;
+      if (entry && typeof entry === "object") {
+        return Object.entries(entry).map(([code, val]) => ({
+          code,
+          ...(typeof val === "object" && val !== null ? val : { score: val })
+        }));
+      }
+      return [];
     }
 
     function render() {
@@ -156,9 +190,15 @@
       const rankingsMap = getRankingsMap(DATA);
 
       if (MODE === "dest") {
-        const rows = rankingsMap[base] || [];
+        const rows = normalizeRows(rankingsMap[base]);
         if (!rows.length) {
-          wrap.innerHTML = `<div class="notice">No destination rankings available for ${base || "this currency"}.</div>`;
+          const topKeys = Object.keys(DATA).join(", ");
+          wrap.innerHTML = `
+            <div class="notice">
+              No destination rankings available for ${base || "this currency"}.<br/>
+              Top-level keys in <code>scores.json</code>: <code>${topKeys || "none"}</code>
+            </div>
+          `;
           return;
         }
         let html = `
@@ -198,7 +238,7 @@
         html += `</tbody></table>`;
         wrap.innerHTML = html;
       } else {
-        const rows = DATA.leaderboard || [];
+        const rows = normalizeRows(DATA.leaderboard);
         if (!rows.length) {
           wrap.innerHTML = `<div class="notice">No leaderboard data available.</div>`;
           return;
@@ -240,7 +280,7 @@
       }
       DATA = await res.json();
 
-      const asOf = DATA.as_of || DATA.date || DATA.generated_at || "unknown date";
+      const asOf = formatDate(DATA.as_of || DATA.date || DATA.generated_at);
       document.getElementById("meta").textContent =
         `Data through ${asOf} · Frankfurter API v2 (Blended Central Bank & Official Reference Rates)`;
 
