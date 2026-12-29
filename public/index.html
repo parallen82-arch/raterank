@@ -47,6 +47,7 @@
     .trend-down { color: #b91c1c; font-weight: 700; font-size: 1.15rem; }
     .trend-flat { color: #111111; font-weight: 700; font-size: 1.15rem; }
     .code-cell { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
+    .notice { color: #555; padding: 1rem 0; }
   </style>
 </head>
 <body>
@@ -110,12 +111,19 @@
     let MODE = "dest";
 
     function formatSpot(val) {
+      if (val === undefined || val === null || val === "") return "—";
       const num = Number(val);
-      if (Number.isNaN(num)) return val;
+      if (Number.isNaN(num)) return String(val);
       return num.toLocaleString("en-GB", {
         minimumFractionDigits: 4,
         maximumFractionDigits: 4
       });
+    }
+
+    function formatScore(val) {
+      if (val === undefined || val === null || val === "") return "—";
+      const num = Number(val);
+      return Number.isNaN(num) ? String(val) : num;
     }
 
     function formatTrend(tag) {
@@ -126,16 +134,33 @@
     }
 
     function getName(code) {
-      return COUNTRY_NAMES[code] || code;
+      return COUNTRY_NAMES[code] || code || "—";
+    }
+
+    function getCode(r) {
+      return r.code || r.currency || r.ccy || r.symbol || r.destination || "";
+    }
+
+    function getAvgScore(r) {
+      return r.avg_score ?? r.score ?? r.avgScore ?? 0;
+    }
+
+    function getRankingsMap(data) {
+      return data.rankings || data.by_base || data.destinations || data.bases || {};
     }
 
     function render() {
       if (!DATA) return;
       const base = document.getElementById("baseSelect").value;
       const wrap = document.getElementById("tableWrap");
+      const rankingsMap = getRankingsMap(DATA);
 
       if (MODE === "dest") {
-        const rows = (DATA.rankings && DATA.rankings[base]) || [];
+        const rows = rankingsMap[base] || [];
+        if (!rows.length) {
+          wrap.innerHTML = `<div class="notice">No destination rankings available for ${base || "this currency"}.</div>`;
+          return;
+        }
         let html = `
           <table>
             <thead>
@@ -152,16 +177,21 @@
             <tbody>
         `;
         rows.forEach((r, i) => {
-          const scoreClass = r.score >= 0 ? "pos" : "neg";
+          const code = getCode(r);
+          const score = formatScore(r.score ?? r.avg_score ?? 0);
+          const scoreClass = Number(score) >= 0 ? "pos" : "neg";
+          const spot = r.spot ?? r.rate ?? r.fx_rate;
+          const trend = r.momentum ?? r.trend ?? r.direction;
+          const rankStats = r.rank_stats ?? r.rank365 ?? "—";
           html += `
             <tr>
               <td>${i + 1}</td>
-              <td>${getName(r.code)}</td>
-              <td class="code-cell">${r.code}</td>
-              <td>${formatSpot(r.spot)}</td>
-              <td class="${scoreClass}">${r.score}</td>
-              <td>${formatTrend(r.momentum)}</td>
-              <td>${r.rank_stats || "—"}</td>
+              <td>${getName(code)}</td>
+              <td class="code-cell">${code || "—"}</td>
+              <td>${formatSpot(spot)}</td>
+              <td class="${scoreClass}">${score}</td>
+              <td>${formatTrend(trend)}</td>
+              <td>${rankStats}</td>
             </tr>
           `;
         });
@@ -169,6 +199,10 @@
         wrap.innerHTML = html;
       } else {
         const rows = DATA.leaderboard || [];
+        if (!rows.length) {
+          wrap.innerHTML = `<div class="notice">No leaderboard data available.</div>`;
+          return;
+        }
         let html = `
           <table>
             <thead>
@@ -182,13 +216,15 @@
             <tbody>
         `;
         rows.forEach((r, i) => {
-          const scoreClass = r.avg_score >= 0 ? "pos" : "neg";
+          const code = getCode(r);
+          const avg = formatScore(getAvgScore(r));
+          const scoreClass = Number(avg) >= 0 ? "pos" : "neg";
           html += `
             <tr>
               <td>${i + 1}</td>
-              <td>${getName(r.code)}</td>
-              <td class="code-cell">${r.code}</td>
-              <td class="${scoreClass}">${r.avg_score}</td>
+              <td>${getName(code)}</td>
+              <td class="code-cell">${code || "—"}</td>
+              <td class="${scoreClass}">${avg}</td>
             </tr>
           `;
         });
@@ -198,13 +234,19 @@
     }
 
     async function init() {
-      const res = await fetch("/data/scores.json");
+      const res = await fetch("/data/scores.json", { cache: "no-store" });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
       DATA = await res.json();
-      document.getElementById("meta").textContent =
-        `Data through ${DATA.as_of} · Frankfurter API v2 (Blended Central Bank & Official Reference Rates)`;
 
+      const asOf = DATA.as_of || DATA.date || DATA.generated_at || "unknown date";
+      document.getElementById("meta").textContent =
+        `Data through ${asOf} · Frankfurter API v2 (Blended Central Bank & Official Reference Rates)`;
+
+      const rankingsMap = getRankingsMap(DATA);
       const select = document.getElementById("baseSelect");
-      const bases = Object.keys(DATA.rankings || {}).sort();
+      const bases = Object.keys(rankingsMap).sort();
       bases.forEach((code) => {
         const opt = document.createElement("option");
         opt.value = code;
@@ -230,8 +272,10 @@
       render();
     }
 
-    init().catch(() => {
+    init().catch((err) => {
       document.getElementById("meta").textContent = "scores.json not generated yet.";
+      document.getElementById("tableWrap").innerHTML =
+        `<div class="notice">Could not load /data/scores.json (${err.message}). Check GitHub Actions and try refreshing.</div>`;
     });
   </script>
 </body>
