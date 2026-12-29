@@ -17,17 +17,34 @@ LOOKBACK_WEEKS = [52, 104, 156, 208, 260]
 MIN_SIGMA_FLOOR = 0.005  # Prevents division-by-zero on pegged currencies
 TREND_BAND = 0.025       # +/- 2.5% neutral band for 50d vs 200d MA
 
-# Curated liquid currencies (keeps exotic/crypto/quarantined codes off v1 board)
+# All active fiat currencies supported by Frankfurter API v2
+# (excludes crypto/metals so only country/bloc currencies appear on the board)
 CURRENCY_ALLOWLIST = [
-    "GBP", "EUR", "USD", "JPY", "CHF", "CAD", "AUD", "NZD", "SEK", "NOK",
-    "DKK", "PLN", "CZK", "HUF", "RON", "BGN", "ISK", "TRY", "MXN", "BRL",
-    "ZAR", "INR", "SGD", "HKD", "KRW", "THB", "MYR", "IDR", "PHP", "CNY",
-    "ILS",
+    "AED", "AFN", "ALL", "AMD", "ANG", "AOA", "ARS", "AUD", "AWG", "AZN",
+    "BAM", "BBD", "BDT", "BGN", "BHD", "BIF", "BMD", "BND", "BOB", "BRL",
+    "BSD", "BTN", "BWP", "BYN", "BZD", "CAD", "CDF", "CHF", "CLP", "CNY",
+    "COP", "CRC", "CUP", "CVE", "CZK", "DJF", "DKK", "DOP", "DZD", "EGP",
+    "ERN", "ETB", "EUR", "FJD", "FKP", "GBP", "GEL", "GHS", "GIP", "GMD",
+    "GNF", "GTQ", "GYD", "HKD", "HNL", "HTG", "HUF", "IDR", "ILS", "INR",
+    "IQD", "IRR", "ISK", "JMD", "JOD", "JPY", "KES", "KGS", "KHR", "KMF",
+    "KPW", "KRW", "KWD", "KYD", "KZT", "LAK", "LBP", "LKR", "LRD", "LSL",
+    "LYD", "MAD", "MDL", "MGA", "MKD", "MMK", "MNT", "MOP", "MRU", "MUR",
+    "MVR", "MWK", "MXN", "MYR", "MZN", "NAD", "NGN", "NIO", "NOK", "NPR",
+    "NZD", "OMR", "PAB", "PEN", "PGK", "PHP", "PKR", "PLN", "PYG", "QAR",
+    "RON", "RSD", "RUB", "RWF", "SAR", "SBD", "SCR", "SDG", "SEK", "SGD",
+    "SHP", "SLE", "SOS", "SRD", "SSP", "STN", "SYP", "SZL", "THB", "TJS",
+    "TMT", "TND", "TOP", "TRY", "TTD", "TWD", "TZS", "UAH", "UGX", "USD",
+    "UYU", "UZS", "VES", "VND", "VUV", "WST", "XAF", "XCD", "XOF", "XPF",
+    "YER", "ZAR", "ZMW", "ZWG",
 ]
 
-# Currency-bloc metadata for UI grouping (prevents duplicate Eurozone rows)
+# Currency-bloc metadata for UI grouping (prevents duplicate country rows)
 CURRENCY_BLOCS: Dict[str, str] = {
     "EUR": "Eurozone, 20 countries",
+    "XAF": "Central African CFA, 6 countries",
+    "XCD": "East Caribbean, 8 territories",
+    "XOF": "West African CFA, 8 countries",
+    "XPF": "CFP Franc, 3 territories",
 }
 
 
