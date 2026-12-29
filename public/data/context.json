@@ -1,0 +1,45 @@
+{
+  "ppp_anchor": "USD",
+  "ppp_as_of": "2026-07",
+  "ppp_source": "Big Mac Index / PPP Reference Anchor (non-EOD)",
+  "currencies": {
+    "GBP": { "ppp_gap_pct_vs_usd": -6, "regime": "floating", "data_tier": "blended_ref", "carry_note": "Mid-tier policy rate", "seasonality_note": "Peak UK outbound Jul-Aug & Dec" },
+    "EUR": { "ppp_gap_pct_vs_usd": -4, "regime": "floating", "data_tier": "blended_ref", "carry_note": "Moderate yield", "seasonality_note": "Peak Med travel Jun-Sep" },
+    "USD": { "ppp_gap_pct_vs_usd": 0, "regime": "floating", "data_tier": "blended_ref", "carry_note": "Benchmark funding rate", "seasonality_note": "Year-round demand" },
+    "RON": { "ppp_gap_pct_vs_usd": -38, "regime": "managed", "data_tier": "blended_ref", "carry_note": "Elevated local yield", "seasonality_note": "Shoulder May-Jun & Sep" },
+    "PLN": { "ppp_gap_pct_vs_usd": -34, "regime": "floating", "data_tier": "blended_ref", "carry_note": "Higher CEE yield", "seasonality_note": "City breaks spring/autumn" },
+    "DKK": { "ppp_gap_pct_vs_usd": 14, "regime": "peg", "data_tier": "blended_ref", "carry_note": "ERM II EUR peg", "seasonality_note": "Summer Nordic peak" },
+    "NZD": { "ppp_gap_pct_vs_usd": -10, "regime": "floating", "data_tier": "blended_ref", "carry_note": "Cyclical commodity FX", "seasonality_note": "Southern summer Dec-Feb" },
+    "MAD": { "ppp_gap_pct_vs_usd": -52, "regime": "managed", "data_tier": "secondary_lagged", "carry_note": "Basket-managed FX", "seasonality_note": "Oct-Apr mild season" },
+    "UGX": { "ppp_gap_pct_vs_usd": -61, "regime": "managed", "data_tier": "secondary_lagged", "carry_note": "High nominal carry / wide spread", "seasonality_note": "Dry windows Jun-Sep & Dec-Feb" },
+    "IQD": { "ppp_gap_pct_vs_usd": -45, "regime": "controls", "data_tier": "secondary_lagged", "carry_note": "Official band / liquidity friction", "seasonality_note": "Check advisory & cash limits" },
+    "IRR": { "ppp_gap_pct_vs_usd": -70, "regime": "controls", "data_tier": "secondary_lagged", "carry_note": "Severe FX controls / dual rates", "seasonality_note": "Non-convertible for retail cards" },
+    "VES": { "ppp_gap_pct_vs_usd": -55, "regime": "controls", "data_tier": "secondary_lagged", "carry_note": "High volatility / payment rails vary", "seasonality_note": "Verify acceptance pre-trip" }
+  },
+  "partners": [
+    {
+      "id": "multi-currency-card",
+      "name": "Multi-Currency Travel Cards",
+      "disclosure": "Affiliate",
+      "summary": "Compare interbank allowances, weekend FX markups, and ATM fee caps for your selected home currency.",
+      "cta": "Compare FX Cards",
+      "href": "#methodology"
+    },
+    {
+      "id": "corridor-transfers",
+      "name": "Corridor Transfer Quotes",
+      "disclosure": "Affiliate",
+      "summary": "Benchmark mid-market reference rates against live transfer quotes before funding larger balances.",
+      "cta": "Check Corridors",
+      "href": "#methodology"
+    },
+    {
+      "id": "data-api",
+      "name": "RateRank Pro & Alerts (Planned)",
+      "disclosure": "Roadmap",
+      "summary": "Scheduled CSV/JSON snapshots, regime-filtered watchlists, and threshold alerts once traffic scales.",
+      "cta": "Methodology",
+      "href": "#methodology"
+    }
+  ]
+}
