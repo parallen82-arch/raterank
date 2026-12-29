@@ -1,1 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RateRank — Relative FX Value &amp; Momentum</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #111827; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: baseline; margin-bottom: 1.5rem; }
+    select, button { padding: 0.45rem 0.75rem; font-size: 0.95rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { text-align: left; padding: 0.55rem 0.5rem; border-bottom: 1px solid #e5e7eb; font-size: 0.92rem; }
+    .pos { color: #065f46; font-weight: 600; }
+    .neg { color: #991b1b; font-weight: 600; }
+    .meta { color: #4b5563; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1 style="margin:0;">RateRank</h1>
+      <div class="meta" id="meta">Loading scores…</div>
+    </div>
+    <div>
+      <label for="homeSelect">Home currency:</label>
+      <select id="homeSelect"></select>
+      <button id="tabPairs" type="button">Destination Rankings</button>
+      <button id="tabBoard" type="button">Currency Leaderboard</button>
+    </div>
+  </header>
 
+  <main id="content"></main>
+  <p class="meta" id="disclaimer" style="margin-top:2rem;"></p>
+
+  <script>
+    let data = null;
+    let mode = "pairs";
+
+    async function init() {
+      const res = await fetch("/data/scores.json", { cache: "no-store" });
+      if (!res.ok) {
+        document.getElementById("meta").textContent = "scores.json not generated yet — run the GitHub Action first.";
+        return;
+      }
+      data = await res.json();
+      document.getElementById("meta").textContent =
+        `Data through ${data.data_end_date} · ${data.source}`;
+      document.getElementById("disclaimer").textContent = data.disclaimer;
+
+      const select = document.getElementById("homeSelect");
+      data.currencies.forEach(code => {
+        const opt = document.createElement("option");
+        opt.value = code;
+        opt.textContent = code;
+        if (code === "GBP") opt.selected = true;
+        select.appendChild(opt);
+      });
+
+      select.addEventListener("change", render);
+      document.getElementById("tabPairs").addEventListener("click", () => { mode = "pairs"; render(); });
+      document.getElementById("tabBoard").addEventListener("click", () => { mode = "board"; render(); });
+      render();
+    }
+
+    function render() {
+      if (!data) return;
+      const home = document.getElementById("homeSelect").value;
+      const main = document.getElementById("content");
+
+      if (mode === "board") {
+        const rows = data.leaderboard.map(r => `
+          <tr>
+            <td>${r.rank}</td>
+            <td>${r.currency}${r.bloc ? ` <span class="meta">(${r.bloc})</span>` : ""}</td>
+            <td class="${r.avg_score >= 0 ? "pos" : "neg"}">${r.avg_score}</td>
+          </tr>`).join("");
+        main.innerHTML = `<table><thead><tr><th>#</th><th>Currency</th><th>Avg Score</th></tr></thead><tbody>${rows}</tbody></table>`;
+        return;
+      }
+
+      const rows = (data.pairs[home] || []).map(r => {
+        const s = r.rank_365d || {};
+        const r365 = s.best_365d != null ? `${s.best_365d} / ${s.worst_365d} (avg ${s.mean_365d})` : "—";
+        return `
+          <tr>
+            <td>${r.rank}</td>
+            <td>${r.currency}${r.bloc ? ` <span class="meta">(${r.bloc})</span>` : ""}</td>
+            <td>${r.spot}</td>
+            <td class="${r.score >= 0 ? "pos" : "neg"}">${r.score}</td>
+            <td>${r.trend}</td>
+            <td class="meta">${r365}</td>
+          </tr>`;
+      }).join("");
+      main.innerHTML = `
+        <table>
+          <thead><tr><th>#</th><th>Destination</th><th>Spot (${home}→)</th><th>Score</th><th>50/200d</th><th>365d Rank (Best/Worst)</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>`;
+    }
+
+    init();
+  </script>
+</body>
+</html>
