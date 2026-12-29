@@ -3,249 +3,438 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RateRank — FX Value Dashboard</title>
+  <title>RateRank — FX Value &amp; Momentum Intelligence</title>
   <style>
     :root {
-      --bg: #f6f7f9;
+      --bg: #f3f5f8;
       --surface: #ffffff;
-      --border: #e5e7eb;
-      --text: #111827;
-      --muted: #6b7280;
-      --pos: #065f2d;
-      --pos-bg: #dcfce7;
-      --pos-border: #86efac;
-      --neg: #991b1b;
-      --neg-bg: #fee2e2;
-      --neg-border: #fca5a5;
-      --flat: #1f2937;
-      --flat-bg: #f3f4f6;
-      --flat-border: #d1d5db;
-      --accent: #111827;
+      --surface-subtle: #f8fafc;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #cbd5e1;
+      --brand: #0f172a;
+      --brand-accent: #0f766e;
+      --pos: #047857;
+      --pos-bg: #ecfdf5;
+      --pos-line: #a7f3d0;
+      --neg: #b91c1c;
+      --neg-bg: #fef2f2;
+      --neg-line: #fecaca;
+      --flat: #334155;
+      --flat-bg: #f1f5f9;
+      --flat-line: #cbd5e1;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
 
     * { box-sizing: border-box; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
       margin: 0;
-      padding: 1.5rem 1rem 3rem;
-      line-height: 1.4;
+      background:
+        radial-gradient(1200px 420px at 85% -10%, rgba(15, 118, 110, 0.07), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 1380px;
+      max-width: 1420px;
       margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
     }
 
-    /* Header */
-    .topbar {
+    /* Header & Brand */
+    .header {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow-sm);
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
+      align-items: center;
+      gap: 1.25rem;
       flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.1rem;
     }
-    .brand h1 {
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+    }
+
+    .logo-mark {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.14));
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-name {
       margin: 0;
-      font-size: 1.85rem;
-      letter-spacing: -0.02em;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
     }
+
+    .pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+
+    .pill-teal {
+      background: #ccfbf1;
+      color: #115e59;
+      border: 1px solid #99f6e4;
+    }
+
     .subtitle {
+      margin: 0.2rem 0 0;
+      font-size: 0.86rem;
       color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 0.2rem;
     }
+
     .controls {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.7rem;
       flex-wrap: wrap;
     }
-    .controls label {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    select, input[type="text"] {
-      background: var(--surface);
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      padding: 0.45rem 0.75rem;
-      font-size: 0.92rem;
-      color: var(--text);
-    }
-    select:focus, input[type="text"]:focus {
-      outline: 2px solid #9ca3af;
-      outline-offset: 1px;
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
     }
 
-    /* KPI Summary Strip */
+    .control-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    select, input[type="text"] {
+      background: var(--surface-subtle);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 0.52rem 0.8rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    select:focus, input[type="text"]:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    /* KPI Strip */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 0.9rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
     }
+
     .kpi-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.95rem 1.1rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
     }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--ink), var(--brand-accent));
+      opacity: 0.7;
+    }
+
     .kpi-label {
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 700;
     }
+
     .kpi-value {
       font-size: 1.25rem;
-      font-weight: 700;
-      margin-top: 0.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 0.35rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
     .kpi-sub {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
       margin-top: 0.2rem;
     }
 
-    /* Main Two-Column Dashboard Grid */
+    /* Main Grid */
     .dashboard-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
-      gap: 1rem;
+      grid-template-columns: minmax(0, 1.9fr) minmax(330px, 1fr);
+      gap: 1.05rem;
       align-items: start;
     }
 
     .panel {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
       overflow: hidden;
     }
+
     .panel-header {
+      padding: 1rem 1.2rem;
+      border-bottom: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.95rem 1.1rem;
-      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
+      gap: 0.85rem;
       flex-wrap: wrap;
+      background: linear-gradient(180deg, #ffffff 0%, #fafbfd 100%);
     }
+
     .panel-title {
       margin: 0;
-      font-size: 1.05rem;
-      font-weight: 700;
+      font-size: 1.03rem;
+      font-weight: 750;
+      letter-spacing: -0.015em;
     }
+
     .panel-subtitle {
       font-size: 0.8rem;
       color: var(--muted);
-      margin-top: 0.1rem;
-    }
-    .search-input {
-      width: 210px;
-      padding: 0.35rem 0.65rem !important;
-      font-size: 0.85rem !important;
+      margin-top: 0.15rem;
     }
 
+    .panel-tools {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      width: 195px;
+      padding: 0.42rem 0.7rem !important;
+      font-size: 0.84rem !important;
+    }
+
+    .chip-group {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 2px;
+    }
+
+    .chip-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 0.76rem;
+      font-weight: 650;
+      padding: 0.32rem 0.58rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .chip-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    /* Tables */
     .table-scroll {
-      overflow-x: auto;
       max-height: 760px;
-      overflow-y: auto;
+      overflow: auto;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
     }
+
     thead th {
       position: sticky;
       top: 0;
-      background: #f9fafb;
       z-index: 2;
-      font-weight: 600;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+      background: #f8fafc;
       color: var(--muted);
-      padding: 0.65rem 0.75rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.7rem 0.75rem;
       text-align: left;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--line);
       white-space: nowrap;
     }
+
     tbody td {
-      padding: 0.6rem 0.75rem;
-      border-bottom: 1px solid #f0f1f3;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid #f1f5f9;
       vertical-align: middle;
     }
+
     tbody tr:hover {
-      background: #f9fafb;
+      background: #f8fafc;
     }
 
-    .num { font-variant-numeric: tabular-nums; }
+    .board-row {
+      cursor: pointer;
+    }
+
+    .board-row:hover {
+      background: #f0fdfa !important;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
     .pos { color: var(--pos); font-weight: 700; }
     .neg { color: var(--neg); font-weight: 700; }
+
     .code-cell {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 600;
-      font-size: 0.86rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--ink-2);
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 0.14rem 0.42rem;
+      display: inline-block;
     }
+
+    .score-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      min-width: 72px;
+    }
+
+    .score-mini-track {
+      width: 100%;
+      height: 4px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .score-mini-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .score-mini-fill.pos { background: #059669; }
+    .score-mini-fill.neg { background: #dc2626; }
 
     /* Trend Badges */
     .trend-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 2rem;
-      height: 1.65rem;
-      padding: 0 0.4rem;
-      border-radius: 6px;
+      min-width: 2.15rem;
+      height: 1.7rem;
+      padding: 0 0.45rem;
+      border-radius: 7px;
       font-weight: 900;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       line-height: 1;
     }
-    .trend-up { color: var(--pos); background: var(--pos-bg); border: 1px solid var(--pos-border); }
-    .trend-down { color: var(--neg); background: var(--neg-bg); border: 1px solid var(--neg-border); }
-    .trend-flat { color: var(--flat); background: var(--flat-bg); border: 1px solid var(--flat-border); }
+
+    .trend-up {
+      color: var(--pos);
+      background: var(--pos-bg);
+      border: 1px solid var(--pos-line);
+    }
+
+    .trend-down {
+      color: var(--neg);
+      background: var(--neg-bg);
+      border: 1px solid var(--neg-line);
+    }
+
+    .trend-flat {
+      color: var(--flat);
+      background: var(--flat-bg);
+      border: 1px solid var(--flat-line);
+    }
 
     /* 1 Year Rank Range Bar */
     .rank-bar-wrap {
-      min-width: 170px;
-      max-width: 220px;
+      min-width: 175px;
+      max-width: 225px;
     }
+
     .rank-track {
       position: relative;
       height: 8px;
-      background: #e5e7eb;
+      background: #e2e8f0;
       border-radius: 999px;
       margin: 6px 0 4px;
     }
+
     .rank-fill {
       position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: linear-gradient(90deg, #bbf7d0 0%, #f3f4f6 50%, #fecaca 100%);
+      inset: 0;
       border-radius: 999px;
+      background: linear-gradient(90deg, #a7f3d0 0%, #f1f5f9 52%, #fecaca 100%);
     }
+
     .rank-avg-tick {
       position: absolute;
       top: -3px;
       width: 2px;
       height: 14px;
-      background: #374151;
+      background: #334155;
       transform: translateX(-50%);
       border-radius: 1px;
     }
+
     .rank-curr-dot {
       position: absolute;
       top: 50%;
@@ -254,133 +443,185 @@
       border-radius: 50%;
       transform: translate(-50%, -50%);
       border: 2px solid #ffffff;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.35);
     }
-    .rank-curr-dot.good { background: #065f2d; }
-    .rank-curr-dot.mid { background: #374151; }
-    .rank-curr-dot.bad { background: #991b1b; }
+
+    .rank-curr-dot.good { background: #047857; }
+    .rank-curr-dot.mid { background: #334155; }
+    .rank-curr-dot.bad { background: #b91c1c; }
+
     .rank-meta {
       display: flex;
       justify-content: space-between;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
       gap: 0.35rem;
     }
 
-    .legend {
+    .panel-footer {
       display: flex;
-      gap: 0.9rem;
+      justify-content: space-between;
       align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
       font-size: 0.76rem;
       color: var(--muted);
-      padding: 0.55rem 1.1rem;
-      border-top: 1px solid var(--border);
-      background: #fafafa;
-      flex-wrap: wrap;
+      padding: 0.65rem 1.2rem;
+      border-top: 1px solid var(--line);
+      background: var(--surface-subtle);
     }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
     .legend-dot {
-      display: inline-block;
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      margin-right: 4px;
-      vertical-align: middle;
+      background: #047857;
     }
+
     .legend-tick {
-      display: inline-block;
       width: 2px;
       height: 10px;
-      background: #374151;
-      margin-right: 4px;
-      vertical-align: middle;
+      background: #334155;
     }
 
-    .notice { color: var(--muted); padding: 1.5rem 1.1rem; }
+    .footer {
+      margin-top: 1.5rem;
+      padding: 1rem 1.25rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
 
-    @media (max-width: 1040px) {
+    .notice {
+      padding: 1.5rem 1.2rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 1080px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .dashboard-grid { grid-template-columns: 1fr; }
     }
+
     @media (max-width: 560px) {
       .kpi-grid { grid-template-columns: 1fr; }
+      .search-input { width: 100%; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header class="topbar">
-      <div class="brand">
-        <h1>RateRank</h1>
-        <div class="subtitle" id="meta">Loading data…</div>
+    <header class="header">
+      <div class="brand-lockup">
+        <!-- RateRank Brand Mark -->
+        <svg class="logo-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="48" height="48" rx="13" fill="#0F172A" />
+          <circle cx="24" cy="24" r="16.5" stroke="#1E293B" stroke-width="1.5" />
+          <rect x="12.5" y="27.5" width="5" height="9" rx="1.5" fill="#94A3B8" />
+          <rect x="21.5" y="21" width="5" height="15.5" rx="1.5" fill="#2DD4BF" />
+          <rect x="30.5" y="13.5" width="5" height="23" rx="1.5" fill="#34D399" />
+          <path d="M13 22.5L23.5 14.5L33 10.5" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-name">RateRank</h1>
+            <span class="pill">FX Index</span>
+            <span class="pill pill-teal">Daily EOD</span>
+          </div>
+          <p class="subtitle" id="meta">Loading reference rates &amp; composite scores…</p>
+        </div>
       </div>
+
       <div class="controls">
-        <label for="baseSelect">Home currency</label>
-        <select id="baseSelect"></select>
+        <div class="control-group">
+          <label class="control-label" for="baseSelect">Home Currency</label>
+          <select id="baseSelect"></select>
+        </div>
       </div>
     </header>
 
-    <section class="kpi-grid" id="kpiGrid">
+    <section class="kpi-grid" aria-label="Key summary metrics">
       <div class="kpi-card">
-        <div class="kpi-label">Best Value Destination</div>
+        <div class="kpi-label">Strongest Value</div>
         <div class="kpi-value" id="kpiBest">—</div>
         <div class="kpi-sub" id="kpiBestSub">—</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Weakest Value Destination</div>
+        <div class="kpi-label">Weakest Value</div>
         <div class="kpi-value" id="kpiWorst">—</div>
         <div class="kpi-sub" id="kpiWorstSub">—</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Average Pair Score</div>
+        <div class="kpi-label">Board Average</div>
         <div class="kpi-value" id="kpiAvg">—</div>
         <div class="kpi-sub" id="kpiAvgSub">—</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Momentum Split (50/200d)</div>
+        <div class="kpi-label">Momentum Breadth</div>
         <div class="kpi-value" id="kpiTrend">—</div>
-        <div class="kpi-sub" id="kpiTrendSub">—</div>
+        <div class="kpi-sub" id="kpiTrendSub">50d / 200d moving-average regime</div>
       </div>
     </section>
 
     <main class="dashboard-grid">
-      <!-- Destination Rankings Panel -->
       <section class="panel">
         <div class="panel-header">
           <div>
             <h2 class="panel-title">Destination Rankings</h2>
-            <div class="panel-subtitle" id="destSubtitle">Purchasing power &amp; momentum from your home currency</div>
+            <div class="panel-subtitle" id="destSubtitle">Relative value, spot rate, trend &amp; 1-year rank distribution</div>
           </div>
-          <input
-            type="text"
-            id="destFilter"
-            class="search-input"
-            placeholder="Filter country or code…"
-            aria-label="Filter destination rankings"
-          />
+          <div class="panel-tools">
+            <div class="chip-group" role="group" aria-label="Trend filter">
+              <button class="chip-btn active" data-trend="ALL">All</button>
+              <button class="chip-btn" data-trend="UP">UP</button>
+              <button class="chip-btn" data-trend="DOWN">DOWN</button>
+            </div>
+            <input
+              type="text"
+              id="destFilter"
+              class="search-input"
+              placeholder="Search country or code…"
+              aria-label="Search country or code"
+            />
+          </div>
         </div>
         <div class="table-scroll" id="destWrap"></div>
-        <div class="legend">
-          <span><strong>1 Year Rank bar:</strong> Best (left) &rarr; Worst (right)</span>
-          <span><span class="legend-dot" style="background:#065f2d;"></span>Current rank</span>
-          <span><span class="legend-tick"></span>1Y Average</span>
+        <div class="panel-footer">
+          <span class="legend-item"><strong>1Y Bar:</strong> Best (left) &rarr; Worst (right)</span>
+          <span class="legend-item"><span class="legend-dot"></span>Current rank</span>
+          <span class="legend-item"><span class="legend-tick"></span>1Y mean</span>
         </div>
       </section>
 
-      <!-- Global Currency Leaderboard Panel -->
       <section class="panel">
         <div class="panel-header">
           <div>
             <h2 class="panel-title">Currency Leaderboard</h2>
-            <div class="panel-subtitle">Global average strength &amp; consensus trend</div>
+            <div class="panel-subtitle">Click any row to set as home currency</div>
           </div>
         </div>
         <div class="table-scroll" id="boardWrap"></div>
-        <div class="legend">
-          <span>Trend derived from consensus 50/200d momentum across pairs</span>
+        <div class="panel-footer">
+          <span>Consensus trend computed across pair matrix</span>
         </div>
       </section>
     </main>
+
+    <footer class="footer">
+      <span>RateRank · Log Z-score hybrid value &amp; 50/200d trend model</span>
+      <span>For informational purposes only; reference rates are not executable FX quotes.</span>
+    </footer>
   </div>
 
   <script>
@@ -429,6 +670,7 @@
 
     let DATA = null;
     let LEADERBOARD_TRENDS = {};
+    let TREND_FILTER = "ALL";
 
     function formatDate(raw) {
       if (!raw) return "unknown date";
@@ -502,7 +744,6 @@
       return [];
     }
 
-    // Compute consensus trend per currency across all pairs in the rankings matrix
     function computeLeaderboardTrends(rankingsMap) {
       const counts = {};
       Object.values(rankingsMap).forEach((entry) => {
@@ -537,7 +778,7 @@
       const avg = Number(pickFirst(source, ["mean_365d", "avg_365d", "avg", "mean", "avg_rank", "rank_avg"]));
 
       if (Number.isNaN(best) || Number.isNaN(worst) || worst <= best) {
-        return `<span class="muted">—</span>`;
+        return `<span class="subtitle">—</span>`;
       }
 
       const span = worst - best;
@@ -556,12 +797,7 @@
         <div class="rank-bar-wrap" title="${title}">
           <div class="rank-track">
             <div class="rank-fill"></div>
-            ${avgPct !== null ? `<div class="rank-avg-tick" style="left:${avgPct}%;"></div>` : ""}
-            <div class="rank-curr-dot ${dotClass}" style="left:${currPct}%;"></div>
-          </div>
-          <div class="rank-meta">
-            <span>Best ${best}</span>
-            <span>${!Number.isNaN(avg) ? `Avg ${avg}` : ""}</span>
+            ${avgPct !== null ? `<div class="rank-avg-tick" style="left:${avgPct}\%;"></div>` : ""} <div class="rank-curr-dot ${dotClass}" style="left:${currPct}\%;"></div> </div> <div class="rank-meta"> <span>Best ${best}</span> <span>${!Number.isNaN(avg) ? `Avg ${avg}` : ""}</span>
             <span>Worst ${worst}</span>
           </div>
         </div>
@@ -584,8 +820,8 @@
       const avg = rows.reduce((acc, r) => acc + Number(r.score ?? 0), 0) / rows.length;
       const avgEl = document.getElementById("kpiAvg");
       avgEl.textContent = formatScore(avg);
-      avgEl.className = `kpi-value ${avg >= 0 ? "pos" : "neg"}`;
-      document.getElementById("kpiAvgSub").textContent = `Across ${rows.length} destination currencies`;
+      avgEl.className = `kpi-value num ${avg >= 0 ? "pos" : "neg"}`;
+      document.getElementById("kpiAvgSub").textContent = `Across ${rows.length} destinations`;
 
       let up = 0, flat = 0, down = 0;
       rows.forEach((r) => {
@@ -595,7 +831,7 @@
         else flat++;
       });
       document.getElementById("kpiTrend").textContent = `${up} ↑  ·  ${flat} →  ·  ${down} ↓`;
-      document.getElementById("kpiTrendSub").textContent = `Positive / Neutral / Negative trend`;
+      document.getElementById("kpiTrendSub").textContent = `UP / FLAT / DOWN across pairs`;
     }
 
     function renderDestinations() {
@@ -606,135 +842,8 @@
       const allRows = normalizeRows(rankingsMap[base]);
 
       document.getElementById("destSubtitle").textContent =
-        `Purchasing power & momentum from ${base} (${getName(base)})`;
+        `Relative value, spot rate, trend & 1-year rank from ${base} (${getName(base)})`;
 
       renderKPIs(allRows, base);
 
-      const filtered = allRows
-        .map((r, idx) => ({ r, rank: idx + 1 }))
-        .filter(({ r }) => {
-          if (!query) return true;
-          const code = getCode(r).toLowerCase();
-          const name = getName(getCode(r)).toLowerCase();
-          return code.includes(query) || name.includes(query);
-        });
-
-      if (!filtered.length) {
-        wrap.innerHTML = `<div class="notice">No matching destinations found.</div>`;
-        return;
-      }
-
-      let html = `
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Destination</th>
-              <th>Code</th>
-              <th>Spot (${base}&rarr;)</th>
-              <th>Score</th>
-              <th>Trend</th>
-              <th>1 Year Rank</th>
-            </tr>
-          </thead>
-          <tbody>
-      `;
-      filtered.forEach(({ r, rank }) => {
-        const code = getCode(r);
-        const score = Number(r.score ?? r.avg_score ?? 0);
-        const scoreClass = score >= 0 ? "pos" : "neg";
-        const spot = r.spot ?? r.rate ?? r.fx_rate;
-        const trend = r.momentum ?? r.trend ?? r.direction;
-        html += `
-          <tr>
-            <td class="num">${rank}</td>
-            <td>${getName(code)}</td>
-            <td class="code-cell">${code || "—"}</td>
-            <td class="num">${formatSpot(spot)}</td>
-            <td class="num ${scoreClass}">${formatScore(score)}</td>
-            <td>${formatTrend(trend)}</td>
-            <td>${renderRankBar(r, rank)}</td>
-          </tr>
-        `;
-      });
-      html += `</tbody></table>`;
-      wrap.innerHTML = html;
-    }
-
-    function renderLeaderboard() {
-      const wrap = document.getElementById("boardWrap");
-      const rows = normalizeRows(DATA.leaderboard);
-      if (!rows.length) {
-        wrap.innerHTML = `<div class="notice">No leaderboard data available.</div>`;
-        return;
-      }
-
-      let html = `
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Country / Bloc</th>
-              <th>Code</th>
-              <th>Avg Score</th>
-              <th>Trend</th>
-            </tr>
-          </thead>
-          <tbody>
-      `;
-      rows.forEach((r, i) => {
-        const code = getCode(r);
-        const avg = Number(getAvgScore(r));
-        const scoreClass = avg >= 0 ? "pos" : "neg";
-        const trend = r.momentum ?? r.trend ?? r.direction ?? LEADERBOARD_TRENDS[code] ?? "FLAT";
-        html += `
-          <tr>
-            <td class="num">${i + 1}</td>
-            <td>${getName(code)}</td>
-            <td class="code-cell">${code || "—"}</td>
-            <td class="num ${scoreClass}">${formatScore(avg)}</td>
-            <td>${formatTrend(trend)}</td>
-          </tr>
-        `;
-      });
-      html += `</tbody></table>`;
-      wrap.innerHTML = html;
-    }
-
-    async function init() {
-      const res = await fetch("/data/scores.json", { cache: "no-store" });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      DATA = await res.json();
-
-      const asOf = formatDate(DATA.as_of || DATA.date || DATA.generated_at);
-      document.getElementById("meta").textContent =
-        `Data through ${asOf} · Frankfurter API v2 (Blended Central Bank & Official Reference Rates)`;
-
-      const rankingsMap = getRankingsMap(DATA);
-      LEADERBOARD_TRENDS = computeLeaderboardTrends(rankingsMap);
-
-      const select = document.getElementById("baseSelect");
-      const bases = Object.keys(rankingsMap).sort();
-      bases.forEach((code) => {
-        const opt = document.createElement("option");
-        opt.value = code;
-        opt.textContent = `${code} — ${getName(code)}`;
-        if (code === "GBP") opt.selected = true;
-        select.appendChild(opt);
-      });
-
-      select.addEventListener("change", renderDestinations);
-      document.getElementById("destFilter").addEventListener("input", renderDestinations);
-
-      renderDestinations();
-      renderLeaderboard();
-    }
-
-    init().catch((err) => {
-      document.getElementById("meta").textContent = "scores.json not generated yet.";
-      document.getElementById("destWrap").innerHTML =
-        `<div class="notice">Could not load /data/scores.json (${err.message}).</div>`;
-    });
-  </script>
-</body>
-</html>
+      const maxAbs = Math.
