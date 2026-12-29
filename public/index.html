@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RateRank — FX Value &amp; Momentum Intelligence</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <style>
     :root {
       --bg: #f3f5f8;
@@ -24,7 +25,11 @@
       --flat: #334155;
       --flat-bg: #f1f5f9;
       --flat-line: #cbd5e1;
+      --warn: #92400e;
+      --warn-bg: #fffbeb;
+      --warn-line: #fde68a;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 14px 36px rgba(15, 23, 42, 0.14);
     }
 
     * { box-sizing: border-box; }
@@ -41,23 +46,23 @@
     }
 
     .container {
-      max-width: 1420px;
+      max-width: 1440px;
       margin: 0 auto;
-      padding: 1.5rem 1.25rem 3rem;
+      padding: 1.4rem 1.25rem 3rem;
     }
 
     .header {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 1.25rem 1.5rem;
+      padding: 1.2rem 1.5rem;
       box-shadow: var(--shadow-sm);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 1.25rem;
       flex-wrap: wrap;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.05rem;
     }
 
     .brand-lockup { display: flex; align-items: center; gap: 0.95rem; }
@@ -70,59 +75,73 @@
       padding: 0.2rem 0.5rem; border-radius: 999px; background: #0f172a; color: #f8fafc;
     }
     .pill-teal { background: #ccfbf1; color: #115e59; border: 1px solid #99f6e4; }
-    .subtitle { margin: 0.2rem 0 0; font-size: 0.86rem; color: var(--muted); }
+    .subtitle { margin: 0.2rem 0 0; font-size: 0.85rem; color: var(--muted); }
 
-    .controls { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; }
+    .controls { display: flex; align-items: flex-end; gap: 0.7rem; flex-wrap: wrap; }
     .control-group { display: flex; flex-direction: column; gap: 0.22rem; }
     .control-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 
     select, input[type="text"] {
       background: var(--surface-subtle); border: 1px solid var(--line-strong); border-radius: 10px;
-      padding: 0.52rem 0.8rem; font-size: 0.9rem; font-weight: 500; color: var(--ink);
+      padding: 0.5rem 0.78rem; font-size: 0.89rem; font-weight: 500; color: var(--ink);
     }
     select:focus, input[type="text"]:focus {
       outline: none; background: var(--surface); border-color: var(--brand-accent);
       box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
     }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; margin-bottom: 1.15rem; }
+    .ghost-btn {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 0.5rem 0.82rem;
+      font-size: 0.84rem;
+      font-weight: 650;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+    .ghost-btn:hover { background: var(--surface-subtle); color: var(--ink); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 1.05rem; }
     .kpi-card {
       background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-      padding: 1rem 1.15rem; box-shadow: var(--shadow-sm); position: relative; overflow: hidden;
+      padding: 0.95rem 1.1rem; box-shadow: var(--shadow-sm); position: relative; overflow: hidden;
     }
     .kpi-card::before {
       content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, var(--ink), var(--brand-accent)); opacity: 0.7;
+      background: linear-gradient(90deg, var(--ink), var(--brand-accent)); opacity: 0.75;
     }
-    .kpi-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
-    .kpi-value { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; margin-top: 0.35rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .kpi-sub { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+    .kpi-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+    .kpi-value { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; margin-top: 0.3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kpi-sub { font-size: 0.79rem; color: var(--muted); margin-top: 0.18rem; }
 
-    .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(330px, 1fr); gap: 1.05rem; align-items: start; }
+    .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(320px, 1fr); gap: 1rem; align-items: start; }
     .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-sm); overflow: hidden; }
     .panel-header {
-      padding: 1rem 1.2rem; border-bottom: 1px solid var(--line); display: flex;
-      justify-content: space-between; align-items: flex-start; gap: 0.85rem; flex-wrap: wrap;
+      padding: 0.95rem 1.15rem; border-bottom: 1px solid var(--line); display: flex;
+      justify-content: space-between; align-items: flex-start; gap: 0.8rem; flex-wrap: wrap;
       background: linear-gradient(180deg, #ffffff 0%, #fafbfd 100%);
     }
-    .panel-title { margin: 0; font-size: 1.03rem; font-weight: 750; letter-spacing: -0.015em; }
-    .panel-subtitle { font-size: 0.8rem; color: var(--muted); margin-top: 0.15rem; }
-    .panel-tools { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-    .search-input { width: 195px; padding: 0.42rem 0.7rem !important; font-size: 0.84rem !important; }
+    .panel-title { margin: 0; font-size: 1.02rem; font-weight: 750; letter-spacing: -0.015em; }
+    .panel-subtitle { font-size: 0.79rem; color: var(--muted); margin-top: 0.12rem; }
+    .panel-tools { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .search-input { width: 185px; padding: 0.4rem 0.68rem !important; font-size: 0.83rem !important; }
 
     .chip-group { display: inline-flex; background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 9px; padding: 2px; }
-    .chip-btn { border: 0; background: transparent; color: var(--ink-2); font-size: 0.76rem; font-weight: 650; padding: 0.32rem 0.58rem; border-radius: 7px; cursor: pointer; }
+    .chip-btn { border: 0; background: transparent; color: var(--ink-2); font-size: 0.75rem; font-weight: 650; padding: 0.3rem 0.55rem; border-radius: 7px; cursor: pointer; }
     .chip-btn.active { background: var(--ink); color: #ffffff; }
 
-    .table-scroll { max-height: 760px; overflow: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; }
+    .table-scroll { max-height: 700px; overflow: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     thead th {
       position: sticky; top: 0; z-index: 2; background: #f8fafc; color: var(--muted);
-      font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
-      padding: 0.7rem 0.75rem; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap;
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 0.68rem 0.7rem; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap;
     }
-    tbody td { padding: 0.65rem 0.75rem; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    tbody td { padding: 0.62rem 0.7rem; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    tbody tr.dest-row { cursor: pointer; }
     tbody tr:hover { background: #f8fafc; }
+    tbody tr.dest-row.selected { background: #f0fdfa; }
     .board-row { cursor: pointer; }
     .board-row:hover { background: #f0fdfa !important; }
 
@@ -131,11 +150,20 @@
     .neg { color: var(--neg); font-weight: 700; }
     .code-cell {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-weight: 700;
-      font-size: 0.82rem; color: var(--ink-2); background: #f1f5f9; border: 1px solid #e2e8f0;
-      border-radius: 6px; padding: 0.14rem 0.42rem; display: inline-block;
+      font-size: 0.8rem; color: var(--ink-2); background: #f1f5f9; border: 1px solid #e2e8f0;
+      border-radius: 6px; padding: 0.12rem 0.4rem; display: inline-block;
     }
 
-    .score-cell { display: flex; flex-direction: column; gap: 0.22rem; min-width: 72px; }
+    .tag {
+      display: inline-block; font-size: 0.69rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; padding: 0.14rem 0.42rem; border-radius: 999px; border: 1px solid transparent;
+    }
+    .tag-floating { background: #ecfeff; color: #155e75; border-color: #a5f3fc; }
+    .tag-managed { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .tag-peg { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+    .tag-controls { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-line); }
+
+    .score-cell { display: flex; flex-direction: column; gap: 0.2rem; min-width: 68px; }
     .score-mini-track { width: 100%; height: 4px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
     .score-mini-fill { height: 100%; border-radius: 999px; }
     .score-mini-fill.pos { background: #059669; }
@@ -143,14 +171,14 @@
 
     .trend-badge {
       display: inline-flex; align-items: center; justify-content: center;
-      min-width: 2.15rem; height: 1.7rem; padding: 0 0.45rem; border-radius: 7px;
-      font-weight: 900; font-size: 1.08rem; line-height: 1;
+      min-width: 2.1rem; height: 1.65rem; padding: 0 0.42rem; border-radius: 7px;
+      font-weight: 900; font-size: 1.05rem; line-height: 1;
     }
     .trend-up { color: var(--pos); background: var(--pos-bg); border: 1px solid var(--pos-line); }
     .trend-down { color: var(--neg); background: var(--neg-bg); border: 1px solid var(--neg-line); }
     .trend-flat { color: var(--flat); background: var(--flat-bg); border: 1px solid var(--flat-line); }
 
-    .rank-bar-wrap { min-width: 175px; max-width: 225px; }
+    .rank-bar-wrap { min-width: 165px; max-width: 215px; }
     .rank-track { position: relative; height: 8px; background: #e2e8f0; border-radius: 999px; margin: 6px 0 4px; }
     .rank-fill { position: absolute; inset: 0; border-radius: 999px; background: linear-gradient(90deg, #a7f3d0 0%, #f1f5f9 52%, #fecaca 100%); }
     .rank-avg-tick { position: absolute; top: -3px; width: 2px; height: 14px; background: #334155; transform: translateX(-50%); border-radius: 1px; }
@@ -158,11 +186,59 @@
     .rank-curr-dot.good { background: #047857; }
     .rank-curr-dot.mid { background: #334155; }
     .rank-curr-dot.bad { background: #b91c1c; }
-    .rank-meta { display: flex; justify-content: space-between; font-size: 0.71rem; color: var(--muted); font-variant-numeric: tabular-nums; gap: 0.35rem; }
+    .rank-meta { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); font-variant-numeric: tabular-nums; gap: 0.3rem; }
+
+    /* Inspector Card */
+    .inspector {
+      margin-top: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.05rem 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    .meta-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.65rem 0.75rem;
+    }
+    .meta-box .k { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+    .meta-box .v { font-size: 0.92rem; font-weight: 700; margin-top: 0.18rem; }
+
+    /* Partner Strip */
+    .partners {
+      margin-top: 1.05rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.05rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .partners-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+      margin-bottom: 0.8rem;
+    }
+    .partner-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+    .partner-card {
+      border: 1px solid var(--line); border-radius: 12px; padding: 0.85rem 0.95rem;
+      background: var(--surface-subtle); display: flex; flex-direction: column; justify-content: space-between; gap: 0.65rem;
+    }
+    .partner-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .partner-name { font-weight: 750; font-size: 0.92rem; }
+    .partner-copy { font-size: 0.8rem; color: var(--muted); margin: 0.3rem 0 0; }
+    .partner-cta { font-size: 0.8rem; font-weight: 700; color: var(--brand-accent); text-decoration: none; }
+    .partner-cta:hover { text-decoration: underline; }
 
     .panel-footer {
       display: flex; justify-content: space-between; align-items: center; gap: 0.85rem;
-      flex-wrap: wrap; font-size: 0.76rem; color: var(--muted); padding: 0.65rem 1.2rem;
+      flex-wrap: wrap; font-size: 0.75rem; color: var(--muted); padding: 0.62rem 1.15rem;
       border-top: 1px solid var(--line); background: var(--surface-subtle);
     }
     .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; }
@@ -170,18 +246,29 @@
     .legend-tick { width: 2px; height: 10px; background: #334155; }
 
     .footer {
-      margin-top: 1.5rem; padding: 1rem 1.25rem; border-top: 1px solid var(--line);
-      color: var(--muted); font-size: 0.8rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      margin-top: 1.4rem; padding: 0.95rem 1.25rem; border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 0.79rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
     }
-    .notice { padding: 1.25rem 1.2rem; color: var(--muted); font-size: 0.9rem; }
+    .notice { padding: 1.25rem 1.15rem; color: var(--muted); font-size: 0.9rem; }
     .notice strong { color: var(--ink); }
 
-    @media (max-width: 1080px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .dashboard-grid { grid-template-columns: 1fr; }
+    /* Modal */
+    dialog {
+      border: 1px solid var(--line); border-radius: 16px; padding: 0;
+      max-width: 600px; width: calc(100% - 2rem); box-shadow: var(--shadow-md);
+      background: var(--surface); color: var(--ink);
+    }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.45); }
+    .modal-body { padding: 1.25rem 1.35rem; }
+    .modal-body h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+    .modal-body p { margin: 0 0 0.7rem; font-size: 0.88rem; color: var(--ink-2); }
+
+    @media (max-width: 1120px) {
+      .kpi-grid, .inspector-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dashboard-grid, .partner-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
-      .kpi-grid { grid-template-columns: 1fr; }
+      .kpi-grid, .inspector-grid { grid-template-columns: 1fr; }
       .search-input { width: 100%; }
     }
   </style>
@@ -190,14 +277,7 @@
   <div class="container">
     <header class="header">
       <div class="brand-lockup">
-        <svg class="logo-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="48" height="48" rx="13" fill="#0F172A" />
-          <circle cx="24" cy="24" r="16.5" stroke="#1E293B" stroke-width="1.5" />
-          <rect x="12.5" y="27.5" width="5" height="9" rx="1.5" fill="#94A3B8" />
-          <rect x="21.5" y="21" width="5" height="15.5" rx="1.5" fill="#2DD4BF" />
-          <rect x="30.5" y="13.5" width="5" height="23" rx="1.5" fill="#34D399" />
-          <path d="M13 22.5L23.5 14.5L33 10.5" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
+        <img class="logo-mark" src="/favicon.svg" alt="RateRank mark" />
         <div>
           <div class="brand-title-row">
             <h1 class="brand-name">RateRank</h1>
@@ -213,6 +293,7 @@
           <label class="control-label" for="baseSelect">Home Currency</label>
           <select id="baseSelect"></select>
         </div>
+        <button class="ghost-btn" id="openMethodBtn" type="button">Methodology</button>
       </div>
     </header>
 
@@ -244,7 +325,7 @@
         <div class="panel-header">
           <div>
             <h2 class="panel-title">Destination Rankings</h2>
-            <div class="panel-subtitle" id="destSubtitle">Relative value, spot rate, trend &amp; 1-year rank distribution</div>
+            <div class="panel-subtitle" id="destSubtitle">Click a row to inspect PPP/Big Mac gap, regime &amp; travel context</div>
           </div>
           <div class="panel-tools">
             <div class="chip-group" role="group" aria-label="Trend filter">
@@ -277,11 +358,61 @@
       </section>
     </main>
 
-    <footer class="footer">
+    <section class="inspector" id="inspector" aria-live="polite">
+      <div class="panel-header" style="padding:0 0 0.65rem; background:none; border-bottom:1px solid var(--line);">
+        <div>
+          <h2 class="panel-title" id="inspTitle">Destination Context Inspector</h2>
+          <div class="panel-subtitle" id="inspSubtitle">Select any destination row for PPP/Big Mac gap, FX regime &amp; notes.</div>
+        </div>
+        <span class="tag tag-managed" id="inspRegime">No selection</span>
+      </div>
+      <div class="inspector-grid">
+        <div class="meta-box">
+          <div class="k">Implied PPP / Big Mac Gap</div>
+          <div class="v" id="inspPpp">-</div>
+        </div>
+        <div class="meta-box">
+          <div class="k">Rate Feed Tier</div>
+          <div class="v" id="inspTier">-</div>
+        </div>
+        <div class="meta-box">
+          <div class="k">Carry &amp; Liquidity</div>
+          <div class="v" id="inspCarry">-</div>
+        </div>
+        <div class="meta-box">
+          <div class="k">Seasonality Note</div>
+          <div class="v" id="inspSeason">-</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="partners" aria-label="Disclosed partner placements">
+      <div class="partners-head">
+        <div>
+          <h2 class="panel-title">Corridor Execution &amp; Monetisation Slots</h2>
+          <div class="panel-subtitle" id="partnerContext">Disclosed commercial slots — rankings remain strictly algorithmic.</div>
+        </div>
+        <span class="pill pill-teal">Disclosed</span>
+      </div>
+      <div class="partner-grid" id="partnerGrid"></div>
+    </section>
+
+    <footer class="footer" id="methodology">
       <span>RateRank &middot; Log Z-score hybrid value &amp; 50/200d trend model</span>
-      <span>For informational purposes only; reference rates are not executable FX quotes.</span>
+      <span>Reference rates are not executable FX quotes; PPP/Big Mac anchors are lagged valuation checks.</span>
     </footer>
   </div>
+
+  <dialog id="methodDialog">
+    <div class="modal-body">
+      <h3>RateRank Methodology &amp; Disclosures</h3>
+      <p><strong>FX Score &amp; 1Y Rank:</strong> Computed daily from Frankfurter API v2 reference rates using a log Z-score valuation model, 50/200d trend tags, and 365-day rank distribution.</p>
+      <p><strong>Big Mac / PPP Context:</strong> Loaded separately from <code>/data/context.json</code> so lagged purchasing-power gaps are never mixed into daily FX momentum.</p>
+      <p><strong>Regime &amp; Liquidity Flags:</strong> Highlight pegs, managed bands, or capital controls where spot charts alone can mislead.</p>
+      <p><strong>Monetisation:</strong> Affiliate/partner slots are clearly labelled and never alter rank order.</p>
+      <button class="ghost-btn" id="closeMethodBtn" type="button">Close</button>
+    </div>
+  </dialog>
 
   <script>
     (function () {
@@ -329,35 +460,32 @@
       };
 
       let DATA = null;
+      let CTX = { currencies: {}, partners: [], ppp_as_of: "" };
       let LEADERBOARD_TRENDS = {};
       let TREND_FILTER = "ALL";
+      let SELECTED_DEST = null;
 
       function formatDate(raw) {
         if (!raw) return "unknown date";
-        const match = String(raw).match(/^(\d{4}-\d{2}-\d{2})/);
-        return match ? match[1] : String(raw);
+        const m = String(raw).match(/^(\d{4}-\d{2}-\d{2})/);
+        return m ? m[1] : String(raw);
       }
-
       function formatSpot(val) {
         if (val === undefined || val === null || val === "") return "-";
         const num = Number(val);
-        if (Number.isNaN(num)) return String(val);
-        return num.toLocaleString("en-GB", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+        return Number.isNaN(num) ? String(val) : num.toLocaleString("en-GB", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
       }
-
       function formatScore(val) {
         if (val === undefined || val === null || val === "") return "-";
         const num = Number(val);
         return Number.isNaN(num) ? String(val) : num.toFixed(2).replace(/\.00$/, "");
       }
-
       function formatTrend(tag) {
         const t = String(tag || "").toUpperCase();
         if (t === "UP") return '<span class="trend-badge trend-up" title="UP (50d above 200d)">&#8593;</span>';
         if (t === "DOWN") return '<span class="trend-badge trend-down" title="DOWN (50d below 200d)">&#8595;</span>';
         return '<span class="trend-badge trend-flat" title="FLAT">&#8594;</span>';
       }
-
       function pickFirst(obj, keys) {
         if (!obj || typeof obj !== "object") return undefined;
         for (const k of keys) {
@@ -365,33 +493,23 @@
         }
         return undefined;
       }
-
       function getName(code) { return COUNTRY_NAMES[code] || code || "-"; }
       function getCode(r) { return r.code || r.currency || r.ccy || r.symbol || r.destination || ""; }
       function getAvgScore(r) { return r.avg_score ?? r.score ?? r.avgScore ?? 0; }
-
       function getRankingsMap(data) {
-        const candidates = [
-          data.rankings, data.by_base, data.destinations, data.bases,
-          data.scores_by_base, data.matrix, data.pairs, data.by_home, data.data
-        ];
-        for (const c of candidates) {
+        const cands = [data.rankings, data.by_base, data.destinations, data.bases, data.scores_by_base, data.matrix, data.pairs, data.by_home, data.data];
+        for (const c of cands) {
           if (c && typeof c === "object" && !Array.isArray(c) && Object.keys(c).length > 0) return c;
         }
         return {};
       }
-
       function normalizeRows(entry) {
         if (Array.isArray(entry)) return entry;
         if (entry && typeof entry === "object") {
-          return Object.entries(entry).map(([code, val]) => ({
-            code,
-            ...(typeof val === "object" && val !== null ? val : { score: val })
-          }));
+          return Object.entries(entry).map(([code, val]) => ({ code, ...(typeof val === "object" && val !== null ? val : { score: val }) }));
         }
         return [];
       }
-
       function computeLeaderboardTrends(rankingsMap) {
         const counts = {};
         Object.values(rankingsMap).forEach((entry) => {
@@ -405,42 +523,45 @@
             counts[code].n += 1;
           });
         });
-        const result = {};
+        const out = {};
         Object.entries(counts).forEach(([code, { sum, n }]) => {
-          if (!n) result[code] = "FLAT";
-          else if (sum / n > 0.15) result[code] = "UP";
-          else if (sum / n < -0.15) result[code] = "DOWN";
-          else result[code] = "FLAT";
+          out[code] = !n ? "FLAT" : (sum / n > 0.15 ? "UP" : (sum / n < -0.15 ? "DOWN" : "FLAT"));
         });
-        return result;
+        return out;
+      }
+
+      function regimeTag(regime) {
+        const r = String(regime || "floating").toLowerCase();
+        if (r === "controls") return '<span class="tag tag-controls">FX Controls</span>';
+        if (r === "peg") return '<span class="tag tag-peg">Pegged</span>';
+        if (r === "managed") return '<span class="tag tag-managed">Managed</span>';
+        return '<span class="tag tag-floating">Floating</span>';
+      }
+
+      function computeRelativePppGap(base, dest) {
+        const cMap = CTX.currencies || {};
+        const b = cMap[base];
+        const d = cMap[dest];
+        if (!d || typeof d.ppp_gap_pct_vs_usd !== "number") return null;
+        const baseGap = b && typeof b.ppp_gap_pct_vs_usd === "number" ? b.ppp_gap_pct_vs_usd : 0;
+        const rel = Math.round(((100 + d.ppp_gap_pct_vs_usd) / (100 + baseGap) - 1) * 100);
+        return { rel, asOf: CTX.ppp_as_of || "lagged" };
       }
 
       function renderRankBar(r, currentRank) {
-        const direct = pickFirst(r, [
-          "rank_stats", "rank365", "rank_365", "rank_365d", "rank365d",
-          "rank_range", "history_365d", "stats_365d"
-        ]);
-        const source = direct && typeof direct === "object" ? direct : r;
-        const best = Number(pickFirst(source, ["best_365d", "best", "min", "best_rank", "rank_best", "low"]));
-        const worst = Number(pickFirst(source, ["worst_365d", "worst", "max", "worst_rank", "rank_worst", "high"]));
-        const avg = Number(pickFirst(source, ["mean_365d", "avg_365d", "avg", "mean", "avg_rank", "rank_avg"]));
-
+        const direct = pickFirst(r, ["rank_stats", "rank365", "rank_365", "rank_365d", "rank365d", "rank_range", "history_365d", "stats_365d"]);
+        const src = direct && typeof direct === "object" ? direct : r;
+        const best = Number(pickFirst(src, ["best_365d", "best", "min", "best_rank", "rank_best", "low"]));
+        const worst = Number(pickFirst(src, ["worst_365d", "worst", "max", "worst_rank", "rank_worst", "high"]));
+        const avg = Number(pickFirst(src, ["mean_365d", "avg_365d", "avg", "mean", "avg_rank", "rank_avg"]));
         if (Number.isNaN(best) || Number.isNaN(worst) || worst <= best) return '<span class="subtitle">-</span>';
-
         const span = worst - best;
-        const clampPct = (v) => Math.max(0, Math.min(100, ((v - best) / span) * 100));
-        const currPct = clampPct(currentRank);
-        const avgPct = !Number.isNaN(avg) ? clampPct(avg) : null;
-
-        let dotClass = "mid";
-        if (currPct <= 33) dotClass = "good";
-        else if (currPct >= 67) dotClass = "bad";
-
-        const title = `Current: #${currentRank} | Best: #${best} | Worst: #${worst}` +
-          (!Number.isNaN(avg) ? ` | 1Y Avg: ${avg}` : "");
-
+        const clamp = (v) => Math.max(0, Math.min(100, ((v - best) / span) * 100));
+        const currPct = clamp(currentRank);
+        const avgPct = !Number.isNaN(avg) ? clamp(avg) : null;
+        const dotClass = currPct <= 33 ? "good" : (currPct >= 67 ? "bad" : "mid");
         return `
-          <div class="rank-bar-wrap" title="${title}">
+          <div class="rank-bar-wrap" title="Current #${currentRank} | Best #${best} | Worst #${worst}">
             <div class="rank-track">
               <div class="rank-fill"></div>
               ${avgPct !== null ? `<div class="rank-avg-tick" style="left:${avgPct}%;"></div>` : ""}
@@ -455,20 +576,53 @@
         `;
       }
 
+      function renderInspector(base, row) {
+        if (!row) return;
+        const code = getCode(row);
+        const ctx = (CTX.currencies || {})[code] || {};
+        const ppp = computeRelativePppGap(base, code);
+        document.getElementById("inspTitle").textContent = `${getName(code)} (${code}) vs ${base}`;
+        document.getElementById("inspSubtitle").textContent = `Spot ${formatSpot(row.spot ?? row.rate)} · Score ${formatScore(row.score ?? 0)}`;
+        document.getElementById("inspRegime").outerHTML = `<span class="tag tag-${(ctx.regime || "floating").toLowerCase()}" id="inspRegime">${(ctx.regime || "floating").toUpperCase()}</span>`;
+        document.getElementById("inspPpp").textContent = ppp ? `${ppp.rel > 0 ? "+" : ""}${ppp.rel}% vs ${base} (${ppp.asOf})` : "No PPP anchor";
+        document.getElementById("inspTier").textContent = ctx.data_tier === "secondary_lagged" ? "Secondary / Lagged" : "Blended Reference";
+        document.getElementById("inspCarry").textContent = ctx.carry_note || "Standard reference";
+        document.getElementById("inspSeason").textContent = ctx.seasonality_note || "Check local calendar";
+      }
+
+      function renderPartners(base, rows) {
+        const grid = document.getElementById("partnerGrid");
+        const partners = Array.isArray(CTX.partners) && CTX.partners.length ? CTX.partners : [
+          { name: "Multi-Currency Travel Cards", disclosure: "Affiliate", summary: "Compare FX markups and ATM limits.", cta: "Methodology", href: "#methodology" }
+        ];
+        const topUp = rows.filter((r) => String(r.momentum ?? r.trend ?? "").toUpperCase() === "UP").slice(0, 3).map(getCode);
+        document.getElementById("partnerContext").textContent =
+          `Home ${base}${topUp.length ? ` · Top UP corridors: ${topUp.join(", ")}` : ""} · Ranks strictly algorithmic.`;
+
+        grid.innerHTML = partners.map((p) => `
+          <div class="partner-card">
+            <div>
+              <div class="partner-top">
+                <span class="partner-name">${p.name}</span>
+                <span class="tag tag-managed">${p.disclosure || "Partner"}</span>
+              </div>
+              <p class="partner-copy">${p.summary}</p>
+            </div>
+            <a class="partner-cta" href="${p.href || "#methodology"}">${p.cta || "Learn more"} &rarr;</a>
+          </div>
+        `).join("");
+      }
+
       function renderKPIs(rows, base) {
         if (!rows.length) return;
-        const best = rows[0];
-        const worst = rows[rows.length - 1];
-        const bestCode = getCode(best);
-        const worstCode = getCode(worst);
-
+        const best = rows[0], worst = rows[rows.length - 1];
+        const bestCode = getCode(best), worstCode = getCode(worst);
         document.getElementById("kpiBest").textContent = `${getName(bestCode)} (${bestCode})`;
         document.getElementById("kpiBestSub").textContent = `Score ${formatScore(best.score ?? 0)} vs ${base}`;
-
         document.getElementById("kpiWorst").textContent = `${getName(worstCode)} (${worstCode})`;
         document.getElementById("kpiWorstSub").textContent = `Score ${formatScore(worst.score ?? 0)} vs ${base}`;
 
-        const avg = rows.reduce((acc, r) => acc + Number(r.score ?? 0), 0) / rows.length;
+        const avg = rows.reduce((a, r) => a + Number(r.score ?? 0), 0) / rows.length;
         const avgEl = document.getElementById("kpiAvg");
         avgEl.textContent = formatScore(avg);
         avgEl.className = `kpi-value num ${avg >= 0 ? "pos" : "neg"}`;
@@ -477,12 +631,9 @@
         let up = 0, flat = 0, down = 0;
         rows.forEach((r) => {
           const t = String(r.momentum ?? r.trend ?? r.direction ?? "").toUpperCase();
-          if (t === "UP") up++;
-          else if (t === "DOWN") down++;
-          else flat++;
+          if (t === "UP") up++; else if (t === "DOWN") down++; else flat++;
         });
-        document.getElementById("kpiTrend").textContent = `${up} ↑  ·  ${flat} →  ·  ${down} ↓`;
-        document.getElementById("kpiTrendSub").textContent = "UP / FLAT / DOWN across pairs";
+        document.getElementById("kpiTrend").textContent = `${up} ↑ · ${flat} → · ${down} ↓`;
       }
 
       function renderDestinations() {
@@ -490,13 +641,10 @@
           const base = document.getElementById("baseSelect").value;
           const query = document.getElementById("destFilter").value.trim().toLowerCase();
           const wrap = document.getElementById("destWrap");
-          const rankingsMap = getRankingsMap(DATA);
-          const allRows = normalizeRows(rankingsMap[base]);
-
-          document.getElementById("destSubtitle").textContent =
-            `Relative value, spot rate, trend & 1-year rank from ${base} (${getName(base)})`;
+          const allRows = normalizeRows(getRankingsMap(DATA)[base]);
 
           renderKPIs(allRows, base);
+          renderPartners(base, allRows);
 
           const maxAbs = Math.max(1, ...allRows.map((r) => Math.abs(Number(r.score ?? r.avg_score ?? 0))));
           const filtered = allRows
@@ -506,8 +654,7 @@
               if (TREND_FILTER !== "ALL" && trend !== TREND_FILTER) return false;
               if (!query) return true;
               const code = getCode(r).toLowerCase();
-              const name = getName(getCode(r)).toLowerCase();
-              return code.includes(query) || name.includes(query);
+              return code.includes(query) || getName(getCode(r)).toLowerCase().includes(query);
             });
 
           if (!filtered.length) {
@@ -515,12 +662,16 @@
             return;
           }
 
+          if (!SELECTED_DEST || !filtered.some(({ r }) => getCode(r) === SELECTED_DEST)) {
+            SELECTED_DEST = getCode(filtered[0].r);
+          }
+
           let html = `
             <table>
               <thead>
                 <tr>
-                  <th>#</th><th>Destination</th><th>Code</th><th>Spot (${base}&rarr;)</th>
-                  <th>Score</th><th>Trend</th><th>1 Year Rank</th>
+                  <th>#</th><th>Destination</th><th>Code</th><th>Regime</th>
+                  <th>Spot (${base}&rarr;)</th><th>Score</th><th>Trend</th><th>1 Year Rank</th>
                 </tr>
               </thead>
               <tbody>
@@ -531,33 +682,41 @@
             const score = Number(r.score ?? r.avg_score ?? 0);
             const isPos = score >= 0;
             const barPct = Math.min(100, (Math.abs(score) / maxAbs) * 100);
-            const spot = r.spot ?? r.rate ?? r.fx_rate;
-            const trend = r.momentum ?? r.trend ?? r.direction;
+            const ctx = (CTX.currencies || {})[code] || {};
+            const selected = code === SELECTED_DEST;
 
             html += `
-              <tr>
+              <tr class="dest-row ${selected ? "selected" : ""}" data-code="${code}">
                 <td class="num">${rank}</td>
                 <td>${getName(code)}</td>
                 <td><span class="code-cell">${code || "-"}</span></td>
-                <td class="num">${formatSpot(spot)}</td>
+                <td>${regimeTag(ctx.regime)}</td>
+                <td class="num">${formatSpot(r.spot ?? r.rate ?? r.fx_rate)}</td>
                 <td>
                   <div class="score-cell">
                     <span class="num ${isPos ? "pos" : "neg"}">${formatScore(score)}</span>
-                    <div class="score-mini-track">
-                      <div class="score-mini-fill ${isPos ? "pos" : "neg"}" style="width:${barPct}%;"></div>
-                    </div>
+                    <div class="score-mini-track"><div class="score-mini-fill ${isPos ? "pos" : "neg"}" style="width:${barPct}%;"></div></div>
                   </div>
                 </td>
-                <td>${formatTrend(trend)}</td>
+                <td>${formatTrend(r.momentum ?? r.trend ?? r.direction)}</td>
                 <td>${renderRankBar(r, rank)}</td>
               </tr>
             `;
           });
 
           wrap.innerHTML = `${html}</tbody></table>`;
+
+          const activeRow = filtered.find(({ r }) => getCode(r) === SELECTED_DEST)?.r || filtered[0].r;
+          renderInspector(base, activeRow);
+
+          wrap.querySelectorAll(".dest-row").forEach((tr) => {
+            tr.addEventListener("click", () => {
+              SELECTED_DEST = tr.getAttribute("data-code");
+              renderDestinations();
+            });
+          });
         } catch (err) {
-          document.getElementById("destWrap").innerHTML =
-            `<div class="notice"><strong>Render error:</strong> ${err.message}</div>`;
+          document.getElementById("destWrap").innerHTML = `<div class="notice"><strong>Render error:</strong> ${err.message}</div>`;
         }
       }
 
@@ -566,26 +725,16 @@
           const wrap = document.getElementById("boardWrap");
           const rows = normalizeRows(DATA.leaderboard);
           const rankingsMap = getRankingsMap(DATA);
-
           if (!rows.length) {
             wrap.innerHTML = '<div class="notice">No leaderboard data available.</div>';
             return;
           }
-
-          let html = `
-            <table>
-              <thead>
-                <tr><th>#</th><th>Country / Bloc</th><th>Code</th><th>Avg Score</th><th>Trend</th></tr>
-              </thead>
-              <tbody>
-          `;
-
+          let html = '<table><thead><tr><th>#</th><th>Country / Bloc</th><th>Code</th><th>Avg Score</th><th>Trend</th></tr></thead><tbody>';
           rows.forEach((r, i) => {
             const code = getCode(r);
             const avg = Number(getAvgScore(r));
             const trend = r.momentum ?? r.trend ?? r.direction ?? LEADERBOARD_TRENDS[code] ?? "FLAT";
             const canSelect = Boolean(rankingsMap[code]);
-
             html += `
               <tr class="${canSelect ? "board-row" : ""}" ${canSelect ? `data-code="${code}" title="Switch home currency to ${code}"` : ""}>
                 <td class="num">${i + 1}</td>
@@ -596,33 +745,32 @@
               </tr>
             `;
           });
-
           wrap.innerHTML = `${html}</tbody></table>`;
-
           wrap.querySelectorAll(".board-row").forEach((tr) => {
             tr.addEventListener("click", () => {
               const code = tr.getAttribute("data-code");
               const select = document.getElementById("baseSelect");
               if (code && select.querySelector(`option[value="${code}"]`)) {
                 select.value = code;
+                SELECTED_DEST = null;
                 renderDestinations();
               }
             });
           });
         } catch (err) {
-          document.getElementById("boardWrap").innerHTML =
-            `<div class="notice"><strong>Leaderboard error:</strong> ${err.message}</div>`;
+          document.getElementById("boardWrap").innerHTML = `<div class="notice"><strong>Leaderboard error:</strong> ${err.message}</div>`;
         }
       }
 
       async function init() {
-        const res = await fetch("/data/scores.json", { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status} fetching /data/scores.json`);
-        const text = await res.text();
-        try {
-          DATA = JSON.parse(text);
-        } catch {
-          throw new Error("Invalid JSON returned from /data/scores.json");
+        const [scoresRes, ctxRes] = await Promise.all([
+          fetch("/data/scores.json", { cache: "no-store" }),
+          fetch("/data/context.json", { cache: "no-store" }).catch(() => null)
+        ]);
+        if (!scoresRes.ok) throw new Error(`HTTP ${scoresRes.status} fetching /data/scores.json`);
+        DATA = JSON.parse(await scoresRes.text());
+        if (ctxRes && ctxRes.ok) {
+          try { CTX = JSON.parse(await ctxRes.text()); } catch {}
         }
 
         const asOf = formatDate(DATA.as_of || DATA.date || DATA.generated_at);
@@ -633,8 +781,7 @@
         LEADERBOARD_TRENDS = computeLeaderboardTrends(rankingsMap);
 
         const select = document.getElementById("baseSelect");
-        const bases = Object.keys(rankingsMap).sort();
-        bases.forEach((code) => {
+        Object.keys(rankingsMap).sort().forEach((code) => {
           const opt = document.createElement("option");
           opt.value = code;
           opt.textContent = `${code} - ${getName(code)}`;
@@ -642,9 +789,8 @@
           select.appendChild(opt);
         });
 
-        select.addEventListener("change", renderDestinations);
+        select.addEventListener("change", () => { SELECTED_DEST = null; renderDestinations(); });
         document.getElementById("destFilter").addEventListener("input", renderDestinations);
-
         document.querySelectorAll(".chip-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             TREND_FILTER = btn.dataset.trend;
@@ -653,6 +799,10 @@
             renderDestinations();
           });
         });
+
+        const dlg = document.getElementById("methodDialog");
+        document.getElementById("openMethodBtn").addEventListener("click", () => dlg.showModal());
+        document.getElementById("closeMethodBtn").addEventListener("click", () => dlg.close());
 
         renderDestinations();
         renderLeaderboard();
