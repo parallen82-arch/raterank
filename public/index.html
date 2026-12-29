@@ -26,7 +26,6 @@
       --flat-bg: #f1f5f9;
       --flat-line: #cbd5e1;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
 
     * { box-sizing: border-box; }
@@ -48,7 +47,6 @@
       padding: 1.5rem 1.25rem 3rem;
     }
 
-    /* Header & Brand */
     .header {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -63,457 +61,126 @@
       margin-bottom: 1.1rem;
     }
 
-    .brand-lockup {
-      display: flex;
-      align-items: center;
-      gap: 0.95rem;
-    }
-
-    .logo-mark {
-      width: 44px;
-      height: 44px;
-      flex: 0 0 auto;
-      filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.14));
-    }
-
-    .brand-title-row {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      flex-wrap: wrap;
-    }
-
-    .brand-name {
-      margin: 0;
-      font-size: 1.55rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-    }
+    .brand-lockup { display: flex; align-items: center; gap: 0.95rem; }
+    .logo-mark { width: 44px; height: 44px; flex: 0 0 auto; filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.14)); }
+    .brand-title-row { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+    .brand-name { margin: 0; font-size: 1.55rem; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
 
     .pill {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.2rem 0.5rem;
-      border-radius: 999px;
-      background: #0f172a;
-      color: #f8fafc;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.2rem 0.5rem; border-radius: 999px; background: #0f172a; color: #f8fafc;
     }
+    .pill-teal { background: #ccfbf1; color: #115e59; border: 1px solid #99f6e4; }
+    .subtitle { margin: 0.2rem 0 0; font-size: 0.86rem; color: var(--muted); }
 
-    .pill-teal {
-      background: #ccfbf1;
-      color: #115e59;
-      border: 1px solid #99f6e4;
-    }
-
-    .subtitle {
-      margin: 0.2rem 0 0;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      flex-wrap: wrap;
-    }
-
-    .control-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.22rem;
-    }
-
-    .control-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
+    .controls { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; }
+    .control-group { display: flex; flex-direction: column; gap: 0.22rem; }
+    .control-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 
     select, input[type="text"] {
-      background: var(--surface-subtle);
-      border: 1px solid var(--line-strong);
-      border-radius: 10px;
-      padding: 0.52rem 0.8rem;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--ink);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      background: var(--surface-subtle); border: 1px solid var(--line-strong); border-radius: 10px;
+      padding: 0.52rem 0.8rem; font-size: 0.9rem; font-weight: 500; color: var(--ink);
     }
-
     select:focus, input[type="text"]:focus {
-      outline: none;
-      background: var(--surface);
-      border-color: var(--brand-accent);
+      outline: none; background: var(--surface); border-color: var(--brand-accent);
       box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
     }
 
-    /* KPI Strip */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.9rem;
-      margin-bottom: 1.15rem;
-    }
-
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; margin-bottom: 1.15rem; }
     .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 1rem 1.15rem;
-      box-shadow: var(--shadow-sm);
-      position: relative;
-      overflow: hidden;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 1rem 1.15rem; box-shadow: var(--shadow-sm); position: relative; overflow: hidden;
     }
-
     .kpi-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--ink), var(--brand-accent));
-      opacity: 0.7;
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--ink), var(--brand-accent)); opacity: 0.7;
     }
+    .kpi-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+    .kpi-value { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; margin-top: 0.35rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kpi-sub { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
 
-    .kpi-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .kpi-value {
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-top: 0.35rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .kpi-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 0.2rem;
-    }
-
-    /* Main Grid */
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.9fr) minmax(330px, 1fr);
-      gap: 1.05rem;
-      align-items: start;
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-    }
-
+    .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(330px, 1fr); gap: 1.05rem; align-items: start; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-sm); overflow: hidden; }
     .panel-header {
-      padding: 1rem 1.2rem;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.85rem;
-      flex-wrap: wrap;
+      padding: 1rem 1.2rem; border-bottom: 1px solid var(--line); display: flex;
+      justify-content: space-between; align-items: flex-start; gap: 0.85rem; flex-wrap: wrap;
       background: linear-gradient(180deg, #ffffff 0%, #fafbfd 100%);
     }
+    .panel-title { margin: 0; font-size: 1.03rem; font-weight: 750; letter-spacing: -0.015em; }
+    .panel-subtitle { font-size: 0.8rem; color: var(--muted); margin-top: 0.15rem; }
+    .panel-tools { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .search-input { width: 195px; padding: 0.42rem 0.7rem !important; font-size: 0.84rem !important; }
 
-    .panel-title {
-      margin: 0;
-      font-size: 1.03rem;
-      font-weight: 750;
-      letter-spacing: -0.015em;
-    }
+    .chip-group { display: inline-flex; background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 9px; padding: 2px; }
+    .chip-btn { border: 0; background: transparent; color: var(--ink-2); font-size: 0.76rem; font-weight: 650; padding: 0.32rem 0.58rem; border-radius: 7px; cursor: pointer; }
+    .chip-btn.active { background: var(--ink); color: #ffffff; }
 
-    .panel-subtitle {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 0.15rem;
-    }
-
-    .panel-tools {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .search-input {
-      width: 195px;
-      padding: 0.42rem 0.7rem !important;
-      font-size: 0.84rem !important;
-    }
-
-    .chip-group {
-      display: inline-flex;
-      background: var(--surface-subtle);
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 2px;
-    }
-
-    .chip-btn {
-      border: 0;
-      background: transparent;
-      color: var(--ink-2);
-      font-size: 0.76rem;
-      font-weight: 650;
-      padding: 0.32rem 0.58rem;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: background 0.12s ease, color 0.12s ease;
-    }
-
-    .chip-btn.active {
-      background: var(--ink);
-      color: #ffffff;
-    }
-
-    /* Tables */
-    .table-scroll {
-      max-height: 760px;
-      overflow: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.89rem;
-    }
-
+    .table-scroll { max-height: 760px; overflow: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; }
     thead th {
-      position: sticky;
-      top: 0;
-      z-index: 2;
-      background: #f8fafc;
-      color: var(--muted);
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.7rem 0.75rem;
-      text-align: left;
-      border-bottom: 1px solid var(--line);
-      white-space: nowrap;
+      position: sticky; top: 0; z-index: 2; background: #f8fafc; color: var(--muted);
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 0.7rem 0.75rem; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap;
     }
+    tbody td { padding: 0.65rem 0.75rem; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    tbody tr:hover { background: #f8fafc; }
+    .board-row { cursor: pointer; }
+    .board-row:hover { background: #f0fdfa !important; }
 
-    tbody td {
-      padding: 0.65rem 0.75rem;
-      border-bottom: 1px solid #f1f5f9;
-      vertical-align: middle;
-    }
-
-    tbody tr:hover {
-      background: #f8fafc;
-    }
-
-    .board-row {
-      cursor: pointer;
-    }
-
-    .board-row:hover {
-      background: #f0fdfa !important;
-    }
-
-    .num {
-      font-variant-numeric: tabular-nums;
-    }
-
+    .num { font-variant-numeric: tabular-nums; }
     .pos { color: var(--pos); font-weight: 700; }
     .neg { color: var(--neg); font-weight: 700; }
-
     .code-cell {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-      font-weight: 700;
-      font-size: 0.82rem;
-      color: var(--ink-2);
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
-      border-radius: 6px;
-      padding: 0.14rem 0.42rem;
-      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-weight: 700;
+      font-size: 0.82rem; color: var(--ink-2); background: #f1f5f9; border: 1px solid #e2e8f0;
+      border-radius: 6px; padding: 0.14rem 0.42rem; display: inline-block;
     }
 
-    .score-cell {
-      display: flex;
-      flex-direction: column;
-      gap: 0.22rem;
-      min-width: 72px;
-    }
-
-    .score-mini-track {
-      width: 100%;
-      height: 4px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .score-mini-fill {
-      height: 100%;
-      border-radius: 999px;
-    }
-
+    .score-cell { display: flex; flex-direction: column; gap: 0.22rem; min-width: 72px; }
+    .score-mini-track { width: 100%; height: 4px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .score-mini-fill { height: 100%; border-radius: 999px; }
     .score-mini-fill.pos { background: #059669; }
     .score-mini-fill.neg { background: #dc2626; }
 
-    /* Trend Badges */
     .trend-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 2.15rem;
-      height: 1.7rem;
-      padding: 0 0.45rem;
-      border-radius: 7px;
-      font-weight: 900;
-      font-size: 1.08rem;
-      line-height: 1;
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 2.15rem; height: 1.7rem; padding: 0 0.45rem; border-radius: 7px;
+      font-weight: 900; font-size: 1.08rem; line-height: 1;
     }
+    .trend-up { color: var(--pos); background: var(--pos-bg); border: 1px solid var(--pos-line); }
+    .trend-down { color: var(--neg); background: var(--neg-bg); border: 1px solid var(--neg-line); }
+    .trend-flat { color: var(--flat); background: var(--flat-bg); border: 1px solid var(--flat-line); }
 
-    .trend-up {
-      color: var(--pos);
-      background: var(--pos-bg);
-      border: 1px solid var(--pos-line);
-    }
-
-    .trend-down {
-      color: var(--neg);
-      background: var(--neg-bg);
-      border: 1px solid var(--neg-line);
-    }
-
-    .trend-flat {
-      color: var(--flat);
-      background: var(--flat-bg);
-      border: 1px solid var(--flat-line);
-    }
-
-    /* 1 Year Rank Range Bar */
-    .rank-bar-wrap {
-      min-width: 175px;
-      max-width: 225px;
-    }
-
-    .rank-track {
-      position: relative;
-      height: 8px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      margin: 6px 0 4px;
-    }
-
-    .rank-fill {
-      position: absolute;
-      inset: 0;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #a7f3d0 0%, #f1f5f9 52%, #fecaca 100%);
-    }
-
-    .rank-avg-tick {
-      position: absolute;
-      top: -3px;
-      width: 2px;
-      height: 14px;
-      background: #334155;
-      transform: translateX(-50%);
-      border-radius: 1px;
-    }
-
-    .rank-curr-dot {
-      position: absolute;
-      top: 50%;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      border: 2px solid #ffffff;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.35);
-    }
-
+    .rank-bar-wrap { min-width: 175px; max-width: 225px; }
+    .rank-track { position: relative; height: 8px; background: #e2e8f0; border-radius: 999px; margin: 6px 0 4px; }
+    .rank-fill { position: absolute; inset: 0; border-radius: 999px; background: linear-gradient(90deg, #a7f3d0 0%, #f1f5f9 52%, #fecaca 100%); }
+    .rank-avg-tick { position: absolute; top: -3px; width: 2px; height: 14px; background: #334155; transform: translateX(-50%); border-radius: 1px; }
+    .rank-curr-dot { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; transform: translate(-50%, -50%); border: 2px solid #ffffff; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.35); }
     .rank-curr-dot.good { background: #047857; }
     .rank-curr-dot.mid { background: #334155; }
     .rank-curr-dot.bad { background: #b91c1c; }
-
-    .rank-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.71rem;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-      gap: 0.35rem;
-    }
+    .rank-meta { display: flex; justify-content: space-between; font-size: 0.71rem; color: var(--muted); font-variant-numeric: tabular-nums; gap: 0.35rem; }
 
     .panel-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.85rem;
-      flex-wrap: wrap;
-      font-size: 0.76rem;
-      color: var(--muted);
-      padding: 0.65rem 1.2rem;
-      border-top: 1px solid var(--line);
-      background: var(--surface-subtle);
+      display: flex; justify-content: space-between; align-items: center; gap: 0.85rem;
+      flex-wrap: wrap; font-size: 0.76rem; color: var(--muted); padding: 0.65rem 1.2rem;
+      border-top: 1px solid var(--line); background: var(--surface-subtle);
     }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .legend-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #047857;
-    }
-
-    .legend-tick {
-      width: 2px;
-      height: 10px;
-      background: #334155;
-    }
+    .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .legend-dot { width: 9px; height: 9px; border-radius: 50%; background: #047857; }
+    .legend-tick { width: 2px; height: 10px; background: #334155; }
 
     .footer {
-      margin-top: 1.5rem;
-      padding: 1rem 1.25rem;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.8rem;
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
+      margin-top: 1.5rem; padding: 1rem 1.25rem; border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 0.8rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
     }
-
-    .notice {
-      padding: 1.5rem 1.2rem;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
+    .notice { padding: 1.25rem 1.2rem; color: var(--muted); font-size: 0.9rem; }
+    .notice strong { color: var(--ink); }
 
     @media (max-width: 1080px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .dashboard-grid { grid-template-columns: 1fr; }
     }
-
     @media (max-width: 560px) {
       .kpi-grid { grid-template-columns: 1fr; }
       .search-input { width: 100%; }
@@ -524,7 +191,6 @@
   <div class="container">
     <header class="header">
       <div class="brand-lockup">
-        <!-- RateRank Brand Mark -->
         <svg class="logo-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <rect width="48" height="48" rx="13" fill="#0F172A" />
           <circle cx="24" cy="24" r="16.5" stroke="#1E293B" stroke-width="1.5" />
@@ -539,311 +205,3 @@
             <span class="pill">FX Index</span>
             <span class="pill pill-teal">Daily EOD</span>
           </div>
-          <p class="subtitle" id="meta">Loading reference rates &amp; composite scores…</p>
-        </div>
-      </div>
-
-      <div class="controls">
-        <div class="control-group">
-          <label class="control-label" for="baseSelect">Home Currency</label>
-          <select id="baseSelect"></select>
-        </div>
-      </div>
-    </header>
-
-    <section class="kpi-grid" aria-label="Key summary metrics">
-      <div class="kpi-card">
-        <div class="kpi-label">Strongest Value</div>
-        <div class="kpi-value" id="kpiBest">—</div>
-        <div class="kpi-sub" id="kpiBestSub">—</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Weakest Value</div>
-        <div class="kpi-value" id="kpiWorst">—</div>
-        <div class="kpi-sub" id="kpiWorstSub">—</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Board Average</div>
-        <div class="kpi-value" id="kpiAvg">—</div>
-        <div class="kpi-sub" id="kpiAvgSub">—</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Momentum Breadth</div>
-        <div class="kpi-value" id="kpiTrend">—</div>
-        <div class="kpi-sub" id="kpiTrendSub">50d / 200d moving-average regime</div>
-      </div>
-    </section>
-
-    <main class="dashboard-grid">
-      <section class="panel">
-        <div class="panel-header">
-          <div>
-            <h2 class="panel-title">Destination Rankings</h2>
-            <div class="panel-subtitle" id="destSubtitle">Relative value, spot rate, trend &amp; 1-year rank distribution</div>
-          </div>
-          <div class="panel-tools">
-            <div class="chip-group" role="group" aria-label="Trend filter">
-              <button class="chip-btn active" data-trend="ALL">All</button>
-              <button class="chip-btn" data-trend="UP">UP</button>
-              <button class="chip-btn" data-trend="DOWN">DOWN</button>
-            </div>
-            <input
-              type="text"
-              id="destFilter"
-              class="search-input"
-              placeholder="Search country or code…"
-              aria-label="Search country or code"
-            />
-          </div>
-        </div>
-        <div class="table-scroll" id="destWrap"></div>
-        <div class="panel-footer">
-          <span class="legend-item"><strong>1Y Bar:</strong> Best (left) &rarr; Worst (right)</span>
-          <span class="legend-item"><span class="legend-dot"></span>Current rank</span>
-          <span class="legend-item"><span class="legend-tick"></span>1Y mean</span>
-        </div>
-      </section>
-
-      <section class="panel">
-        <div class="panel-header">
-          <div>
-            <h2 class="panel-title">Currency Leaderboard</h2>
-            <div class="panel-subtitle">Click any row to set as home currency</div>
-          </div>
-        </div>
-        <div class="table-scroll" id="boardWrap"></div>
-        <div class="panel-footer">
-          <span>Consensus trend computed across pair matrix</span>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <span>RateRank · Log Z-score hybrid value &amp; 50/200d trend model</span>
-      <span>For informational purposes only; reference rates are not executable FX quotes.</span>
-    </footer>
-  </div>
-
-  <script>
-    const COUNTRY_NAMES = {
-      AED: "United Arab Emirates", AFN: "Afghanistan", ALL: "Albania", AMD: "Armenia",
-      ANG: "Curaçao & Sint Maarten", AOA: "Angola", ARS: "Argentina", AUD: "Australia",
-      AWG: "Aruba", AZN: "Azerbaijan", BAM: "Bosnia & Herzegovina", BBD: "Barbados",
-      BDT: "Bangladesh", BGN: "Bulgaria", BHD: "Bahrain", BIF: "Burundi",
-      BMD: "Bermuda", BND: "Brunei", BOB: "Bolivia", BRL: "Brazil",
-      BSD: "Bahamas", BTN: "Bhutan", BWP: "Botswana", BYN: "Belarus",
-      BZD: "Belize", CAD: "Canada", CDF: "DR Congo", CHF: "Switzerland",
-      CLP: "Chile", CNY: "China", COP: "Colombia", CRC: "Costa Rica",
-      CUP: "Cuba", CVE: "Cabo Verde", CZK: "Czechia", DJF: "Djibouti",
-      DKK: "Denmark", DOP: "Dominican Republic", DZD: "Algeria", EGP: "Egypt",
-      ERN: "Eritrea", ETB: "Ethiopia", EUR: "Eurozone (20 countries)", FJD: "Fiji",
-      FKP: "Falkland Islands", GBP: "United Kingdom", GEL: "Georgia", GHS: "Ghana",
-      GIP: "Gibraltar", GMD: "Gambia", GNF: "Guinea", GTQ: "Guatemala",
-      GYD: "Guyana", HKD: "Hong Kong", HNL: "Honduras", HTG: "Haiti",
-      HUF: "Hungary", IDR: "Indonesia", ILS: "Israel", INR: "India",
-      IQD: "Iraq", IRR: "Iran", ISK: "Iceland", JMD: "Jamaica",
-      JOD: "Jordan", JPY: "Japan", KES: "Kenya", KGS: "Kyrgyzstan",
-      KHR: "Cambodia", KMF: "Comoros", KPW: "North Korea", KRW: "South Korea",
-      KWD: "Kuwait", KYD: "Cayman Islands", KZT: "Kazakhstan", LAK: "Laos",
-      LBP: "Lebanon", LKR: "Sri Lanka", LRD: "Liberia", LSL: "Lesotho",
-      LYD: "Libya", MAD: "Morocco", MDL: "Moldova", MGA: "Madagascar",
-      MKD: "North Macedonia", MMK: "Myanmar", MNT: "Mongolia", MOP: "Macau",
-      MRU: "Mauritania", MUR: "Mauritius", MVR: "Maldives", MWK: "Malawi",
-      MXN: "Mexico", MYR: "Malaysia", MZN: "Mozambique", NAD: "Namibia",
-      NGN: "Nigeria", NIO: "Nicaragua", NOK: "Norway", NPR: "Nepal",
-      NZD: "New Zealand", OMR: "Oman", PAB: "Panama", PEN: "Peru",
-      PGK: "Papua New Guinea", PHP: "Philippines", PKR: "Pakistan", PLN: "Poland",
-      PYG: "Paraguay", QAR: "Qatar", RON: "Romania", RSD: "Serbia",
-      RUB: "Russia", RWF: "Rwanda", SAR: "Saudi Arabia", SBD: "Solomon Islands",
-      SCR: "Seychelles", SDG: "Sudan", SEK: "Sweden", SGD: "Singapore",
-      SHP: "Saint Helena", SLE: "Sierra Leone", SOS: "Somalia", SRD: "Suriname",
-      SSP: "South Sudan", STN: "São Tomé & Príncipe", SYP: "Syria", SZL: "Eswatini",
-      THB: "Thailand", TJS: "Tajikistan", TMT: "Turkmenistan", TND: "Tunisia",
-      TOP: "Tonga", TRY: "Turkey", TTD: "Trinidad & Tobago", TWD: "Taiwan",
-      TZS: "Tanzania", UAH: "Ukraine", UGX: "Uganda", USD: "United States",
-      UYU: "Uruguay", UZS: "Uzbekistan", VES: "Venezuela", VND: "Vietnam",
-      VUV: "Vanuatu", WST: "Samoa", XAF: "Central African CFA (6 countries)",
-      XCD: "East Caribbean (8 territories)", XOF: "West African CFA (8 countries)",
-      XPF: "CFP Franc (3 territories)", YER: "Yemen", ZAR: "South Africa",
-      ZMW: "Zambia", ZWG: "Zimbabwe"
-    };
-
-    let DATA = null;
-    let LEADERBOARD_TRENDS = {};
-    let TREND_FILTER = "ALL";
-
-    function formatDate(raw) {
-      if (!raw) return "unknown date";
-      const match = String(raw).match(/^(\d{4}-\d{2}-\d{2})/);
-      return match ? match[1] : String(raw);
-    }
-
-    function formatSpot(val) {
-      if (val === undefined || val === null || val === "") return "—";
-      const num = Number(val);
-      if (Number.isNaN(num)) return String(val);
-      return num.toLocaleString("en-GB", {
-        minimumFractionDigits: 4,
-        maximumFractionDigits: 4
-      });
-    }
-
-    function formatScore(val) {
-      if (val === undefined || val === null || val === "") return "—";
-      const num = Number(val);
-      return Number.isNaN(num) ? String(val) : num.toFixed(2).replace(/\.00$/, "");
-    }
-
-    function formatTrend(tag) {
-      const t = String(tag || "").toUpperCase();
-      if (t === "UP") return `<span class="trend-badge trend-up" title="UP (50d above 200d)">&#8593;</span>`;
-      if (t === "DOWN") return `<span class="trend-badge trend-down" title="DOWN (50d below 200d)">&#8595;</span>`;
-      return `<span class="trend-badge trend-flat" title="FLAT">&#8594;</span>`;
-    }
-
-    function pickFirst(obj, keys) {
-      for (const k of keys) {
-        if (obj[k] !== undefined && obj[k] !== null && obj[k] !== "") return obj[k];
-      }
-      return undefined;
-    }
-
-    function getName(code) {
-      return COUNTRY_NAMES[code] || code || "—";
-    }
-
-    function getCode(r) {
-      return r.code || r.currency || r.ccy || r.symbol || r.destination || "";
-    }
-
-    function getAvgScore(r) {
-      return r.avg_score ?? r.score ?? r.avgScore ?? 0;
-    }
-
-    function getRankingsMap(data) {
-      const candidates = [
-        data.rankings, data.by_base, data.destinations, data.bases,
-        data.scores_by_base, data.matrix, data.pairs, data.by_home, data.data
-      ];
-      for (const c of candidates) {
-        if (c && typeof c === "object" && !Array.isArray(c) && Object.keys(c).length > 0) {
-          return c;
-        }
-      }
-      return {};
-    }
-
-    function normalizeRows(entry) {
-      if (Array.isArray(entry)) return entry;
-      if (entry && typeof entry === "object") {
-        return Object.entries(entry).map(([code, val]) => ({
-          code,
-          ...(typeof val === "object" && val !== null ? val : { score: val })
-        }));
-      }
-      return [];
-    }
-
-    function computeLeaderboardTrends(rankingsMap) {
-      const counts = {};
-      Object.values(rankingsMap).forEach((entry) => {
-        normalizeRows(entry).forEach((r) => {
-          const code = getCode(r);
-          if (!code) return;
-          if (!counts[code]) counts[code] = { sum: 0, n: 0 };
-          const t = String(r.momentum ?? r.trend ?? r.direction ?? "").toUpperCase();
-          if (t === "UP") counts[code].sum += 1;
-          else if (t === "DOWN") counts[code].sum -= 1;
-          counts[code].n += 1;
-        });
-      });
-      const result = {};
-      Object.entries(counts).forEach(([code, { sum, n }]) => {
-        if (!n) result[code] = "FLAT";
-        else if (sum / n > 0.15) result[code] = "UP";
-        else if (sum / n < -0.15) result[code] = "DOWN";
-        else result[code] = "FLAT";
-      });
-      return result;
-    }
-
-    function renderRankBar(r, currentRank) {
-      const direct = pickFirst(r, [
-        "rank_stats", "rank365", "rank_365", "rank_365d", "rank365d",
-        "rank_range", "history_365d", "stats_365d"
-      ]);
-      const source = direct && typeof direct === "object" ? direct : r;
-      const best = Number(pickFirst(source, ["best_365d", "best", "min", "best_rank", "rank_best", "low"]));
-      const worst = Number(pickFirst(source, ["worst_365d", "worst", "max", "worst_rank", "rank_worst", "high"]));
-      const avg = Number(pickFirst(source, ["mean_365d", "avg_365d", "avg", "mean", "avg_rank", "rank_avg"]));
-
-      if (Number.isNaN(best) || Number.isNaN(worst) || worst <= best) {
-        return `<span class="subtitle">—</span>`;
-      }
-
-      const span = worst - best;
-      const clampPct = (v) => Math.max(0, Math.min(100, ((v - best) / span) * 100));
-      const currPct = clampPct(currentRank);
-      const avgPct = !Number.isNaN(avg) ? clampPct(avg) : null;
-
-      let dotClass = "mid";
-      if (currPct <= 33) dotClass = "good";
-      else if (currPct >= 67) dotClass = "bad";
-
-      const title = `Current: #${currentRank} | Best: #${best} | Worst: #${worst}` +
-        (!Number.isNaN(avg) ? ` | 1Y Avg: ${avg}` : "");
-
-      return `
-        <div class="rank-bar-wrap" title="${title}">
-          <div class="rank-track">
-            <div class="rank-fill"></div>
-            ${avgPct !== null ? `<div class="rank-avg-tick" style="left:${avgPct}\%;"></div>` : ""} <div class="rank-curr-dot ${dotClass}" style="left:${currPct}\%;"></div> </div> <div class="rank-meta"> <span>Best ${best}</span> <span>${!Number.isNaN(avg) ? `Avg ${avg}` : ""}</span>
-            <span>Worst ${worst}</span>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderKPIs(rows, base) {
-      if (!rows.length) return;
-      const best = rows[0];
-      const worst = rows[rows.length - 1];
-      const bestCode = getCode(best);
-      const worstCode = getCode(worst);
-
-      document.getElementById("kpiBest").textContent = `${getName(bestCode)} (${bestCode})`;
-      document.getElementById("kpiBestSub").textContent = `Score ${formatScore(best.score ?? 0)} vs ${base}`;
-
-      document.getElementById("kpiWorst").textContent = `${getName(worstCode)} (${worstCode})`;
-      document.getElementById("kpiWorstSub").textContent = `Score ${formatScore(worst.score ?? 0)} vs ${base}`;
-
-      const avg = rows.reduce((acc, r) => acc + Number(r.score ?? 0), 0) / rows.length;
-      const avgEl = document.getElementById("kpiAvg");
-      avgEl.textContent = formatScore(avg);
-      avgEl.className = `kpi-value num ${avg >= 0 ? "pos" : "neg"}`;
-      document.getElementById("kpiAvgSub").textContent = `Across ${rows.length} destinations`;
-
-      let up = 0, flat = 0, down = 0;
-      rows.forEach((r) => {
-        const t = String(r.momentum ?? r.trend ?? r.direction ?? "").toUpperCase();
-        if (t === "UP") up++;
-        else if (t === "DOWN") down++;
-        else flat++;
-      });
-      document.getElementById("kpiTrend").textContent = `${up} ↑  ·  ${flat} →  ·  ${down} ↓`;
-      document.getElementById("kpiTrendSub").textContent = `UP / FLAT / DOWN across pairs`;
-    }
-
-    function renderDestinations() {
-      const base = document.getElementById("baseSelect").value;
-      const query = document.getElementById("destFilter").value.trim().toLowerCase();
-      const wrap = document.getElementById("destWrap");
-      const rankingsMap = getRankingsMap(DATA);
-      const allRows = normalizeRows(rankingsMap[base]);
-
-      document.getElementById("destSubtitle").textContent =
-        `Relative value, spot rate, trend & 1-year rank from ${base} (${getName(base)})`;
-
-      renderKPIs(allRows, base);
-
-      const maxAbs = Math.
