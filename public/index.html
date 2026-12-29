@@ -1,54 +1,211 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>RateRank — Relative FX Value &amp; Momentum</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RateRank</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #111827; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: baseline; margin-bottom: 1.5rem; }
-    select, button { padding: 0.45rem 0.75rem; font-size: 0.95rem; }
-    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
-    th, td { text-align: left; padding: 0.55rem 0.5rem; border-bottom: 1px solid #e5e7eb; font-size: 0.92rem; }
-    .pos { color: #065f46; font-weight: 600; }
-    .neg { color: #991b1b; font-weight: 600; }
-    .meta { color: #4b5563; font-size: 0.85rem; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 1050px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      color: #111;
+    }
+    h1 { margin-bottom: 0.25rem; }
+    .subtitle { color: #555; font-size: 0.9rem; margin-bottom: 1.25rem; }
+    .controls {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    button, select {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button.active {
+      font-weight: 600;
+      border: 2px solid #111;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 0.55rem 0.65rem;
+      text-align: left;
+      border-bottom: 1px solid #e5e5e5;
+    }
+    th { font-weight: 600; }
+    .pos { color: #0b7a3b; font-weight: 600; }
+    .neg { color: #b91c1c; font-weight: 600; }
+    .trend-up { color: #0b7a3b; font-weight: 700; font-size: 1.15rem; }
+    .trend-down { color: #b91c1c; font-weight: 700; font-size: 1.15rem; }
+    .trend-flat { color: #111111; font-weight: 700; font-size: 1.15rem; }
+    .code-cell { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1 style="margin:0;">RateRank</h1>
-      <div class="meta" id="meta">Loading scores…</div>
-    </div>
-    <div>
-      <label for="homeSelect">Home currency:</label>
-      <select id="homeSelect"></select>
-      <button id="tabPairs" type="button">Destination Rankings</button>
-      <button id="tabBoard" type="button">Currency Leaderboard</button>
-    </div>
-  </header>
+  <h1>RateRank</h1>
+  <div class="subtitle" id="meta">Loading data…</div>
 
-  <main id="content"></main>
-  <p class="meta" id="disclaimer" style="margin-top:2rem;"></p>
+  <div class="controls">
+    <label for="baseSelect">Home currency:</label>
+    <select id="baseSelect"></select>
+    <button id="btnDest" class="active">Destination Rankings</button>
+    <button id="btnBoard">Currency Leaderboard</button>
+  </div>
+
+  <div id="tableWrap"></div>
 
   <script>
-    let data = null;
-    let mode = "pairs";
+    const COUNTRY_NAMES = {
+      AED: "United Arab Emirates", AFN: "Afghanistan", ALL: "Albania", AMD: "Armenia",
+      ANG: "Curaçao & Sint Maarten", AOA: "Angola", ARS: "Argentina", AUD: "Australia",
+      AWG: "Aruba", AZN: "Azerbaijan", BAM: "Bosnia & Herzegovina", BBD: "Barbados",
+      BDT: "Bangladesh", BGN: "Bulgaria", BHD: "Bahrain", BIF: "Burundi",
+      BMD: "Bermuda", BND: "Brunei", BOB: "Bolivia", BRL: "Brazil",
+      BSD: "Bahamas", BTN: "Bhutan", BWP: "Botswana", BYN: "Belarus",
+      BZD: "Belize", CAD: "Canada", CDF: "DR Congo", CHF: "Switzerland",
+      CLP: "Chile", CNY: "China", COP: "Colombia", CRC: "Costa Rica",
+      CUP: "Cuba", CVE: "Cabo Verde", CZK: "Czechia", DJF: "Djibouti",
+      DKK: "Denmark", DOP: "Dominican Republic", DZD: "Algeria", EGP: "Egypt",
+      ERN: "Eritrea", ETB: "Ethiopia", EUR: "Eurozone (20 countries)", FJD: "Fiji",
+      FKP: "Falkland Islands", GBP: "United Kingdom", GEL: "Georgia", GHS: "Ghana",
+      GIP: "Gibraltar", GMD: "Gambia", GNF: "Guinea", GTQ: "Guatemala",
+      GYD: "Guyana", HKD: "Hong Kong", HNL: "Honduras", HTG: "Haiti",
+      HUF: "Hungary", IDR: "Indonesia", ILS: "Israel", INR: "India",
+      IQD: "Iraq", IRR: "Iran", ISK: "Iceland", JMD: "Jamaica",
+      JOD: "Jordan", JPY: "Japan", KES: "Kenya", KGS: "Kyrgyzstan",
+      KHR: "Cambodia", KMF: "Comoros", KPW: "North Korea", KRW: "South Korea",
+      KWD: "Kuwait", KYD: "Cayman Islands", KZT: "Kazakhstan", LAK: "Laos",
+      LBP: "Lebanon", LKR: "Sri Lanka", LRD: "Liberia", LSL: "Lesotho",
+      LYD: "Libya", MAD: "Morocco", MDL: "Moldova", MGA: "Madagascar",
+      MKD: "North Macedonia", MMK: "Myanmar", MNT: "Mongolia", MOP: "Macau",
+      MRU: "Mauritania", MUR: "Mauritius", MVR: "Maldives", MWK: "Malawi",
+      MXN: "Mexico", MYR: "Malaysia", MZN: "Mozambique", NAD: "Namibia",
+      NGN: "Nigeria", NIO: "Nicaragua", NOK: "Norway", NPR: "Nepal",
+      NZD: "New Zealand", OMR: "Oman", PAB: "Panama", PEN: "Peru",
+      PGK: "Papua New Guinea", PHP: "Philippines", PKR: "Pakistan", PLN: "Poland",
+      PYG: "Paraguay", QAR: "Qatar", RON: "Romania", RSD: "Serbia",
+      RUB: "Russia", RWF: "Rwanda", SAR: "Saudi Arabia", SBD: "Solomon Islands",
+      SCR: "Seychelles", SDG: "Sudan", SEK: "Sweden", SGD: "Singapore",
+      SHP: "Saint Helena", SLE: "Sierra Leone", SOS: "Somalia", SRD: "Suriname",
+      SSP: "South Sudan", STN: "São Tomé & Príncipe", SYP: "Syria", SZL: "Eswatini",
+      THB: "Thailand", TJS: "Tajikistan", TMT: "Turkmenistan", TND: "Tunisia",
+      TOP: "Tonga", TRY: "Turkey", TTD: "Trinidad & Tobago", TWD: "Taiwan",
+      TZS: "Tanzania", UAH: "Ukraine", UGX: "Uganda", USD: "United States",
+      UYU: "Uruguay", UZS: "Uzbekistan", VES: "Venezuela", VND: "Vietnam",
+      VUV: "Vanuatu", WST: "Samoa", XAF: "Central African CFA (6 countries)",
+      XCD: "East Caribbean (8 territories)", XOF: "West African CFA (8 countries)",
+      XPF: "CFP Franc (3 territories)", YER: "Yemen", ZAR: "South Africa",
+      ZMW: "Zambia", ZWG: "Zimbabwe"
+    };
+
+    let DATA = null;
+    let MODE = "dest";
+
+    function formatSpot(val) {
+      const num = Number(val);
+      if (Number.isNaN(num)) return val;
+      return num.toLocaleString("en-GB", {
+        minimumFractionDigits: 4,
+        maximumFractionDigits: 4
+      });
+    }
+
+    function formatTrend(tag) {
+      const t = String(tag || "").toUpperCase();
+      if (t === "UP") return `<span class="trend-up" title="UP">&#8593;</span>`;
+      if (t === "DOWN") return `<span class="trend-down" title="DOWN">&#8595;</span>`;
+      return `<span class="trend-flat" title="FLAT">&#8594;</span>`;
+    }
+
+    function getName(code) {
+      return COUNTRY_NAMES[code] || code;
+    }
+
+    function render() {
+      if (!DATA) return;
+      const base = document.getElementById("baseSelect").value;
+      const wrap = document.getElementById("tableWrap");
+
+      if (MODE === "dest") {
+        const rows = (DATA.rankings && DATA.rankings[base]) || [];
+        let html = `
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Destination</th>
+                <th>Code</th>
+                <th>Spot (${base}&rarr;)</th>
+                <th>Score</th>
+                <th>Trend</th>
+                <th>365d Rank (Best/Worst)</th>
+              </tr>
+            </thead>
+            <tbody>
+        `;
+        rows.forEach((r, i) => {
+          const scoreClass = r.score >= 0 ? "pos" : "neg";
+          html += `
+            <tr>
+              <td>${i + 1}</td>
+              <td>${getName(r.code)}</td>
+              <td class="code-cell">${r.code}</td>
+              <td>${formatSpot(r.spot)}</td>
+              <td class="${scoreClass}">${r.score}</td>
+              <td>${formatTrend(r.momentum)}</td>
+              <td>${r.rank_stats || "—"}</td>
+            </tr>
+          `;
+        });
+        html += `</tbody></table>`;
+        wrap.innerHTML = html;
+      } else {
+        const rows = DATA.leaderboard || [];
+        let html = `
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Country / Bloc</th>
+                <th>Code</th>
+                <th>Avg Score</th>
+              </tr>
+            </thead>
+            <tbody>
+        `;
+        rows.forEach((r, i) => {
+          const scoreClass = r.avg_score >= 0 ? "pos" : "neg";
+          html += `
+            <tr>
+              <td>${i + 1}</td>
+              <td>${getName(r.code)}</td>
+              <td class="code-cell">${r.code}</td>
+              <td class="${scoreClass}">${r.avg_score}</td>
+            </tr>
+          `;
+        });
+        html += `</tbody></table>`;
+        wrap.innerHTML = html;
+      }
+    }
 
     async function init() {
-      const res = await fetch("/data/scores.json", { cache: "no-store" });
-      if (!res.ok) {
-        document.getElementById("meta").textContent = "scores.json not generated yet — run the GitHub Action first.";
-        return;
-      }
-      data = await res.json();
+      const res = await fetch("/data/scores.json");
+      DATA = await res.json();
       document.getElementById("meta").textContent =
-        `Data through ${data.data_end_date} · ${data.source}`;
-      document.getElementById("disclaimer").textContent = data.disclaimer;
+        `Data through ${DATA.as_of} · Frankfurter API v2 (Blended Central Bank & Official Reference Rates)`;
 
-      const select = document.getElementById("homeSelect");
-      data.currencies.forEach(code => {
+      const select = document.getElementById("baseSelect");
+      const bases = Object.keys(DATA.rankings || {}).sort();
+      bases.forEach((code) => {
         const opt = document.createElement("option");
         opt.value = code;
         opt.textContent = code;
@@ -57,48 +214,25 @@
       });
 
       select.addEventListener("change", render);
-      document.getElementById("tabPairs").addEventListener("click", () => { mode = "pairs"; render(); });
-      document.getElementById("tabBoard").addEventListener("click", () => { mode = "board"; render(); });
+      document.getElementById("btnDest").addEventListener("click", () => {
+        MODE = "dest";
+        document.getElementById("btnDest").classList.add("active");
+        document.getElementById("btnBoard").classList.remove("active");
+        render();
+      });
+      document.getElementById("btnBoard").addEventListener("click", () => {
+        MODE = "board";
+        document.getElementById("btnBoard").classList.add("active");
+        document.getElementById("btnDest").classList.remove("active");
+        render();
+      });
+
       render();
     }
 
-    function render() {
-      if (!data) return;
-      const home = document.getElementById("homeSelect").value;
-      const main = document.getElementById("content");
-
-      if (mode === "board") {
-        const rows = data.leaderboard.map(r => `
-          <tr>
-            <td>${r.rank}</td>
-            <td>${r.currency}${r.bloc ? ` <span class="meta">(${r.bloc})</span>` : ""}</td>
-            <td class="${r.avg_score >= 0 ? "pos" : "neg"}">${r.avg_score}</td>
-          </tr>`).join("");
-        main.innerHTML = `<table><thead><tr><th>#</th><th>Currency</th><th>Avg Score</th></tr></thead><tbody>${rows}</tbody></table>`;
-        return;
-      }
-
-      const rows = (data.pairs[home] || []).map(r => {
-        const s = r.rank_365d || {};
-        const r365 = s.best_365d != null ? `${s.best_365d} / ${s.worst_365d} (avg ${s.mean_365d})` : "—";
-        return `
-          <tr>
-            <td>${r.rank}</td>
-            <td>${r.currency}${r.bloc ? ` <span class="meta">(${r.bloc})</span>` : ""}</td>
-            <td>${r.spot}</td>
-            <td class="${r.score >= 0 ? "pos" : "neg"}">${r.score}</td>
-            <td>${r.trend}</td>
-            <td class="meta">${r365}</td>
-          </tr>`;
-      }).join("");
-      main.innerHTML = `
-        <table>
-          <thead><tr><th>#</th><th>Destination</th><th>Spot (${home}→)</th><th>Score</th><th>50/200d</th><th>365d Rank (Best/Worst)</th></tr></thead>
-          <tbody>${rows}</tbody>
-        </table>`;
-    }
-
-    init();
+    init().catch(() => {
+      document.getElementById("meta").textContent = "scores.json not generated yet.";
+    });
   </script>
 </body>
 </html>
