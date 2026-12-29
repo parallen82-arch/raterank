@@ -22,7 +22,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run unit tests
-        run: pytest tests/test_scoring.py
+        run: PYTHONPATH=. pytest tests/test_scoring.py
 
       - name: Build daily scores.json
         run: python scripts/build_scores.py
