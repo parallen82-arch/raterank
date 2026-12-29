@@ -179,9 +179,15 @@
       ]);
 
       if (direct && typeof direct === "object") {
-        const best = pickFirst(direct, ["best", "min", "best_rank", "rank_best", "low"]);
-        const worst = pickFirst(direct, ["worst", "max", "worst_rank", "rank_worst", "high"]);
-        const avg = pickFirst(direct, ["avg", "mean", "avg_rank", "rank_avg"]);
+        const best = pickFirst(direct, [
+          "best_365d", "best", "min", "best_rank", "rank_best", "low"
+        ]);
+        const worst = pickFirst(direct, [
+          "worst_365d", "worst", "max", "worst_rank", "rank_worst", "high"
+        ]);
+        const avg = pickFirst(direct, [
+          "mean_365d", "avg_365d", "avg", "mean", "avg_rank", "rank_avg"
+        ]);
         if (best !== undefined && worst !== undefined) {
           return avg !== undefined ? `${best} / ${worst} (avg ${avg})` : `${best} / ${worst}`;
         }
@@ -198,7 +204,7 @@
         "worst_365d", "worst_rank_365d", "rank_worst", "worst", "max_rank_365d"
       ]);
       const avg = pickFirst(r, [
-        "avg_rank_365d", "rank_avg_365d", "avg_rank", "rank_avg"
+        "mean_365d", "avg_rank_365d", "rank_avg_365d", "avg_rank", "rank_avg"
       ]);
 
       if (best !== undefined && worst !== undefined) {
