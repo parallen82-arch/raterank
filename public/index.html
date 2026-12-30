@@ -104,7 +104,7 @@
     .kpi-value { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; margin-top: 0.3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .kpi-sub { font-size: 0.79rem; color: var(--muted); margin-top: 0.18rem; }
 
-    .dashboard-grid { display: grid; grid-template-columns: minmax(0, 2.05fr) minmax(310px, 1fr); gap: 1rem; align-items: start; }
+    .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(360px, 1fr); gap: 1rem; align-items: start; }
     .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-sm); overflow: hidden; }
     .panel-header {
       padding: 0.95rem 1.15rem; border-bottom: 1px solid var(--line); display: flex;
@@ -114,7 +114,8 @@
     .panel-title { margin: 0; font-size: 1.02rem; font-weight: 750; letter-spacing: -0.015em; }
     .panel-subtitle { font-size: 0.79rem; color: var(--muted); margin-top: 0.12rem; }
     .panel-tools { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
-    .search-input { width: 180px; padding: 0.4rem 0.68rem !important; font-size: 0.83rem !important; }
+    .search-input { width: 175px; padding: 0.4rem 0.68rem !important; font-size: 0.83rem !important; }
+    .search-input-compact { width: 155px; padding: 0.38rem 0.64rem !important; font-size: 0.82rem !important; }
 
     .chip-group { display: inline-flex; background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 9px; padding: 2px; }
     .chip-btn { border: 0; background: transparent; color: var(--ink-2); font-size: 0.75rem; font-weight: 650; padding: 0.3rem 0.55rem; border-radius: 7px; cursor: pointer; }
@@ -146,13 +147,9 @@
 
     .tag {
       display: inline-block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.04em; padding: 0.14rem 0.42rem; border-radius: 999px; border: 1px solid transparent;
+      letter-spacing: 0.04em; padding: 0.14rem 0.48rem; border-radius: 999px; border: 1px solid transparent;
     }
-    .tag-floating { background: #ecfeff; color: #155e75; border-color: #a5f3fc; }
     .tag-managed { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
-    .tag-peg { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
-    .tag-controls { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-line); }
-    .tag-unclassified { background: #f8fafc; color: var(--muted); border-color: var(--line-strong); }
 
     .score-cell { display: flex; flex-direction: column; gap: 0.2rem; min-width: 68px; }
     .score-mini-track { width: 100%; height: 4px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
@@ -183,7 +180,7 @@
       margin-top: 1rem; background: var(--surface); border: 1px solid var(--line);
       border-radius: 16px; padding: 1.05rem 1.2rem; box-shadow: var(--shadow-sm);
     }
-    .inspector-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+    .inspector-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
     .meta-box { background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 10px; padding: 0.65rem 0.75rem; }
     .meta-box .k { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
     .meta-box .v { font-size: 0.92rem; font-weight: 700; margin-top: 0.18rem; }
@@ -230,7 +227,7 @@
     }
     @media (max-width: 560px) {
       .kpi-grid, .inspector-grid { grid-template-columns: 1fr; }
-      .search-input { width: 100%; }
+      .search-input, .search-input-compact { width: 100%; }
     }
   </style>
 </head>
@@ -291,12 +288,12 @@
             <div class="panel-subtitle" id="destSubtitle">Relative value, spot rate, trend &amp; 1-year rank</div>
           </div>
           <div class="panel-tools">
-            <div class="chip-group" role="group" aria-label="Trend filter">
-              <button class="chip-btn active" data-trend="ALL">All</button>
-              <button class="chip-btn" data-trend="UP">UP</button>
-              <button class="chip-btn" data-trend="DOWN">DOWN</button>
+            <div class="chip-group" role="group" aria-label="Destination trend filter">
+              <button class="chip-btn active" data-panel="dest" data-trend="ALL">All</button>
+              <button class="chip-btn" data-panel="dest" data-trend="UP">UP</button>
+              <button class="chip-btn" data-panel="dest" data-trend="DOWN">DOWN</button>
             </div>
-            <input type="text" id="destFilter" class="search-input" placeholder="Search country or code..." aria-label="Search country or code" />
+            <input type="text" id="destFilter" class="search-input" placeholder="Search country or code..." aria-label="Search destination country or code" />
           </div>
         </div>
         <div class="table-scroll" id="destWrap"><div class="notice">Fetching <code>/data/scores.json</code>...</div></div>
@@ -313,6 +310,14 @@
             <h2 class="panel-title">Currency Leaderboard</h2>
             <div class="panel-subtitle">Click any row to set as home currency</div>
           </div>
+          <div class="panel-tools">
+            <div class="chip-group" role="group" aria-label="Leaderboard trend filter">
+              <button class="chip-btn active" data-panel="board" data-trend="ALL">All</button>
+              <button class="chip-btn" data-panel="board" data-trend="UP">UP</button>
+              <button class="chip-btn" data-panel="board" data-trend="DOWN">DOWN</button>
+            </div>
+            <input type="text" id="boardFilter" class="search-input-compact" placeholder="Search currency..." aria-label="Search currency leaderboard" />
+          </div>
         </div>
         <div class="table-scroll" id="boardWrap"><div class="notice">Waiting for data...</div></div>
         <div class="panel-footer">
@@ -325,18 +330,14 @@
       <div class="panel-header" style="padding:0 0 0.65rem; background:none; border-bottom:1px solid var(--line);">
         <div>
           <h2 class="panel-title" id="inspTitle">Destination Context Inspector</h2>
-          <div class="panel-subtitle" id="inspSubtitle">Select any destination row for FX-adjusted PPP gap, FX regime &amp; notes.</div>
+          <div class="panel-subtitle" id="inspSubtitle">Select any destination row for FX-adjusted PPP gap &amp; notes.</div>
         </div>
-        <span class="tag tag-unclassified" id="inspRegime">Unclassified</span>
+        <span class="tag tag-managed" id="inspPairBadge">-</span>
       </div>
       <div class="inspector-grid">
         <div class="meta-box">
           <div class="k">Implied PPP / Big Mac Gap</div>
           <div class="v" id="inspPpp">-</div>
-        </div>
-        <div class="meta-box">
-          <div class="k">Context Source</div>
-          <div class="v" id="inspSource">-</div>
         </div>
         <div class="meta-box">
           <div class="k">Carry &amp; Liquidity</div>
@@ -370,7 +371,7 @@
     <div class="modal-body">
       <h3>RateRank Methodology &amp; Disclosures</h3>
       <p><strong>FX Score &amp; 1Y Rank:</strong> Computed daily from Frankfurter API v2 reference rates using a log Z-score valuation model, 50/200d trend tags, and 365-day rank distribution.</p>
-      <p><strong>FX-Adjusted PPP Proxy:</strong> Uses semi-annual Big Mac / PPP anchors from <code>/data/context.json</code> and rolls them forward daily against USD spot movements via <code>scripts/update_ppp_proxy.py</code>. Missing entries remain <code>Unclassified</code> / <code>-</code> rather than guessing.</p>
+      <p><strong>FX-Adjusted PPP Proxy:</strong> Uses semi-annual Big Mac / PPP anchors from <code>/data/context.json</code> and rolls them forward daily against USD spot movements via <code>scripts/update_ppp_proxy.py</code>.</p>
       <p><strong>Monetisation:</strong> Affiliate/partner slots are clearly labelled and never alter rank order.</p>
       <button class="ghost-btn" id="closeMethodBtn" type="button">Close</button>
     </div>
@@ -435,7 +436,8 @@
       let DATA = null;
       let CTX = { currencies: {}, partners: [], ppp_anchor_date: "", ppp_adj_as_of: "", ppp_source: "" };
       let LEADERBOARD_TRENDS = {};
-      let TREND_FILTER = "ALL";
+      let DEST_TREND_FILTER = "ALL";
+      let BOARD_TREND_FILTER = "ALL";
       let SELECTED_DEST = null;
 
       function formatDate(raw) {
@@ -503,20 +505,6 @@
         return out;
       }
 
-      function normalizeRegime(regime) {
-        const r = String(regime || "").toLowerCase();
-        if (r === "controls") return { key: "controls", label: "FX Controls" };
-        if (r === "peg") return { key: "peg", label: "Pegged" };
-        if (r === "managed") return { key: "managed", label: "Managed" };
-        if (r === "floating") return { key: "floating", label: "Floating" };
-        return { key: "unclassified", label: "Unclassified" };
-      }
-
-      function regimeTag(regime) {
-        const info = normalizeRegime(regime);
-        return `<span class="tag tag-${info.key}">${info.label}</span>`;
-      }
-
       function computeRelativePppGap(base, dest) {
         const cMap = CTX.currencies || {};
         const d = cMap[dest];
@@ -529,324 +517,4 @@
 
         const b = cMap[base];
         const bGap = b && (
-          typeof b.ppp_adj_gap_pct_vs_usd === "number"
-            ? b.ppp_adj_gap_pct_vs_usd
-            : (typeof b.ppp_gap_pct_vs_usd === "number" ? b.ppp_gap_pct_vs_usd : 0)
-        );
-
-        const rel = Math.round(((100 + dGap) / (100 + bGap) - 1) * 100);
-        const isAdj = typeof d.ppp_adj_gap_pct_vs_usd === "number";
-        return {
-          rel,
-          label: isAdj
-            ? `FX-adj · ref ${CTX.ppp_anchor_date || "anchor"}`
-            : `ref ${CTX.ppp_anchor_date || "anchor"}`
-        };
-      }
-
-      function renderRankBar(r, currentRank) {
-        const direct = pickFirst(r, ["rank_stats", "rank365", "rank_365", "rank_365d", "rank365d", "rank_range", "history_365d", "stats_365d"]);
-        const src = direct && typeof direct === "object" ? direct : r;
-        const best = Number(pickFirst(src, ["best_365d", "best", "min", "best_rank", "rank_best", "low"]));
-        const worst = Number(pickFirst(src, ["worst_365d", "worst", "max", "worst_rank", "rank_worst", "high"]));
-        const avg = Number(pickFirst(src, ["mean_365d", "avg_365d", "avg", "mean", "avg_rank", "rank_avg"]));
-        if (Number.isNaN(best) || Number.isNaN(worst) || worst <= best) return '<span class="muted-cell">-</span>';
-        const span = worst - best;
-        const clamp = (v) => Math.max(0, Math.min(100, ((v - best) / span) * 100));
-        const currPct = clamp(currentRank);
-        const avgPct = !Number.isNaN(avg) ? clamp(avg) : null;
-        const dotClass = currPct <= 33 ? "good" : (currPct >= 67 ? "bad" : "mid");
-        return `
-          <div class="rank-bar-wrap" title="Current #${currentRank} | Best #${best} | Worst #${worst}">
-            <div class="rank-track">
-              <div class="rank-fill"></div>
-              ${avgPct !== null ? `<div class="rank-avg-tick" style="left:${avgPct}%;"></div>` : ""}
-              <div class="rank-curr-dot ${dotClass}" style="left:${currPct}%;"></div>
-            </div>
-            <div class="rank-meta">
-              <span>Best ${best}</span>
-              <span>${!Number.isNaN(avg) ? `Avg ${avg}` : ""}</span>
-              <span>Worst ${worst}</span>
-            </div>
-          </div>
-        `;
-      }
-
-      function renderInspector(base, row) {
-        if (!row) return;
-        const code = getCode(row);
-        const ctx = (CTX.currencies || {})[code] || {};
-        const info = normalizeRegime(ctx.regime);
-        const ppp = computeRelativePppGap(base, code);
-        document.getElementById("inspTitle").textContent = `${getName(code)} (${code}) vs ${base}`;
-        document.getElementById("inspSubtitle").textContent = `Spot ${formatSpot(row.spot ?? row.rate)} · Score ${formatScore(row.score ?? 0)}`;
-        const badge = document.getElementById("inspRegime");
-        badge.className = `tag tag-${info.key}`;
-        badge.textContent = info.label;
-        document.getElementById("inspPpp").textContent = ppp
-          ? `${ppp.rel > 0 ? "+" : ""}${ppp.rel}% vs ${base} (${ppp.label})`
-          : "Not imported / FX controls";
-        document.getElementById("inspSource").textContent = ctx.ppp_source || CTX.ppp_source || "Not configured";
-        document.getElementById("inspCarry").textContent = ctx.carry_note || "-";
-        document.getElementById("inspSeason").textContent = ctx.seasonality_note || "-";
-      }
-
-      function renderPartners(base, rows) {
-        const grid = document.getElementById("partnerGrid");
-        const partners = Array.isArray(CTX.partners) && CTX.partners.length ? CTX.partners : [
-          { name: "Multi-Currency Travel Cards", disclosure: "Affiliate", summary: "Compare FX markups and ATM limits once affiliate links are configured.", cta: "Methodology", href: "#methodology" },
-          { name: "Corridor Transfer Quotes", disclosure: "Affiliate", summary: "Benchmark reference rates against live transfer quotes.", cta: "Methodology", href: "#methodology" },
-          { name: "RateRank Pro & Alerts", disclosure: "Roadmap", summary: "Scheduled exports and threshold watchlists.", cta: "Methodology", href: "#methodology" }
-        ];
-        const topUp = rows.filter((r) => String(r.momentum ?? r.trend ?? "").toUpperCase() === "UP").slice(0, 3).map(getCode);
-        document.getElementById("partnerContext").textContent =
-          `Home ${base}${topUp.length ? ` · Top UP corridors: ${topUp.join(", ")}` : ""} · Ranks strictly algorithmic.`;
-
-        grid.innerHTML = partners.map((p) => `
-          <div class="partner-card">
-            <div>
-              <div class="partner-top">
-                <span class="partner-name">${p.name}</span>
-                <span class="tag tag-managed">${p.disclosure || "Partner"}</span>
-              </div>
-              <p class="partner-copy">${p.summary}</p>
-            </div>
-            <a class="partner-cta" href="${p.href || "#methodology"}">${p.cta || "Learn more"} &rarr;</a>
-          </div>
-        `).join("");
-      }
-
-      function renderKPIs(rows, base) {
-        if (!rows.length) return;
-        const best = rows[0], worst = rows[rows.length - 1];
-        const bestCode = getCode(best), worstCode = getCode(worst);
-        document.getElementById("kpiBest").textContent = `${getName(bestCode)} (${bestCode})`;
-        document.getElementById("kpiBestSub").textContent = `Score ${formatScore(best.score ?? 0)} vs ${base}`;
-        document.getElementById("kpiWorst").textContent = `${getName(worstCode)} (${worstCode})`;
-        document.getElementById("kpiWorstSub").textContent = `Score ${formatScore(worst.score ?? 0)} vs ${base}`;
-
-        const avg = rows.reduce((a, r) => a + Number(r.score ?? 0), 0) / rows.length;
-        const avgEl = document.getElementById("kpiAvg");
-        avgEl.textContent = formatScore(avg);
-        avgEl.className = `kpi-value num ${avg >= 0 ? "pos" : "neg"}`;
-        document.getElementById("kpiAvgSub").textContent = `Across ${rows.length} destinations`;
-
-        let up = 0, flat = 0, down = 0;
-        rows.forEach((r) => {
-          const t = String(r.momentum ?? r.trend ?? r.direction ?? "").toUpperCase();
-          if (t === "UP") up++; else if (t === "DOWN") down++; else flat++;
-        });
-        document.getElementById("kpiTrend").textContent = `${up} ↑ · ${flat} → · ${down} ↓`;
-      }
-
-      function renderDestinations() {
-        try {
-          const base = document.getElementById("baseSelect").value;
-          const query = document.getElementById("destFilter").value.trim().toLowerCase();
-          const wrap = document.getElementById("destWrap");
-          const allRows = normalizeRows(getRankingsMap(DATA)[base]);
-
-          document.getElementById("destSubtitle").textContent =
-            `Relative value, spot rate, trend & 1-year rank from ${base} (${getName(base)})`;
-
-          renderKPIs(allRows, base);
-          renderPartners(base, allRows);
-
-          const maxAbs = Math.max(1, ...allRows.map((r) => Math.abs(Number(r.score ?? r.avg_score ?? 0))));
-          const filtered = allRows
-            .map((r, idx) => ({ r, rank: idx + 1 }))
-            .filter(({ r }) => {
-              const trend = String(r.momentum ?? r.trend ?? r.direction ?? "FLAT").toUpperCase();
-              if (TREND_FILTER !== "ALL" && trend !== TREND_FILTER) return false;
-              if (!query) return true;
-              const code = getCode(r).toLowerCase();
-              return code.includes(query) || getName(getCode(r)).toLowerCase().includes(query);
-            });
-
-          if (!filtered.length) {
-            wrap.innerHTML = '<div class="notice">No matching destinations for the current filter.</div>';
-            return;
-          }
-
-          if (!SELECTED_DEST || !filtered.some(({ r }) => getCode(r) === SELECTED_DEST)) {
-            SELECTED_DEST = getCode(filtered[0].r);
-          }
-
-          let html = `
-            <table>
-              <thead>
-                <tr>
-                  <th>#</th><th>Destination</th><th>Code</th><th>Regime</th>
-                  <th>PPP</th><th>Spot (${base}&rarr;)</th><th>Score</th><th>Trend</th><th>1 Year Rank</th>
-                </tr>
-              </thead>
-              <tbody>
-          `;
-
-          filtered.forEach(({ r, rank }) => {
-            const code = getCode(r);
-            const score = Number(r.score ?? r.avg_score ?? 0);
-            const isPos = score >= 0;
-            const barPct = Math.min(100, (Math.abs(score) / maxAbs) * 100);
-            const ctx = (CTX.currencies || {})[code] || {};
-            const ppp = computeRelativePppGap(base, code);
-            const pppText = ppp
-              ? `<span class="num ${ppp.rel <= 0 ? "pos" : "neg"}" title="${ppp.label}">${ppp.rel > 0 ? "+" : ""}${ppp.rel}%</span>`
-              : '<span class="muted-cell">-</span>';
-            const selected = code === SELECTED_DEST;
-
-            html += `
-              <tr class="dest-row ${selected ? "selected" : ""}" data-code="${code}">
-                <td class="num">${rank}</td>
-                <td>${getName(code)}</td>
-                <td><span class="code-cell">${code || "-"}</span></td>
-                <td>${regimeTag(ctx.regime)}</td>
-                <td>${pppText}</td>
-                <td class="num">${formatSpot(r.spot ?? r.rate ?? r.fx_rate)}</td>
-                <td>
-                  <div class="score-cell">
-                    <span class="num ${isPos ? "pos" : "neg"}">${formatScore(score)}</span>
-                    <div class="score-mini-track"><div class="score-mini-fill ${isPos ? "pos" : "neg"}" style="width:${barPct}%;"></div></div>
-                  </div>
-                </td>
-                <td>${formatTrend(r.momentum ?? r.trend ?? r.direction)}</td>
-                <td>${renderRankBar(r, rank)}</td>
-              </tr>
-            `;
-          });
-
-          wrap.innerHTML = `${html}</tbody></table>`;
-
-          const activeRow = filtered.find(({ r }) => getCode(r) === SELECTED_DEST)?.r || filtered[0].r;
-          renderInspector(base, activeRow);
-
-          wrap.querySelectorAll(".dest-row").forEach((tr) => {
-            tr.addEventListener("click", () => {
-              SELECTED_DEST = tr.getAttribute("data-code");
-              renderDestinations();
-            });
-          });
-        } catch (err) {
-          document.getElementById("destWrap").innerHTML = `<div class="notice"><strong>Render error:</strong> ${err.message}</div>`;
-        }
-      }
-
-      function renderLeaderboard() {
-        try {
-          const wrap = document.getElementById("boardWrap");
-          const rows = normalizeRows(DATA.leaderboard);
-          const rankingsMap = getRankingsMap(DATA);
-          if (!rows.length) {
-            wrap.innerHTML = '<div class="notice">No leaderboard data available.</div>';
-            return;
-          }
-          let html = '<table><thead><tr><th>#</th><th>Country / Bloc</th><th>Code</th><th>Avg Score</th><th>Trend</th></tr></thead><tbody>';
-          rows.forEach((r, i) => {
-            const code = getCode(r);
-            const avg = Number(getAvgScore(r));
-            const trend = r.momentum ?? r.trend ?? r.direction ?? LEADERBOARD_TRENDS[code] ?? "FLAT";
-            const canSelect = Boolean(rankingsMap[code]);
-            html += `
-              <tr class="${canSelect ? "board-row" : ""}" ${canSelect ? `data-code="${code}" title="Switch home currency to ${code}"` : ""}>
-                <td class="num">${i + 1}</td>
-                <td>${getName(code)}</td>
-                <td><span class="code-cell">${code || "-"}</span></td>
-                <td class="num ${avg >= 0 ? "pos" : "neg"}">${formatScore(avg)}</td>
-                <td>${formatTrend(trend)}</td>
-              </tr>
-            `;
-          });
-          wrap.innerHTML = `${html}</tbody></table>`;
-          wrap.querySelectorAll(".board-row").forEach((tr) => {
-            tr.addEventListener("click", () => {
-              const code = tr.getAttribute("data-code");
-              const select = document.getElementById("baseSelect");
-              if (code && select.querySelector(`option[value="${code}"]`)) {
-                select.value = code;
-                SELECTED_DEST = null;
-                renderDestinations();
-              }
-            });
-          });
-        } catch (err) {
-          document.getElementById("boardWrap").innerHTML = `<div class="notice"><strong>Leaderboard error:</strong> ${err.message}</div>`;
-        }
-      }
-
-      async function safeFetchJson(url, timeoutMs = 10000) {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), timeoutMs);
-        try {
-          const res = await fetch(url, { cache: "no-store", signal: controller.signal });
-          if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${url}`);
-          const text = await res.text();
-          return JSON.parse(text);
-        } catch (err) {
-          if (err && err.name === "AbortError") {
-            throw new Error(`Timed out after ${Math.round(timeoutMs / 1000)}s while fetching ${url}`);
-          }
-          throw err;
-        } finally {
-          clearTimeout(timer);
-        }
-      }
-
-      async function init() {
-        document.getElementById("meta").textContent = "Downloading /data/scores.json...";
-        DATA = await safeFetchJson("/data/scores.json", 12000);
-
-        document.getElementById("meta").textContent = "Downloading /data/context.json...";
-        try {
-          const ctxData = await safeFetchJson("/data/context.json", 8000);
-          if (ctxData && typeof ctxData === "object") CTX = { ...CTX, ...ctxData };
-        } catch (e) {
-          showBanner("Note: context.json could not be loaded (" + e.message + "); regimes show as Unclassified.");
-        }
-
-        const asOf = formatDate(DATA.as_of || DATA.date || DATA.generated_at);
-        const pppAdjNote = CTX.ppp_adj_as_of ? ` · PPP FX-adj ${formatDate(CTX.ppp_adj_as_of)}` : "";
-        document.getElementById("meta").textContent =
-          `Data through ${asOf}${pppAdjNote} · Frankfurter API v2 (Blended Central Bank & Official Reference Rates)`;
-
-        const rankingsMap = getRankingsMap(DATA);
-        LEADERBOARD_TRENDS = computeLeaderboardTrends(rankingsMap);
-
-        const select = document.getElementById("baseSelect");
-        Object.keys(rankingsMap).sort().forEach((code) => {
-          const opt = document.createElement("option");
-          opt.value = code;
-          opt.textContent = `${code} - ${getName(code)}`;
-          if (code === "GBP") opt.selected = true;
-          select.appendChild(opt);
-        });
-
-        select.addEventListener("change", () => { SELECTED_DEST = null; renderDestinations(); });
-        document.getElementById("destFilter").addEventListener("input", renderDestinations);
-        document.querySelectorAll(".chip-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            TREND_FILTER = btn.dataset.trend;
-            document.querySelectorAll(".chip-btn").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            renderDestinations();
-          });
-        });
-
-        const dlg = document.getElementById("methodDialog");
-        document.getElementById("openMethodBtn").addEventListener("click", () => dlg.showModal());
-        document.getElementById("closeMethodBtn").addEventListener("click", () => dlg.close());
-
-        renderDestinations();
-        renderLeaderboard();
-      }
-
-      init().catch((err) => {
-        document.getElementById("meta").textContent = "Data feed unavailable";
-        showBanner("Could not load /data/scores.json: " + err.message);
-        const msg = `<div class="notice"><strong>Could not load /data/scores.json:</strong> ${err.message}.</div>`;
-        document.getElementById("destWrap").innerHTML = msg;
-        document.getElementById("boardWrap").innerHTML = msg;
-      });
-    })();
-  </script>
-</body>
-</html>
+          typeof b.ppp_adj
