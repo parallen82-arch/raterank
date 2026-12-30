@@ -388,6 +388,11 @@
       if (e && e.filename && e.filename.includes("content.js")) return;
       if (e && e.message) showBanner("Page notice: " + e.message);
     });
+    window.addEventListener("unhandledrejection", (e) => {
+      const reason = e && e.reason ? (e.reason.message || String(e.reason)) : "Promise error";
+      if (reason.includes("storage")) return;
+      showBanner("Async notice: " + reason);
+    });
 
     (function () {
       const COUNTRY_NAMES = {
@@ -473,48 +478,3 @@
       function getAvgScore(r) { return r.avg_score ?? r.score ?? r.avgScore ?? 0; }
       function getRankingsMap(data) {
         const cands = [data.rankings, data.by_base, data.destinations, data.bases, data.scores_by_base, data.matrix, data.pairs, data.by_home, data.data];
-        for (const c of cands) {
-          if (c && typeof c === "object" && !Array.isArray(c) && Object.keys(c).length > 0) return c;
-        }
-        return {};
-      }
-      function normalizeRows(entry) {
-        if (Array.isArray(entry)) return entry;
-        if (entry && typeof entry === "object") {
-          return Object.entries(entry).map(([code, val]) => ({ code, ...(typeof val === "object" && val !== null ? val : { score: val }) }));
-        }
-        return [];
-      }
-      function computeLeaderboardTrends(rankingsMap) {
-        const counts = {};
-        Object.values(rankingsMap).forEach((entry) => {
-          normalizeRows(entry).forEach((r) => {
-            const code = getCode(r);
-            if (!code) return;
-            if (!counts[code]) counts[code] = { sum: 0, n: 0 };
-            const t = String(r.momentum ?? r.trend ?? r.direction ?? "").toUpperCase();
-            if (t === "UP") counts[code].sum += 1;
-            else if (t === "DOWN") counts[code].sum -= 1;
-            counts[code].n += 1;
-          });
-        });
-        const out = {};
-        Object.entries(counts).forEach(([code, { sum, n }]) => {
-          out[code] = !n ? "FLAT" : (sum / n > 0.15 ? "UP" : (sum / n < -0.15 ? "DOWN" : "FLAT"));
-        });
-        return out;
-      }
-
-      function computeRelativePppGap(base, dest) {
-        const cMap = CTX.currencies || {};
-        const d = cMap[dest];
-        if (!d) return null;
-
-        const dGap = typeof d.ppp_adj_gap_pct_vs_usd === "number"
-          ? d.ppp_adj_gap_pct_vs_usd
-          : d.ppp_gap_pct_vs_usd;
-        if (typeof dGap !== "number") return null;
-
-        const b = cMap[base];
-        const bGap = b && (
-          typeof b.ppp_adj
