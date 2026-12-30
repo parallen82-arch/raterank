@@ -28,16 +28,25 @@
       --warn: #92400e;
       --warn-bg: #fffbeb;
       --warn-line: #fde68a;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 14px 36px rgba(15, 23, 42, 0.14);
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      background: var(--bg);
+      background:
+        radial-gradient(1200px 420px at 85% -10%, rgba(15, 118, 110, 0.07), transparent 60%),
+        var(--bg);
       color: var(--ink);
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
     }
+
     .container { max-width: 1460px; margin: 0 auto; padding: 1.4rem 1.25rem 3rem; }
+
     .banner {
       display: none;
       margin-bottom: 1rem;
@@ -46,55 +55,182 @@
       border: 1px solid var(--warn-line);
       background: var(--warn-bg);
       color: var(--warn);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
     }
+
     .header {
       background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-      padding: 1.2rem 1.5rem; display: flex; justify-content: space-between;
-      align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.05rem;
+      padding: 1.2rem 1.5rem; box-shadow: var(--shadow-sm); display: flex;
+      justify-content: space-between; align-items: center; gap: 1.25rem; flex-wrap: wrap;
+      margin-bottom: 1.05rem;
     }
     .brand-lockup { display: flex; align-items: center; gap: 0.95rem; }
-    .logo-mark { width: 44px; height: 44px; }
-    .brand-name { margin: 0; font-size: 1.55rem; font-weight: 800; }
+    .logo-mark { width: 44px; height: 44px; flex: 0 0 auto; }
+    .brand-title-row { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+    .brand-name { margin: 0; font-size: 1.55rem; font-weight: 800; letter-spacing: -0.03em; }
+
+    .pill {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.2rem 0.5rem; border-radius: 999px; background: #0f172a; color: #f8fafc;
+    }
+    .pill-teal { background: #ccfbf1; color: #115e59; border: 1px solid #99f6e4; }
     .subtitle { margin: 0.2rem 0 0; font-size: 0.85rem; color: var(--muted); }
+
     .controls { display: flex; align-items: flex-end; gap: 0.7rem; flex-wrap: wrap; }
-    .control-label { display: block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .control-group { display: flex; flex-direction: column; gap: 0.22rem; }
+    .control-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+
     select, input[type="text"] {
-      background: var(--surface-subtle); border: 1px solid var(--line-strong);
-      border-radius: 10px; padding: 0.5rem 0.78rem; font-size: 0.89rem; color: var(--ink);
+      background: var(--surface-subtle); border: 1px solid var(--line-strong); border-radius: 10px;
+      padding: 0.5rem 0.78rem; font-size: 0.89rem; font-weight: 500; color: var(--ink);
     }
     .ghost-btn {
       background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px;
       padding: 0.5rem 0.82rem; font-size: 0.84rem; font-weight: 650; color: var(--ink-2); cursor: pointer;
     }
+    .ghost-btn:hover { background: var(--surface-subtle); color: var(--ink); }
+
     .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 1.05rem; }
-    .kpi-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0.95rem 1.1rem; }
-    .kpi-label { font-size: 0.7rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-    .kpi-value { font-size: 1.2rem; font-weight: 800; margin-top: 0.3rem; }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 0.95rem 1.1rem; box-shadow: var(--shadow-sm); position: relative; overflow: hidden;
+    }
+    .kpi-card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--ink), var(--brand-accent)); opacity: 0.75;
+    }
+    .kpi-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+    .kpi-value { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; margin-top: 0.3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .kpi-sub { font-size: 0.79rem; color: var(--muted); margin-top: 0.18rem; }
+
     .dashboard-grid { display: grid; grid-template-columns: minmax(0, 2.05fr) minmax(310px, 1fr); gap: 1rem; align-items: start; }
-    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-    .panel-header { padding: 0.95rem 1.15rem; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }
-    .panel-title { margin: 0; font-size: 1.02rem; font-weight: 750; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-sm); overflow: hidden; }
+    .panel-header {
+      padding: 0.95rem 1.15rem; border-bottom: 1px solid var(--line); display: flex;
+      justify-content: space-between; align-items: flex-start; gap: 0.8rem; flex-wrap: wrap;
+      background: linear-gradient(180deg, #ffffff 0%, #fafbfd 100%);
+    }
+    .panel-title { margin: 0; font-size: 1.02rem; font-weight: 750; letter-spacing: -0.015em; }
     .panel-subtitle { font-size: 0.79rem; color: var(--muted); margin-top: 0.12rem; }
+    .panel-tools { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .search-input { width: 180px; padding: 0.4rem 0.68rem !important; font-size: 0.83rem !important; }
+
+    .chip-group { display: inline-flex; background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 9px; padding: 2px; }
+    .chip-btn { border: 0; background: transparent; color: var(--ink-2); font-size: 0.75rem; font-weight: 650; padding: 0.3rem 0.55rem; border-radius: 7px; cursor: pointer; }
+    .chip-btn.active { background: var(--ink); color: #ffffff; }
+
     .table-scroll { max-height: 700px; overflow: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    thead th { position: sticky; top: 0; background: #f8fafc; color: var(--muted); font-size: 0.7rem; text-transform: uppercase; padding: 0.68rem; text-align: left; border-bottom: 1px solid var(--line); }
-    tbody td { padding: 0.62rem 0.68rem; border-bottom: 1px solid #f1f5f9; }
-    tbody tr.dest-row, .board-row { cursor: pointer; }
+    thead th {
+      position: sticky; top: 0; z-index: 2; background: #f8fafc; color: var(--muted);
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 0.68rem 0.68rem; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap;
+    }
+    tbody td { padding: 0.62rem 0.68rem; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    tbody tr.dest-row { cursor: pointer; }
+    tbody tr:hover { background: #f8fafc; }
     tbody tr.dest-row.selected { background: #f0fdfa; }
+    .board-row { cursor: pointer; }
+    .board-row:hover { background: #f0fdfa !important; }
+
+    .num { font-variant-numeric: tabular-nums; }
     .pos { color: var(--pos); font-weight: 700; }
     .neg { color: var(--neg); font-weight: 700; }
     .muted-cell { color: var(--muted); }
-    .code-cell { font-family: ui-monospace, monospace; font-weight: 700; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.12rem 0.4rem; }
-    .tag { display: inline-block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; padding: 0.14rem 0.42rem; border-radius: 999px; background: #f1f5f9; color: var(--ink-2); }
-    .inspector, .partners { margin-top: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.05rem 1.2rem; }
-    .inspector-grid, .partner-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
-    .meta-box, .partner-card { background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 10px; padding: 0.75rem; }
-    .notice { padding: 1.2rem; color: var(--muted); }
-    @media (max-width: 1000px) {
-      .kpi-grid, .dashboard-grid, .inspector-grid, .partner-grid { grid-template-columns: 1fr; }
+    .code-cell {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-weight: 700;
+      font-size: 0.8rem; color: var(--ink-2); background: #f1f5f9; border: 1px solid #e2e8f0;
+      border-radius: 6px; padding: 0.12rem 0.4rem; display: inline-block;
+    }
+
+    .tag {
+      display: inline-block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; padding: 0.14rem 0.42rem; border-radius: 999px; border: 1px solid transparent;
+    }
+    .tag-floating { background: #ecfeff; color: #155e75; border-color: #a5f3fc; }
+    .tag-managed { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .tag-peg { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+    .tag-controls { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-line); }
+    .tag-unclassified { background: #f8fafc; color: var(--muted); border-color: var(--line-strong); }
+
+    .score-cell { display: flex; flex-direction: column; gap: 0.2rem; min-width: 68px; }
+    .score-mini-track { width: 100%; height: 4px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .score-mini-fill { height: 100%; border-radius: 999px; }
+    .score-mini-fill.pos { background: #059669; }
+    .score-mini-fill.neg { background: #dc2626; }
+
+    .trend-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 2.1rem; height: 1.65rem; padding: 0 0.42rem; border-radius: 7px;
+      font-weight: 900; font-size: 1.05rem; line-height: 1;
+    }
+    .trend-up { color: var(--pos); background: var(--pos-bg); border: 1px solid var(--pos-line); }
+    .trend-down { color: var(--neg); background: var(--neg-bg); border: 1px solid var(--neg-line); }
+    .trend-flat { color: var(--flat); background: var(--flat-bg); border: 1px solid var(--flat-line); }
+
+    .rank-bar-wrap { min-width: 160px; max-width: 205px; }
+    .rank-track { position: relative; height: 8px; background: #e2e8f0; border-radius: 999px; margin: 6px 0 4px; }
+    .rank-fill { position: absolute; inset: 0; border-radius: 999px; background: linear-gradient(90deg, #a7f3d0 0%, #f1f5f9 52%, #fecaca 100%); }
+    .rank-avg-tick { position: absolute; top: -3px; width: 2px; height: 14px; background: #334155; transform: translateX(-50%); border-radius: 1px; }
+    .rank-curr-dot { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; transform: translate(-50%, -50%); border: 2px solid #ffffff; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.35); }
+    .rank-curr-dot.good { background: #047857; }
+    .rank-curr-dot.mid { background: #334155; }
+    .rank-curr-dot.bad { background: #b91c1c; }
+    .rank-meta { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); font-variant-numeric: tabular-nums; gap: 0.3rem; }
+
+    .inspector, .partners {
+      margin-top: 1rem; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 16px; padding: 1.05rem 1.2rem; box-shadow: var(--shadow-sm);
+    }
+    .inspector-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+    .meta-box { background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 10px; padding: 0.65rem 0.75rem; }
+    .meta-box .k { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+    .meta-box .v { font-size: 0.92rem; font-weight: 700; margin-top: 0.18rem; }
+
+    .partners-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .partner-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+    .partner-card {
+      border: 1px solid var(--line); border-radius: 12px; padding: 0.85rem 0.95rem;
+      background: var(--surface-subtle); display: flex; flex-direction: column; justify-content: space-between; gap: 0.65rem;
+    }
+    .partner-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .partner-name { font-weight: 750; font-size: 0.92rem; }
+    .partner-copy { font-size: 0.8rem; color: var(--muted); margin: 0.3rem 0 0; }
+    .partner-cta { font-size: 0.8rem; font-weight: 700; color: var(--brand-accent); text-decoration: none; }
+
+    .panel-footer {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.85rem;
+      flex-wrap: wrap; font-size: 0.75rem; color: var(--muted); padding: 0.62rem 1.15rem;
+      border-top: 1px solid var(--line); background: var(--surface-subtle);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .legend-dot { width: 9px; height: 9px; border-radius: 50%; background: #047857; }
+    .legend-tick { width: 2px; height: 10px; background: #334155; }
+
+    .footer {
+      margin-top: 1.4rem; padding: 0.95rem 1.25rem; border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 0.79rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .notice { padding: 1.25rem 1.15rem; color: var(--muted); font-size: 0.9rem; }
+
+    dialog {
+      border: 1px solid var(--line); border-radius: 16px; padding: 0;
+      max-width: 620px; width: calc(100% - 2rem); box-shadow: var(--shadow-md);
+      background: var(--surface); color: var(--ink);
+    }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.45); }
+    .modal-body { padding: 1.25rem 1.35rem; }
+    .modal-body h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+    .modal-body p { margin: 0 0 0.7rem; font-size: 0.88rem; color: var(--ink-2); }
+
+    @media (max-width: 1120px) {
+      .kpi-grid, .inspector-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dashboard-grid, .partner-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .kpi-grid, .inspector-grid { grid-template-columns: 1fr; }
+      .search-input { width: 100%; }
     }
   </style>
 </head>
@@ -106,12 +242,17 @@
       <div class="brand-lockup">
         <img class="logo-mark" src="/favicon.svg" alt="RateRank mark" onerror="this.style.display='none'" />
         <div>
-          <h1 class="brand-name">RateRank</h1>
+          <div class="brand-title-row">
+            <h1 class="brand-name">RateRank</h1>
+            <span class="pill">FX Index</span>
+            <span class="pill pill-teal">Daily EOD</span>
+          </div>
           <p class="subtitle" id="meta">Loading reference rates &amp; composite scores...</p>
         </div>
       </div>
+
       <div class="controls">
-        <div>
+        <div class="control-group">
           <label class="control-label" for="baseSelect">Home Currency</label>
           <select id="baseSelect"></select>
         </div>
@@ -119,11 +260,27 @@
       </div>
     </header>
 
-    <section class="kpi-grid">
-      <div class="kpi-card"><div class="kpi-label">Strongest Value</div><div class="kpi-value" id="kpiBest">-</div><div class="kpi-sub" id="kpiBestSub">-</div></div>
-      <div class="kpi-card"><div class="kpi-label">Weakest Value</div><div class="kpi-value" id="kpiWorst">-</div><div class="kpi-sub" id="kpiWorstSub">-</div></div>
-      <div class="kpi-card"><div class="kpi-label">Board Average</div><div class="kpi-value" id="kpiAvg">-</div><div class="kpi-sub" id="kpiAvgSub">-</div></div>
-      <div class="kpi-card"><div class="kpi-label">Momentum Breadth</div><div class="kpi-value" id="kpiTrend">-</div><div class="kpi-sub">50d / 200d moving-average regime</div></div>
+    <section class="kpi-grid" aria-label="Key summary metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">Strongest Value</div>
+        <div class="kpi-value" id="kpiBest">-</div>
+        <div class="kpi-sub" id="kpiBestSub">-</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Weakest Value</div>
+        <div class="kpi-value" id="kpiWorst">-</div>
+        <div class="kpi-sub" id="kpiWorstSub">-</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Board Average</div>
+        <div class="kpi-value" id="kpiAvg">-</div>
+        <div class="kpi-sub" id="kpiAvgSub">-</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Momentum Breadth</div>
+        <div class="kpi-value" id="kpiTrend">-</div>
+        <div class="kpi-sub" id="kpiTrendSub">UP / FLAT / DOWN across pairs</div>
+      </div>
     </section>
 
     <main class="dashboard-grid">
@@ -131,46 +288,90 @@
         <div class="panel-header">
           <div>
             <h2 class="panel-title">Destination Rankings</h2>
-            <div class="panel-subtitle">Click a row to inspect FX-adjusted PPP gap &amp; regime</div>
+            <div class="panel-subtitle" id="destSubtitle">Relative value, spot rate, trend &amp; 1-year rank</div>
           </div>
-          <input type="text" id="destFilter" placeholder="Search country or code..." />
+          <div class="panel-tools">
+            <div class="chip-group" role="group" aria-label="Trend filter">
+              <button class="chip-btn active" data-trend="ALL">All</button>
+              <button class="chip-btn" data-trend="UP">UP</button>
+              <button class="chip-btn" data-trend="DOWN">DOWN</button>
+            </div>
+            <input type="text" id="destFilter" class="search-input" placeholder="Search country or code..." aria-label="Search country or code" />
+          </div>
         </div>
-        <div class="table-scroll" id="destWrap"><div class="notice">Loading /data/scores.json...</div></div>
+        <div class="table-scroll" id="destWrap"><div class="notice">Fetching <code>/data/scores.json</code>...</div></div>
+        <div class="panel-footer">
+          <span class="legend-item"><strong>1Y Bar:</strong> Best (left) &rarr; Worst (right)</span>
+          <span class="legend-item"><span class="legend-dot"></span>Current rank</span>
+          <span class="legend-item"><span class="legend-tick"></span>1Y mean</span>
+        </div>
       </section>
 
       <section class="panel">
         <div class="panel-header">
           <div>
             <h2 class="panel-title">Currency Leaderboard</h2>
-            <div class="panel-subtitle">Click any row to switch home currency</div>
+            <div class="panel-subtitle">Click any row to set as home currency</div>
           </div>
         </div>
-        <div class="table-scroll" id="boardWrap"><div class="notice">Loading leaderboard...</div></div>
+        <div class="table-scroll" id="boardWrap"><div class="notice">Waiting for data...</div></div>
+        <div class="panel-footer">
+          <span>Consensus trend computed across pair matrix</span>
+        </div>
       </section>
     </main>
 
-    <section class="inspector">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-        <h2 class="panel-title" id="inspTitle">Destination Context Inspector</h2>
-        <span class="tag" id="inspRegime">Unclassified</span>
+    <section class="inspector" id="inspector" aria-live="polite">
+      <div class="panel-header" style="padding:0 0 0.65rem; background:none; border-bottom:1px solid var(--line);">
+        <div>
+          <h2 class="panel-title" id="inspTitle">Destination Context Inspector</h2>
+          <div class="panel-subtitle" id="inspSubtitle">Select any destination row for FX-adjusted PPP gap, FX regime &amp; notes.</div>
+        </div>
+        <span class="tag tag-unclassified" id="inspRegime">Unclassified</span>
       </div>
       <div class="inspector-grid">
-        <div class="meta-box"><div class="kpi-label">Implied PPP / Big Mac Gap</div><div id="inspPpp">-</div></div>
-        <div class="meta-box"><div class="kpi-label">Carry &amp; Liquidity</div><div id="inspCarry">-</div></div>
-        <div class="meta-box"><div class="kpi-label">Seasonality Note</div><div id="inspSeason">-</div></div>
+        <div class="meta-box">
+          <div class="k">Implied PPP / Big Mac Gap</div>
+          <div class="v" id="inspPpp">-</div>
+        </div>
+        <div class="meta-box">
+          <div class="k">Context Source</div>
+          <div class="v" id="inspSource">-</div>
+        </div>
+        <div class="meta-box">
+          <div class="k">Carry &amp; Liquidity</div>
+          <div class="v" id="inspCarry">-</div>
+        </div>
+        <div class="meta-box">
+          <div class="k">Seasonality Note</div>
+          <div class="v" id="inspSeason">-</div>
+        </div>
       </div>
     </section>
 
-    <section class="partners">
-      <h2 class="panel-title">Corridor Execution &amp; Monetisation Slots</h2>
+    <section class="partners" aria-label="Disclosed partner placements">
+      <div class="partners-head">
+        <div>
+          <h2 class="panel-title">Corridor Execution &amp; Monetisation Slots</h2>
+          <div class="panel-subtitle" id="partnerContext">Disclosed commercial slots — rankings remain strictly algorithmic.</div>
+        </div>
+        <span class="pill pill-teal">Disclosed</span>
+      </div>
       <div class="partner-grid" id="partnerGrid"></div>
     </section>
+
+    <footer class="footer" id="methodology">
+      <span>RateRank &middot; Log Z-score hybrid value &amp; 50/200d trend model</span>
+      <span>Reference rates are not executable FX quotes; PPP/Big Mac fields are spot-adjusted proxies when imported.</span>
+    </footer>
   </div>
 
   <dialog id="methodDialog">
-    <div style="padding:1.25rem;max-width:540px;">
-      <h3 style="margin:0 0 0.5rem;">Methodology</h3>
-      <p style="margin:0 0 0.8rem;">Scores come from daily FX snapshots; PPP gaps use <code>/data/context.json</code> when present.</p>
+    <div class="modal-body">
+      <h3>RateRank Methodology &amp; Disclosures</h3>
+      <p><strong>FX Score &amp; 1Y Rank:</strong> Computed daily from Frankfurter API v2 reference rates using a log Z-score valuation model, 50/200d trend tags, and 365-day rank distribution.</p>
+      <p><strong>FX-Adjusted PPP Proxy:</strong> Uses semi-annual Big Mac / PPP anchors from <code>/data/context.json</code> and rolls them forward daily against USD spot movements via <code>scripts/update_ppp_proxy.py</code>. Missing entries remain <code>Unclassified</code> / <code>-</code> rather than guessing.</p>
+      <p><strong>Monetisation:</strong> Affiliate/partner slots are clearly labelled and never alter rank order.</p>
       <button class="ghost-btn" id="closeMethodBtn" type="button">Close</button>
     </div>
   </dialog>
@@ -182,195 +383,91 @@
       el.textContent = msg;
       el.style.display = "block";
     }
-    window.addEventListener("error", (e) => showBanner("Page script notice: " + (e.message || "Unexpected error")));
+    window.addEventListener("error", (e) => {
+      if (e && e.filename && e.filename.includes("content.js")) return;
+      if (e && e.message) showBanner("Page notice: " + e.message);
+    });
 
     (function () {
+      const COUNTRY_NAMES = {
+        AED: "United Arab Emirates", AFN: "Afghanistan", ALL: "Albania", AMD: "Armenia",
+        ANG: "Curacao & Sint Maarten", AOA: "Angola", ARS: "Argentina", AUD: "Australia",
+        AWG: "Aruba", AZN: "Azerbaijan", BAM: "Bosnia & Herzegovina", BBD: "Barbados",
+        BDT: "Bangladesh", BGN: "Bulgaria", BHD: "Bahrain", BIF: "Burundi",
+        BMD: "Bermuda", BND: "Brunei", BOB: "Bolivia", BRL: "Brazil",
+        BSD: "Bahamas", BTN: "Bhutan", BWP: "Botswana", BYN: "Belarus",
+        BZD: "Belize", CAD: "Canada", CDF: "DR Congo", CHF: "Switzerland",
+        CLP: "Chile", CNY: "China", COP: "Colombia", CRC: "Costa Rica",
+        CUP: "Cuba", CVE: "Cabo Verde", CZK: "Czechia", DJF: "Djibouti",
+        DKK: "Denmark", DOP: "Dominican Republic", DZD: "Algeria", EGP: "Egypt",
+        ERN: "Eritrea", ETB: "Ethiopia", EUR: "Eurozone (20 countries)", FJD: "Fiji",
+        FKP: "Falkland Islands", GBP: "United Kingdom", GEL: "Georgia", GHS: "Ghana",
+        GIP: "Gibraltar", GMD: "Gambia", GNF: "Guinea", GTQ: "Guatemala",
+        GYD: "Guyana", HKD: "Hong Kong", HNL: "Honduras", HTG: "Haiti",
+        HUF: "Hungary", IDR: "Indonesia", ILS: "Israel", INR: "India",
+        IQD: "Iraq", IRR: "Iran", ISK: "Iceland", JMD: "Jamaica",
+        JOD: "Jordan", JPY: "Japan", KES: "Kenya", KGS: "Kyrgyzstan",
+        KHR: "Cambodia", KMF: "Comoros", KPW: "North Korea", KRW: "South Korea",
+        KWD: "Kuwait", KYD: "Cayman Islands", KZT: "Kazakhstan", LAK: "Laos",
+        LBP: "Lebanon", LKR: "Sri Lanka", LRD: "Liberia", LSL: "Lesotho",
+        LYD: "Libya", MAD: "Morocco", MDL: "Moldova", MGA: "Madagascar",
+        MKD: "North Macedonia", MMK: "Myanmar", MNT: "Mongolia", MOP: "Macau",
+        MRU: "Mauritania", MUR: "Mauritius", MVR: "Maldives", MWK: "Malawi",
+        MXN: "Mexico", MYR: "Malaysia", MZN: "Mozambique", NAD: "Namibia",
+        NGN: "Nigeria", NIO: "Nicaragua", NOK: "Norway", NPR: "Nepal",
+        NZD: "New Zealand", OMR: "Oman", PAB: "Panama", PEN: "Peru",
+        PGK: "Papua New Guinea", PHP: "Philippines", PKR: "Pakistan", PLN: "Poland",
+        PYG: "Paraguay", QAR: "Qatar", RON: "Romania", RSD: "Serbia",
+        RUB: "Russia", RWF: "Rwanda", SAR: "Saudi Arabia", SBD: "Solomon Islands",
+        SCR: "Seychelles", SDG: "Sudan", SEK: "Sweden", SGD: "Singapore",
+        SHP: "Saint Helena", SLE: "Sierra Leone", SOS: "Somalia", SRD: "Suriname",
+        SSP: "South Sudan", STN: "Sao Tome & Principe", SYP: "Syria", SZL: "Eswatini",
+        THB: "Thailand", TJS: "Tajikistan", TMT: "Turkmenistan", TND: "Tunisia",
+        TOP: "Tonga", TRY: "Turkey", TTD: "Trinidad & Tobago", TWD: "Taiwan",
+        TZS: "Tanzania", UAH: "Ukraine", UGX: "Uganda", USD: "United States",
+        UYU: "Uruguay", UZS: "Uzbekistan", VES: "Venezuela", VND: "Vietnam",
+        VUV: "Vanuatu", WST: "Samoa", XAF: "Central African CFA (6 countries)",
+        XCD: "East Caribbean (8 territories)", XOF: "West African CFA (8 countries)",
+        XPF: "CFP Franc (3 territories)", YER: "Yemen", ZAR: "South Africa",
+        ZMW: "Zambia", ZWG: "Zimbabwe"
+      };
+
       let DATA = null;
-      let CTX = { currencies: {}, partners: [], ppp_anchor_date: "" };
+      let CTX = { currencies: {}, partners: [], ppp_anchor_date: "", ppp_adj_as_of: "", ppp_source: "" };
+      let LEADERBOARD_TRENDS = {};
+      let TREND_FILTER = "ALL";
       let SELECTED_DEST = null;
 
-      const getCode = (r) => r.code || r.currency || r.ccy || r.destination || "";
-      const fmtScore = (v) => (v === undefined || v === null || Number.isNaN(Number(v)) ? "-" : Number(v).toFixed(2));
-      const fmtSpot = (v) => (v === undefined || v === null || Number.isNaN(Number(v)) ? "-" : Number(v).toFixed(4));
-
-      function getRankingsMap(d) {
-        for (const k of ["rankings", "by_base", "destinations", "bases", "scores_by_base", "matrix", "pairs"]) {
-          if (d && typeof d[k] === "object" && !Array.isArray(d[k]) && Object.keys(d[k]).length) return d[k];
+      function formatDate(raw) {
+        if (!raw) return "latest";
+        const m = String(raw).match(/^(\d{4}-\d{2}-\d{2})/);
+        return m ? m[1] : String(raw);
+      }
+      function formatSpot(val) {
+        if (val === undefined || val === null || val === "") return "-";
+        const num = Number(val);
+        return Number.isNaN(num) ? String(val) : num.toLocaleString("en-GB", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+      }
+      function formatScore(val) {
+        if (val === undefined || val === null || val === "") return "-";
+        const num = Number(val);
+        return Number.isNaN(num) ? String(val) : num.toFixed(2).replace(/\.00$/, "");
+      }
+      function formatTrend(tag) {
+        const t = String(tag || "").toUpperCase();
+        if (t === "UP") return '<span class="trend-badge trend-up" title="UP (50d above 200d)">&#8593;</span>';
+        if (t === "DOWN") return '<span class="trend-badge trend-down" title="DOWN (50d below 200d)">&#8595;</span>';
+        return '<span class="trend-badge trend-flat" title="FLAT">&#8594;</span>';
+      }
+      function pickFirst(obj, keys) {
+        if (!obj || typeof obj !== "object") return undefined;
+        for (const k of keys) {
+          if (obj[k] !== undefined && obj[k] !== null && obj[k] !== "") return obj[k];
         }
-        return {};
+        return undefined;
       }
-      function toRows(entry) {
-        if (Array.isArray(entry)) return entry;
-        if (entry && typeof entry === "object") {
-          return Object.entries(entry).map(([code, val]) => ({ code, ...(typeof val === "object" && val !== null ? val : { score: val }) }));
-        }
-        return [];
-      }
-      function computePpp(base, dest) {
-        const cMap = CTX.currencies || {};
-        const d = cMap[dest];
-        if (!d) return null;
-        const dGap = typeof d.ppp_adj_gap_pct_vs_usd === "number" ? d.ppp_adj_gap_pct_vs_usd : d.ppp_gap_pct_vs_usd;
-        if (typeof dGap !== "number") return null;
-        const b = cMap[base] || {};
-        const bGap = typeof b.ppp_adj_gap_pct_vs_usd === "number" ? b.ppp_adj_gap_pct_vs_usd : (typeof b.ppp_gap_pct_vs_usd === "number" ? b.ppp_gap_pct_vs_usd : 0);
-        const rel = Math.round(((100 + dGap) / (100 + bGap) - 1) * 100);
-        return { rel, label: typeof d.ppp_adj_gap_pct_vs_usd === "number" ? "FX-adj" : "Anchor" };
-      }
-
-      function renderInspector(base, row) {
-        if (!row) return;
-        const code = getCode(row);
-        const ctx = (CTX.currencies || {})[code] || {};
-        const ppp = computePpp(base, code);
-        document.getElementById("inspTitle").textContent = `${code} vs ${base}`;
-        document.getElementById("inspRegime").textContent = ctx.regime || "Unclassified";
-        document.getElementById("inspPpp").textContent = ppp ? `${ppp.rel > 0 ? "+" : ""}${ppp.rel}% (${ppp.label})` : "Not imported";
-        document.getElementById("inspCarry").textContent = ctx.carry_note || "-";
-        document.getElementById("inspSeason").textContent = ctx.seasonality_note || "-";
-      }
-
-      function renderPartners() {
-        const grid = document.getElementById("partnerGrid");
-        const partners = Array.isArray(CTX.partners) && CTX.partners.length ? CTX.partners : [
-          { name: "Multi-Currency Travel Cards", disclosure: "Affiliate", summary: "Disclosed comparison slot." },
-          { name: "Corridor Transfer Quotes", disclosure: "Affiliate", summary: "Disclosed quote benchmark slot." },
-          { name: "RateRank Pro", disclosure: "Roadmap", summary: "Scheduled exports & alerts." }
-        ];
-        grid.innerHTML = partners.map((p) => `
-          <div class="partner-card">
-            <div style="display:flex;justify-content:space-between;gap:0.5rem;"><strong>${p.name}</strong><span class="tag">${p.disclosure || "Partner"}</span></div>
-            <p class="subtitle">${p.summary || ""}</p>
-          </div>
-        `).join("");
-      }
-
-      function renderDestinations() {
-        const base = document.getElementById("baseSelect").value;
-        const q = document.getElementById("destFilter").value.trim().toLowerCase();
-        const rows = toRows(getRankingsMap(DATA)[base]);
-        if (!rows.length) {
-          document.getElementById("destWrap").innerHTML = '<div class="notice">No destination rows found for ' + base + '.</div>';
-          return;
-        }
-        const best = rows[0], worst = rows[rows.length - 1];
-        document.getElementById("kpiBest").textContent = getCode(best);
-        document.getElementById("kpiBestSub").textContent = "Score " + fmtScore(best.score);
-        document.getElementById("kpiWorst").textContent = getCode(worst);
-        document.getElementById("kpiWorstSub").textContent = "Score " + fmtScore(worst.score);
-        const avg = rows.reduce((s, r) => s + Number(r.score || 0), 0) / rows.length;
-        document.getElementById("kpiAvg").textContent = fmtScore(avg);
-        document.getElementById("kpiAvgSub").textContent = `${rows.length} destinations`;
-        let up = 0, dn = 0, fl = 0;
-        rows.forEach((r) => {
-          const t = String(r.momentum || r.trend || "").toUpperCase();
-          if (t === "UP") up++; else if (t === "DOWN") dn++; else fl++;
-        });
-        document.getElementById("kpiTrend").textContent = `${up} ↑ · ${fl} → · ${dn} ↓`;
-
-        const filtered = rows.filter((r) => !q || getCode(r).toLowerCase().includes(q));
-        if (!SELECTED_DEST || !filtered.some((r) => getCode(r) === SELECTED_DEST)) SELECTED_DEST = getCode(filtered[0] || rows[0]);
-
-        let html = `<table><thead><tr><th>#</th><th>Code</th><th>Regime</th><th>PPP</th><th>Spot</th><th>Score</th><th>Trend</th></tr></thead><tbody>`;
-        filtered.forEach((r, i) => {
-          const code = getCode(r);
-          const ctx = (CTX.currencies || {})[code] || {};
-          const ppp = computePpp(base, code);
-          const score = Number(r.score || 0);
-          html += `
-            <tr class="dest-row ${code === SELECTED_DEST ? "selected" : ""}" data-code="${code}">
-              <td>${i + 1}</td>
-              <td><span class="code-cell">${code}</span></td>
-              <td>${ctx.regime || "Unclassified"}</td>
-              <td>${ppp ? `${ppp.rel > 0 ? "+" : ""}${ppp.rel}%` : '<span class="muted-cell">-</span>'}</td>
-              <td>${fmtSpot(r.spot ?? r.rate)}</td>
-              <td class="${score >= 0 ? "pos" : "neg"}">${fmtScore(score)}</td>
-              <td>${r.momentum || r.trend || "FLAT"}</td>
-            </tr>`;
-        });
-        html += "</tbody></table>";
-        document.getElementById("destWrap").innerHTML = html;
-
-        const active = filtered.find((r) => getCode(r) === SELECTED_DEST) || filtered[0];
-        renderInspector(base, active);
-        renderPartners();
-
-        document.querySelectorAll(".dest-row").forEach((tr) => {
-          tr.addEventListener("click", () => { SELECTED_DEST = tr.dataset.code; renderDestinations(); });
-        });
-      }
-
-      function renderLeaderboard() {
-        const rows = toRows(DATA.leaderboard);
-        const map = getRankingsMap(DATA);
-        if (!rows.length) {
-          document.getElementById("boardWrap").innerHTML = '<div class="notice">No leaderboard rows.</div>';
-          return;
-        }
-        let html = `<table><thead><tr><th>#</th><th>Code</th><th>Avg</th><th>Trend</th></tr></thead><tbody>`;
-        rows.forEach((r, i) => {
-          const code = getCode(r);
-          const avg = Number(r.avg_score ?? r.score ?? 0);
-          const can = Boolean(map[code]);
-          html += `<tr class="${can ? "board-row" : ""}" data-code="${code}"><td>${i + 1}</td><td><span class="code-cell">${code}</span></td><td class="${avg >= 0 ? "pos" : "neg"}">${fmtScore(avg)}</td><td>${r.trend || "FLAT"}</td></tr>`;
-        });
-        html += "</tbody></table>";
-        document.getElementById("boardWrap").innerHTML = html;
-        document.querySelectorAll(".board-row").forEach((tr) => {
-          tr.addEventListener("click", () => {
-            const sel = document.getElementById("baseSelect");
-            if (sel.querySelector(`option[value="${tr.dataset.code}"]`)) {
-              sel.value = tr.dataset.code;
-              SELECTED_DEST = null;
-              renderDestinations();
-            }
-          });
-        });
-      }
-
-      async function init() {
-        const sRes = await fetch("/data/scores.json", { cache: "no-store" });
-        if (!sRes.ok) throw new Error("scores.json returned HTTP " + sRes.status);
-        DATA = JSON.parse(await sRes.text());
-
-        try {
-          const cRes = await fetch("/data/context.json", { cache: "no-store" });
-          if (cRes.ok) CTX = JSON.parse(await cRes.text());
-        } catch (e) {
-          showBanner("Note: context.json could not be parsed; showing FX scores only.");
-        }
-
-        const asOf = String(DATA.as_of || DATA.date || "").slice(0, 10) || "latest";
-        document.getElementById("meta").textContent = `Data through ${asOf} · Frankfurter API v2`;
-
-        const map = getRankingsMap(DATA);
-        const sel = document.getElementById("baseSelect");
-        Object.keys(map).sort().forEach((code) => {
-          const opt = document.createElement("option");
-          opt.value = code;
-          opt.textContent = code;
-          if (code === "GBP") opt.selected = true;
-          sel.appendChild(opt);
-        });
-
-        sel.addEventListener("change", () => { SELECTED_DEST = null; renderDestinations(); });
-        document.getElementById("destFilter").addEventListener("input", renderDestinations);
-
-        const dlg = document.getElementById("methodDialog");
-        document.getElementById("openMethodBtn").addEventListener("click", () => dlg.showModal());
-        document.getElementById("closeMethodBtn").addEventListener("click", () => dlg.close());
-
-        renderDestinations();
-        renderLeaderboard();
-      }
-
-      init().catch((err) => {
-        document.getElementById("meta").textContent = "Data feed unavailable";
-        showBanner("Could not load RateRank data: " + err.message);
-        document.getElementById("destWrap").innerHTML = '<div class="notice">' + err.message + '</div>';
-        document.getElementById("boardWrap").innerHTML = '<div class="notice">' + err.message + '</div>';
-      });
-    })();
-  </script>
-</body>
-</html>
+      function getName(code) { return COUNTRY_NAMES[code] || code || "-"; }
+      function getCode(r) { return r.code || r.currency || r.ccy || r.symbol || r.destination || ""; }
+      function getAvgScore(r) { return r.avg_score ?? r.score ?? r.avgScore ?? 0; }
+      function getRankingsMap(data) {
+        const cands = [data.rankings, data.by_base, data.destinations, data.bases, data.scores_by_base, data.matrix, data.pairs, data
