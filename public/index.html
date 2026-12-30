@@ -598,4 +598,255 @@
           { name: "Corridor Transfer Quotes", disclosure: "Affiliate", summary: "Benchmark reference rates against live transfer quotes.", cta: "Methodology", href: "#methodology" },
           { name: "RateRank Pro & Alerts", disclosure: "Roadmap", summary: "Scheduled exports and threshold watchlists.", cta: "Methodology", href: "#methodology" }
         ];
-        const top
+        const topUp = rows.filter((r) => String(r.momentum ?? r.trend ?? "").toUpperCase() === "UP").slice(0, 3).map(getCode);
+        document.getElementById("partnerContext").textContent =
+          `Home ${base}${topUp.length ? ` · Top UP corridors: ${topUp.join(", ")}` : ""} · Ranks strictly algorithmic.`;
+
+        grid.innerHTML = partners.map((p) => `
+          <div class="partner-card">
+            <div>
+              <div class="partner-top">
+                <span class="partner-name">${p.name}</span>
+                <span class="tag tag-managed">${p.disclosure || "Partner"}</span>
+              </div>
+              <p class="partner-copy">${p.summary}</p>
+            </div>
+            <a class="partner-cta" href="${p.href || "#methodology"}">${p.cta || "Learn more"} &rarr;</a>
+          </div>
+        `).join("");
+      }
+
+      function renderKPIs(rows, base) {
+        if (!rows.length) return;
+        const best = rows[0], worst = rows[rows.length - 1];
+        const bestCode = getCode(best), worstCode = getCode(worst);
+        document.getElementById("kpiBest").textContent = `${getName(bestCode)} (${bestCode})`;
+        document.getElementById("kpiBestSub").textContent = `Score ${formatScore(best.score ?? 0)} vs ${base}`;
+        document.getElementById("kpiWorst").textContent = `${getName(worstCode)} (${worstCode})`;
+        document.getElementById("kpiWorstSub").textContent = `Score ${formatScore(worst.score ?? 0)} vs ${base}`;
+
+        const avg = rows.reduce((a, r) => a + Number(r.score ?? 0), 0) / rows.length;
+        const avgEl = document.getElementById("kpiAvg");
+        avgEl.textContent = formatScore(avg);
+        avgEl.className = `kpi-value num ${avg >= 0 ? "pos" : "neg"}`;
+        document.getElementById("kpiAvgSub").textContent = `Across ${rows.length} destinations`;
+
+        let up = 0, flat = 0, down = 0;
+        rows.forEach((r) => {
+          const t = String(r.momentum ?? r.trend ?? r.direction ?? "").toUpperCase();
+          if (t === "UP") up++; else if (t === "DOWN") down++; else flat++;
+        });
+        document.getElementById("kpiTrend").textContent = `${up} ↑ · ${flat} → · ${down} ↓`;
+      }
+
+      function renderDestinations() {
+        try {
+          const base = document.getElementById("baseSelect").value;
+          const query = document.getElementById("destFilter").value.trim().toLowerCase();
+          const wrap = document.getElementById("destWrap");
+          const allRows = normalizeRows(getRankingsMap(DATA)[base]);
+
+          document.getElementById("destSubtitle").textContent =
+            `Relative value, spot rate, trend & 1-year rank from ${base} (${getName(base)})`;
+
+          renderKPIs(allRows, base);
+          renderPartners(base, allRows);
+
+          const maxAbs = Math.max(1, ...allRows.map((r) => Math.abs(Number(r.score ?? r.avg_score ?? 0))));
+          const filtered = allRows
+            .map((r, idx) => ({ r, rank: idx + 1 }))
+            .filter(({ r }) => {
+              const trend = String(r.momentum ?? r.trend ?? r.direction ?? "FLAT").toUpperCase();
+              if (TREND_FILTER !== "ALL" && trend !== TREND_FILTER) return false;
+              if (!query) return true;
+              const code = getCode(r).toLowerCase();
+              return code.includes(query) || getName(getCode(r)).toLowerCase().includes(query);
+            });
+
+          if (!filtered.length) {
+            wrap.innerHTML = '<div class="notice">No matching destinations for the current filter.</div>';
+            return;
+          }
+
+          if (!SELECTED_DEST || !filtered.some(({ r }) => getCode(r) === SELECTED_DEST)) {
+            SELECTED_DEST = getCode(filtered[0].r);
+          }
+
+          let html = `
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th><th>Destination</th><th>Code</th><th>Regime</th>
+                  <th>PPP</th><th>Spot (${base}&rarr;)</th><th>Score</th><th>Trend</th><th>1 Year Rank</th>
+                </tr>
+              </thead>
+              <tbody>
+          `;
+
+          filtered.forEach(({ r, rank }) => {
+            const code = getCode(r);
+            const score = Number(r.score ?? r.avg_score ?? 0);
+            const isPos = score >= 0;
+            const barPct = Math.min(100, (Math.abs(score) / maxAbs) * 100);
+            const ctx = (CTX.currencies || {})[code] || {};
+            const ppp = computeRelativePppGap(base, code);
+            const pppText = ppp
+              ? `<span class="num ${ppp.rel <= 0 ? "pos" : "neg"}" title="${ppp.label}">${ppp.rel > 0 ? "+" : ""}${ppp.rel}%</span>`
+              : '<span class="muted-cell">-</span>';
+            const selected = code === SELECTED_DEST;
+
+            html += `
+              <tr class="dest-row ${selected ? "selected" : ""}" data-code="${code}">
+                <td class="num">${rank}</td>
+                <td>${getName(code)}</td>
+                <td><span class="code-cell">${code || "-"}</span></td>
+                <td>${regimeTag(ctx.regime)}</td>
+                <td>${pppText}</td>
+                <td class="num">${formatSpot(r.spot ?? r.rate ?? r.fx_rate)}</td>
+                <td>
+                  <div class="score-cell">
+                    <span class="num ${isPos ? "pos" : "neg"}">${formatScore(score)}</span>
+                    <div class="score-mini-track"><div class="score-mini-fill ${isPos ? "pos" : "neg"}" style="width:${barPct}%;"></div></div>
+                  </div>
+                </td>
+                <td>${formatTrend(r.momentum ?? r.trend ?? r.direction)}</td>
+                <td>${renderRankBar(r, rank)}</td>
+              </tr>
+            `;
+          });
+
+          wrap.innerHTML = `${html}</tbody></table>`;
+
+          const activeRow = filtered.find(({ r }) => getCode(r) === SELECTED_DEST)?.r || filtered[0].r;
+          renderInspector(base, activeRow);
+
+          wrap.querySelectorAll(".dest-row").forEach((tr) => {
+            tr.addEventListener("click", () => {
+              SELECTED_DEST = tr.getAttribute("data-code");
+              renderDestinations();
+            });
+          });
+        } catch (err) {
+          document.getElementById("destWrap").innerHTML = `<div class="notice"><strong>Render error:</strong> ${err.message}</div>`;
+        }
+      }
+
+      function renderLeaderboard() {
+        try {
+          const wrap = document.getElementById("boardWrap");
+          const rows = normalizeRows(DATA.leaderboard);
+          const rankingsMap = getRankingsMap(DATA);
+          if (!rows.length) {
+            wrap.innerHTML = '<div class="notice">No leaderboard data available.</div>';
+            return;
+          }
+          let html = '<table><thead><tr><th>#</th><th>Country / Bloc</th><th>Code</th><th>Avg Score</th><th>Trend</th></tr></thead><tbody>';
+          rows.forEach((r, i) => {
+            const code = getCode(r);
+            const avg = Number(getAvgScore(r));
+            const trend = r.momentum ?? r.trend ?? r.direction ?? LEADERBOARD_TRENDS[code] ?? "FLAT";
+            const canSelect = Boolean(rankingsMap[code]);
+            html += `
+              <tr class="${canSelect ? "board-row" : ""}" ${canSelect ? `data-code="${code}" title="Switch home currency to ${code}"` : ""}>
+                <td class="num">${i + 1}</td>
+                <td>${getName(code)}</td>
+                <td><span class="code-cell">${code || "-"}</span></td>
+                <td class="num ${avg >= 0 ? "pos" : "neg"}">${formatScore(avg)}</td>
+                <td>${formatTrend(trend)}</td>
+              </tr>
+            `;
+          });
+          wrap.innerHTML = `${html}</tbody></table>`;
+          wrap.querySelectorAll(".board-row").forEach((tr) => {
+            tr.addEventListener("click", () => {
+              const code = tr.getAttribute("data-code");
+              const select = document.getElementById("baseSelect");
+              if (code && select.querySelector(`option[value="${code}"]`)) {
+                select.value = code;
+                SELECTED_DEST = null;
+                renderDestinations();
+              }
+            });
+          });
+        } catch (err) {
+          document.getElementById("boardWrap").innerHTML = `<div class="notice"><strong>Leaderboard error:</strong> ${err.message}</div>`;
+        }
+      }
+
+      async function safeFetchJson(url, timeoutMs = 10000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const res = await fetch(url, { cache: "no-store", signal: controller.signal });
+          if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${url}`);
+          const text = await res.text();
+          return JSON.parse(text);
+        } catch (err) {
+          if (err && err.name === "AbortError") {
+            throw new Error(`Timed out after ${Math.round(timeoutMs / 1000)}s while fetching ${url}`);
+          }
+          throw err;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function init() {
+        document.getElementById("meta").textContent = "Downloading /data/scores.json...";
+        DATA = await safeFetchJson("/data/scores.json", 12000);
+
+        document.getElementById("meta").textContent = "Downloading /data/context.json...";
+        try {
+          const ctxData = await safeFetchJson("/data/context.json", 8000);
+          if (ctxData && typeof ctxData === "object") CTX = { ...CTX, ...ctxData };
+        } catch (e) {
+          showBanner("Note: context.json could not be loaded (" + e.message + "); regimes show as Unclassified.");
+        }
+
+        const asOf = formatDate(DATA.as_of || DATA.date || DATA.generated_at);
+        const pppAdjNote = CTX.ppp_adj_as_of ? ` · PPP FX-adj ${formatDate(CTX.ppp_adj_as_of)}` : "";
+        document.getElementById("meta").textContent =
+          `Data through ${asOf}${pppAdjNote} · Frankfurter API v2 (Blended Central Bank & Official Reference Rates)`;
+
+        const rankingsMap = getRankingsMap(DATA);
+        LEADERBOARD_TRENDS = computeLeaderboardTrends(rankingsMap);
+
+        const select = document.getElementById("baseSelect");
+        Object.keys(rankingsMap).sort().forEach((code) => {
+          const opt = document.createElement("option");
+          opt.value = code;
+          opt.textContent = `${code} - ${getName(code)}`;
+          if (code === "GBP") opt.selected = true;
+          select.appendChild(opt);
+        });
+
+        select.addEventListener("change", () => { SELECTED_DEST = null; renderDestinations(); });
+        document.getElementById("destFilter").addEventListener("input", renderDestinations);
+        document.querySelectorAll(".chip-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            TREND_FILTER = btn.dataset.trend;
+            document.querySelectorAll(".chip-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderDestinations();
+          });
+        });
+
+        const dlg = document.getElementById("methodDialog");
+        document.getElementById("openMethodBtn").addEventListener("click", () => dlg.showModal());
+        document.getElementById("closeMethodBtn").addEventListener("click", () => dlg.close());
+
+        renderDestinations();
+        renderLeaderboard();
+      }
+
+      init().catch((err) => {
+        document.getElementById("meta").textContent = "Data feed unavailable";
+        showBanner("Could not load /data/scores.json: " + err.message);
+        const msg = `<div class="notice"><strong>Could not load /data/scores.json:</strong> ${err.message}.</div>`;
+        document.getElementById("destWrap").innerHTML = msg;
+        document.getElementById("boardWrap").innerHTML = msg;
+      });
+    })();
+  </script>
+</body>
+</html>
