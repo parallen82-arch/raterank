@@ -470,4 +470,132 @@
       function getCode(r) { return r.code || r.currency || r.ccy || r.symbol || r.destination || ""; }
       function getAvgScore(r) { return r.avg_score ?? r.score ?? r.avgScore ?? 0; }
       function getRankingsMap(data) {
-        const cands = [data.rankings, data.by_base, data.destinations, data.bases, data.scores_by_base, data.matrix, data.pairs, data
+        const cands = [data.rankings, data.by_base, data.destinations, data.bases, data.scores_by_base, data.matrix, data.pairs, data.by_home, data.data];
+        for (const c of cands) {
+          if (c && typeof c === "object" && !Array.isArray(c) && Object.keys(c).length > 0) return c;
+        }
+        return {};
+      }
+      function normalizeRows(entry) {
+        if (Array.isArray(entry)) return entry;
+        if (entry && typeof entry === "object") {
+          return Object.entries(entry).map(([code, val]) => ({ code, ...(typeof val === "object" && val !== null ? val : { score: val }) }));
+        }
+        return [];
+      }
+      function computeLeaderboardTrends(rankingsMap) {
+        const counts = {};
+        Object.values(rankingsMap).forEach((entry) => {
+          normalizeRows(entry).forEach((r) => {
+            const code = getCode(r);
+            if (!code) return;
+            if (!counts[code]) counts[code] = { sum: 0, n: 0 };
+            const t = String(r.momentum ?? r.trend ?? r.direction ?? "").toUpperCase();
+            if (t === "UP") counts[code].sum += 1;
+            else if (t === "DOWN") counts[code].sum -= 1;
+            counts[code].n += 1;
+          });
+        });
+        const out = {};
+        Object.entries(counts).forEach(([code, { sum, n }]) => {
+          out[code] = !n ? "FLAT" : (sum / n > 0.15 ? "UP" : (sum / n < -0.15 ? "DOWN" : "FLAT"));
+        });
+        return out;
+      }
+
+      function normalizeRegime(regime) {
+        const r = String(regime || "").toLowerCase();
+        if (r === "controls") return { key: "controls", label: "FX Controls" };
+        if (r === "peg") return { key: "peg", label: "Pegged" };
+        if (r === "managed") return { key: "managed", label: "Managed" };
+        if (r === "floating") return { key: "floating", label: "Floating" };
+        return { key: "unclassified", label: "Unclassified" };
+      }
+
+      function regimeTag(regime) {
+        const info = normalizeRegime(regime);
+        return `<span class="tag tag-${info.key}">${info.label}</span>`;
+      }
+
+      function computeRelativePppGap(base, dest) {
+        const cMap = CTX.currencies || {};
+        const d = cMap[dest];
+        if (!d) return null;
+
+        const dGap = typeof d.ppp_adj_gap_pct_vs_usd === "number"
+          ? d.ppp_adj_gap_pct_vs_usd
+          : d.ppp_gap_pct_vs_usd;
+        if (typeof dGap !== "number") return null;
+
+        const b = cMap[base];
+        const bGap = b && (
+          typeof b.ppp_adj_gap_pct_vs_usd === "number"
+            ? b.ppp_adj_gap_pct_vs_usd
+            : (typeof b.ppp_gap_pct_vs_usd === "number" ? b.ppp_gap_pct_vs_usd : 0)
+        );
+
+        const rel = Math.round(((100 + dGap) / (100 + bGap) - 1) * 100);
+        const isAdj = typeof d.ppp_adj_gap_pct_vs_usd === "number";
+        return {
+          rel,
+          label: isAdj
+            ? `FX-adj · ref ${CTX.ppp_anchor_date || "anchor"}`
+            : `ref ${CTX.ppp_anchor_date || "anchor"}`
+        };
+      }
+
+      function renderRankBar(r, currentRank) {
+        const direct = pickFirst(r, ["rank_stats", "rank365", "rank_365", "rank_365d", "rank365d", "rank_range", "history_365d", "stats_365d"]);
+        const src = direct && typeof direct === "object" ? direct : r;
+        const best = Number(pickFirst(src, ["best_365d", "best", "min", "best_rank", "rank_best", "low"]));
+        const worst = Number(pickFirst(src, ["worst_365d", "worst", "max", "worst_rank", "rank_worst", "high"]));
+        const avg = Number(pickFirst(src, ["mean_365d", "avg_365d", "avg", "mean", "avg_rank", "rank_avg"]));
+        if (Number.isNaN(best) || Number.isNaN(worst) || worst <= best) return '<span class="muted-cell">-</span>';
+        const span = worst - best;
+        const clamp = (v) => Math.max(0, Math.min(100, ((v - best) / span) * 100));
+        const currPct = clamp(currentRank);
+        const avgPct = !Number.isNaN(avg) ? clamp(avg) : null;
+        const dotClass = currPct <= 33 ? "good" : (currPct >= 67 ? "bad" : "mid");
+        return `
+          <div class="rank-bar-wrap" title="Current #${currentRank} | Best #${best} | Worst #${worst}">
+            <div class="rank-track">
+              <div class="rank-fill"></div>
+              ${avgPct !== null ? `<div class="rank-avg-tick" style="left:${avgPct}%;"></div>` : ""}
+              <div class="rank-curr-dot ${dotClass}" style="left:${currPct}%;"></div>
+            </div>
+            <div class="rank-meta">
+              <span>Best ${best}</span>
+              <span>${!Number.isNaN(avg) ? `Avg ${avg}` : ""}</span>
+              <span>Worst ${worst}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderInspector(base, row) {
+        if (!row) return;
+        const code = getCode(row);
+        const ctx = (CTX.currencies || {})[code] || {};
+        const info = normalizeRegime(ctx.regime);
+        const ppp = computeRelativePppGap(base, code);
+        document.getElementById("inspTitle").textContent = `${getName(code)} (${code}) vs ${base}`;
+        document.getElementById("inspSubtitle").textContent = `Spot ${formatSpot(row.spot ?? row.rate)} · Score ${formatScore(row.score ?? 0)}`;
+        const badge = document.getElementById("inspRegime");
+        badge.className = `tag tag-${info.key}`;
+        badge.textContent = info.label;
+        document.getElementById("inspPpp").textContent = ppp
+          ? `${ppp.rel > 0 ? "+" : ""}${ppp.rel}% vs ${base} (${ppp.label})`
+          : "Not imported / FX controls";
+        document.getElementById("inspSource").textContent = ctx.ppp_source || CTX.ppp_source || "Not configured";
+        document.getElementById("inspCarry").textContent = ctx.carry_note || "-";
+        document.getElementById("inspSeason").textContent = ctx.seasonality_note || "-";
+      }
+
+      function renderPartners(base, rows) {
+        const grid = document.getElementById("partnerGrid");
+        const partners = Array.isArray(CTX.partners) && CTX.partners.length ? CTX.partners : [
+          { name: "Multi-Currency Travel Cards", disclosure: "Affiliate", summary: "Compare FX markups and ATM limits once affiliate links are configured.", cta: "Methodology", href: "#methodology" },
+          { name: "Corridor Transfer Quotes", disclosure: "Affiliate", summary: "Benchmark reference rates against live transfer quotes.", cta: "Methodology", href: "#methodology" },
+          { name: "RateRank Pro & Alerts", disclosure: "Roadmap", summary: "Scheduled exports and threshold watchlists.", cta: "Methodology", href: "#methodology" }
+        ];
+        const top
