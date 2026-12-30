@@ -478,3 +478,410 @@
       function getAvgScore(r) { return r.avg_score ?? r.score ?? r.avgScore ?? 0; }
       function getRankingsMap(data) {
         const cands = [data.rankings, data.by_base, data.destinations, data.bases, data.scores_by_base, data.matrix, data.pairs, data.by_home, data.data];
+        for (const c of cands) {
+          if (c && typeof c === "object" && !Array.isArray(c) && Object.keys(c).length > 0) return c;
+        }
+        return {};
+      }
+      function normalizeRows(entry) {
+        if (Array.isArray(entry)) return entry;
+        if (entry && typeof entry === "object") {
+          return Object.entries(entry).map(([code, val]) => ({ code, ...(typeof val === "object" && val !== null ? val : { score: val }) }));
+        }
+        return [];
+      }
+      function computeLeaderboardTrends(rankingsMap) {
+        const counts = {};
+        Object.values(rankingsMap).forEach((entry) => {
+          normalizeRows(entry).forEach((r) => {
+            const code = getCode(r);
+            if (!code) return;
+            if (!counts[code]) counts[code] = { sum: 0, n: 0 };
+            const t = String(r.momentum ?? r.trend ?? r.direction ?? "").toUpperCase();
+            if (t === "UP") counts[code].sum += 1;
+            else if (t === "DOWN") counts[code].sum -= 1;
+            counts[code].n += 1;
+          });
+        });
+        const out = {};
+        Object.entries(counts).forEach(([code, { sum, n }]) => {
+          out[code] = !n ? "FLAT" : (sum / n > 0.15 ? "UP" : (sum / n < -0.15 ? "DOWN" : "FLAT"));
+        });
+        return out;
+      }
+
+      function computeRelativePppGap(base, dest) {
+        const cMap = CTX.currencies || {};
+        const d = cMap[dest];
+        if (!d) return null;
+
+        const dGap = typeof d.ppp_adj_gap_pct_vs_usd === "number"
+          ? d.ppp_adj_gap_pct_vs_usd
+          : d.ppp_gap_pct_vs_usd;
+        if (typeof dGap !== "number") return null;
+
+        const b = cMap[base];
+        const bGap = b && (
+          typeof b.ppp_adj_gap_pct_vs_usd === "number"
+            ? b.ppp_adj_gap_pct_vs_usd
+            : (typeof b.ppp_gap_pct_vs_usd === "number" ? b.ppp_gap_pct_vs_usd : 0)
+        );
+
+        const rel = Math.round(((100 + dGap) / (100 + bGap) - 1) * 100);
+        const isAdj = typeof d.ppp_adj_gap_pct_vs_usd === "number";
+        return {
+          rel,
+          label: isAdj
+            ? `FX-adj · ref ${CTX.ppp_anchor_date || "anchor"}`
+            : `ref ${CTX.ppp_anchor_date || "anchor"}`
+        };
+      }
+
+      function renderRankBar(r, currentRank) {
+        const direct = pickFirst(r, ["rank_stats", "rank365", "rank_365", "rank_365d", "rank365d", "rank_range", "history_365d", "stats_365d"]);
+        const src = direct && typeof direct === "object" ? direct : r;
+        const best = Number(pickFirst(src, ["best_365d", "best", "min", "best_rank", "rank_best", "low"]));
+        const worst = Number(pickFirst(src, ["worst_365d", "worst", "max", "worst_rank", "rank_worst", "high"]));
+        const avg = Number(pickFirst(src, ["mean_365d", "avg_365d", "avg", "mean", "avg_rank", "rank_avg"]));
+        if (Number.isNaN(best) || Number.isNaN(worst) || worst <= best) return '<span class="muted-cell">-</span>';
+        const span = worst - best;
+        const clamp = (v) => Math.max(0, Math.min(100, ((v - best) / span) * 100));
+        const currPct = clamp(currentRank);
+        const avgPct = !Number.isNaN(avg) ? clamp(avg) : null;
+        const dotClass = currPct <= 33 ? "good" : (currPct >= 67 ? "bad" : "mid");
+        return `
+          <div class="rank-bar-wrap" title="Current #${currentRank} | Best #${best} | Worst #${worst}">
+            <div class="rank-track">
+              <div class="rank-fill"></div>
+              ${avgPct !== null ? `<div class="rank-avg-tick" style="left:${avgPct}%;"></div>` : ""}
+              <div class="rank-curr-dot ${dotClass}" style="left:${currPct}%;"></div>
+            </div>
+            <div class="rank-meta">
+              <span>Best ${best}</span>
+              <span>${!Number.isNaN(avg) ? `Avg ${avg}` : ""}</span>
+              <span>Worst ${worst}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderInspector(base, row) {
+        if (!row) return;
+        const code = getCode(row);
+        const ctx = (CTX.currencies || {})[code] || {};
+        const ppp = computeRelativePppGap(base, code);
+        document.getElementById("inspTitle").textContent = `${getName(code)} (${code}) vs ${base}`;
+        document.getElementById("inspSubtitle").textContent = `Spot ${formatSpot(row.spot ?? row.rate)} · Score ${formatScore(row.score ?? 0)}`;
+        document.getElementById("inspPairBadge").textContent = `${base} / ${code}`;
+        document.getElementById("inspPpp").textContent = ppp
+          ? `${ppp.rel > 0 ? "+" : ""}${ppp.rel}% vs ${base} (${ppp.label})`
+          : "Not imported";
+        document.getElementById("inspCarry").textContent = ctx.carry_note || "-";
+        document.getElementById("inspSeason").textContent = ctx.seasonality_note || "-";
+      }
+
+      function renderPartners(base, rows) {
+        const grid = document.getElementById("partnerGrid");
+        const partners = Array.isArray(CTX.partners) && CTX.partners.length ? CTX.partners : [
+          { name: "Multi-Currency Travel Cards", disclosure: "Affiliate", summary: "Compare FX markups and ATM limits once affiliate links are configured.", cta: "Methodology", href: "#methodology" },
+          { name: "Corridor Transfer Quotes", disclosure: "Affiliate", summary: "Benchmark reference rates against live transfer quotes.", cta: "Methodology", href: "#methodology" },
+          { name: "RateRank Pro & Alerts", disclosure: "Roadmap", summary: "Scheduled exports and threshold watchlists.", cta: "Methodology", href: "#methodology" }
+        ];
+        const topUp = rows.filter((r) => String(r.momentum ?? r.trend ?? "").toUpperCase() === "UP").slice(0, 3).map(getCode);
+        document.getElementById("partnerContext").textContent =
+          `Home ${base}${topUp.length ? ` · Top UP corridors: ${topUp.join(", ")}` : ""} · Ranks strictly algorithmic.`;
+
+        grid.innerHTML = partners.map((p) => `
+          <div class="partner-card">
+            <div>
+              <div class="partner-top">
+                <span class="partner-name">${p.name}</span>
+                <span class="tag tag-managed">${p.disclosure || "Partner"}</span>
+              </div>
+              <p class="partner-copy">${p.summary}</p>
+            </div>
+            <a class="partner-cta" href="${p.href || "#methodology"}">${p.cta || "Learn more"} &rarr;</a>
+          </div>
+        `).join("");
+      }
+
+      function renderKPIs(rows, base) {
+        if (!rows.length) return;
+        const best = rows[0], worst = rows[rows.length - 1];
+        const bestCode = getCode(best), worstCode = getCode(worst);
+        document.getElementById("kpiBest").textContent = `${getName(bestCode)} (${bestCode})`;
+        document.getElementById("kpiBestSub").textContent = `Score ${formatScore(best.score ?? 0)} vs ${base}`;
+        document.getElementById("kpiWorst").textContent = `${getName(worstCode)} (${worstCode})`;
+        document.getElementById("kpiWorstSub").textContent = `Score ${formatScore(worst.score ?? 0)} vs ${base}`;
+
+        const avg = rows.reduce((a, r) => a + Number(r.score ?? 0), 0) / rows.length;
+        const avgEl = document.getElementById("kpiAvg");
+        avgEl.textContent = formatScore(avg);
+        avgEl.className = `kpi-value num ${avg >= 0 ? "pos" : "neg"}`;
+        document.getElementById("kpiAvgSub").textContent = `Across ${rows.length} destinations`;
+
+        let up = 0, flat = 0, down = 0;
+        rows.forEach((r) => {
+          const t = String(r.momentum ?? r.trend ?? r.direction ?? "").toUpperCase();
+          if (t === "UP") up++; else if (t === "DOWN") down++; else flat++;
+        });
+        document.getElementById("kpiTrend").textContent = `${up} ↑ · ${flat} → · ${down} ↓`;
+      }
+
+      function renderDestinations() {
+        try {
+          const base = document.getElementById("baseSelect").value;
+          const query = document.getElementById("destFilter").value.trim().toLowerCase();
+          const wrap = document.getElementById("destWrap");
+          const allRows = normalizeRows(getRankingsMap(DATA)[base]);
+
+          document.getElementById("destSubtitle").textContent =
+            `Relative value, spot rate, trend & 1-year rank from ${base} (${getName(base)})`;
+
+          renderKPIs(allRows, base);
+          renderPartners(base, allRows);
+
+          const maxAbs = Math.max(1, ...allRows.map((r) => Math.abs(Number(r.score ?? r.avg_score ?? 0))));
+          const filtered = allRows
+            .map((r, idx) => ({ r, rank: idx + 1 }))
+            .filter(({ r }) => {
+              const trend = String(r.momentum ?? r.trend ?? r.direction ?? "FLAT").toUpperCase();
+              if (DEST_TREND_FILTER !== "ALL" && trend !== DEST_TREND_FILTER) return false;
+              if (!query) return true;
+              const code = getCode(r).toLowerCase();
+              return code.includes(query) || getName(getCode(r)).toLowerCase().includes(query);
+            });
+
+          if (!filtered.length) {
+            wrap.innerHTML = '<div class="notice">No matching destinations for the current filter.</div>';
+            return;
+          }
+
+          if (!SELECTED_DEST || !filtered.some(({ r }) => getCode(r) === SELECTED_DEST)) {
+            SELECTED_DEST = getCode(filtered[0].r);
+          }
+
+          let html = `
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th><th>Destination</th><th>Code</th>
+                  <th>PPP</th><th>Spot (${base}&rarr;)</th><th>Score</th><th>Trend</th><th>1 Year Rank</th>
+                </tr>
+              </thead>
+              <tbody>
+          `;
+
+          filtered.forEach(({ r, rank }) => {
+            const code = getCode(r);
+            const score = Number(r.score ?? r.avg_score ?? 0);
+            const isPos = score >= 0;
+            const barPct = Math.min(100, (Math.abs(score) / maxAbs) * 100);
+            const ppp = computeRelativePppGap(base, code);
+            const pppText = ppp
+              ? `<span class="num ${ppp.rel <= 0 ? "pos" : "neg"}" title="${ppp.label}">${ppp.rel > 0 ? "+" : ""}${ppp.rel}%</span>`
+              : '<span class="muted-cell">-</span>';
+            const selected = code === SELECTED_DEST;
+
+            html += `
+              <tr class="dest-row ${selected ? "selected" : ""}" data-code="${code}">
+                <td class="num">${rank}</td>
+                <td>${getName(code)}</td>
+                <td><span class="code-cell">${code || "-"}</span></td>
+                <td>${pppText}</td>
+                <td class="num">${formatSpot(r.spot ?? r.rate ?? r.fx_rate)}</td>
+                <td>
+                  <div class="score-cell">
+                    <span class="num ${isPos ? "pos" : "neg"}">${formatScore(score)}</span>
+                    <div class="score-mini-track"><div class="score-mini-fill ${isPos ? "pos" : "neg"}" style="width:${barPct}%;"></div></div>
+                  </div>
+                </td>
+                <td>${formatTrend(r.momentum ?? r.trend ?? r.direction)}</td>
+                <td>${renderRankBar(r, rank)}</td>
+              </tr>
+            `;
+          });
+
+          wrap.innerHTML = `${html}</tbody></table>`;
+
+          const activeRow = filtered.find(({ r }) => getCode(r) === SELECTED_DEST)?.r || filtered[0].r;
+          renderInspector(base, activeRow);
+
+          wrap.querySelectorAll(".dest-row").forEach((tr) => {
+            tr.addEventListener("click", () => {
+              SELECTED_DEST = tr.getAttribute("data-code");
+              renderDestinations();
+            });
+          });
+        } catch (err) {
+          document.getElementById("destWrap").innerHTML = `<div class="notice"><strong>Render error:</strong> ${err.message}</div>`;
+        }
+      }
+
+      function renderLeaderboard() {
+        try {
+          const wrap = document.getElementById("boardWrap");
+          const query = document.getElementById("boardFilter").value.trim().toLowerCase();
+          const rows = normalizeRows(DATA.leaderboard);
+          const rankingsMap = getRankingsMap(DATA);
+          if (!rows.length) {
+            wrap.innerHTML = '<div class="notice">No leaderboard data available.</div>';
+            return;
+          }
+
+          const filtered = rows
+            .map((r, i) => ({
+              r,
+              rank: i + 1,
+              code: getCode(r),
+              trend: String(r.momentum ?? r.trend ?? r.direction ?? LEADERBOARD_TRENDS[getCode(r)] ?? "FLAT").toUpperCase()
+            }))
+            .filter(({ code, trend }) => {
+              if (BOARD_TREND_FILTER !== "ALL" && trend !== BOARD_TREND_FILTER) return false;
+              if (!query) return true;
+              return code.toLowerCase().includes(query) || getName(code).toLowerCase().includes(query);
+            });
+
+          if (!filtered.length) {
+            wrap.innerHTML = '<div class="notice">No matching currencies for the current filter.</div>';
+            return;
+          }
+
+          let html = '<table><thead><tr><th>#</th><th>Country / Bloc</th><th>Code</th><th>Avg Score</th><th>Trend</th></tr></thead><tbody>';
+          filtered.forEach(({ r, rank, code, trend }) => {
+            const avg = Number(getAvgScore(r));
+            const canSelect = Boolean(rankingsMap[code]);
+            html += `
+              <tr class="${canSelect ? "board-row" : ""}" ${canSelect ? `data-code="${code}" title="Switch home currency to ${code}"` : ""}>
+                <td class="num">${rank}</td>
+                <td>${getName(code)}</td>
+                <td><span class="code-cell">${code || "-"}</span></td>
+                <td class="num ${avg >= 0 ? "pos" : "neg"}">${formatScore(avg)}</td>
+                <td>${formatTrend(trend)}</td>
+              </tr>
+            `;
+          });
+          wrap.innerHTML = `${html}</tbody></table>`;
+          wrap.querySelectorAll(".board-row").forEach((tr) => {
+            tr.addEventListener("click", () => {
+              const code = tr.getAttribute("data-code");
+              const select = document.getElementById("baseSelect");
+              if (code && select.querySelector(`option[value="${code}"]`)) {
+                select.value = code;
+                SELECTED_DEST = null;
+                renderDestinations();
+              }
+            });
+          });
+        } catch (err) {
+          document.getElementById("boardWrap").innerHTML = `<div class="notice"><strong>Leaderboard error:</strong> ${err.message}</div>`;
+        }
+      }
+
+      function xhrJson(url, timeoutMs = 15000) {
+        return new Promise((resolve, reject) => {
+          const xhr = new XMLHttpRequest();
+          xhr.open("GET", url + (url.includes("?") ? "&" : "?") + "t=" + Date.now(), true);
+          xhr.timeout = timeoutMs;
+          xhr.onload = () => {
+            if (xhr.status < 200 || xhr.status >= 300) {
+              reject(new Error(`HTTP ${xhr.status} fetching ${url}`));
+              return;
+            }
+            try {
+              resolve(JSON.parse(xhr.responseText));
+            } catch (e) {
+              reject(new Error(`Invalid JSON in ${url}: ${e.message}`));
+            }
+          };
+          xhr.onerror = () => reject(new Error(`Network error fetching ${url}`));
+          xhr.ontimeout = () => reject(new Error(`Timed out after ${Math.round(timeoutMs / 1000)}s fetching ${url}`));
+          xhr.send();
+        });
+      }
+
+      async function safeFetchJson(url, timeoutMs = 15000) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), timeoutMs);
+          try {
+            const res = await fetch(url, { cache: "no-store", signal: controller.signal });
+            if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${url}`);
+            return JSON.parse(await res.text());
+          } finally {
+            clearTimeout(timer);
+          }
+        } catch (_) {
+          return xhrJson(url, timeoutMs);
+        }
+      }
+
+      async function init() {
+        document.getElementById("meta").textContent = "Downloading /data/scores.json...";
+        DATA = await safeFetchJson("/data/scores.json", 15000);
+
+        document.getElementById("meta").textContent = "Downloading /data/context.json...";
+        try {
+          const ctxData = await safeFetchJson("/data/context.json", 8000);
+          if (ctxData && typeof ctxData === "object") CTX = { ...CTX, ...ctxData };
+        } catch (e) {
+          showBanner("Note: context.json could not be loaded (" + e.message + "); PPP gaps show as -.");
+        }
+
+        const asOf = formatDate(DATA.as_of || DATA.date || DATA.generated_at);
+        const pppAdjNote = CTX.ppp_adj_as_of ? ` · PPP FX-adj ${formatDate(CTX.ppp_adj_as_of)}` : "";
+        document.getElementById("meta").textContent =
+          `Data through ${asOf}${pppAdjNote} · Frankfurter API v2 (Blended Central Bank & Official Reference Rates)`;
+
+        const rankingsMap = getRankingsMap(DATA);
+        LEADERBOARD_TRENDS = computeLeaderboardTrends(rankingsMap);
+
+        const select = document.getElementById("baseSelect");
+        select.innerHTML = "";
+        Object.keys(rankingsMap).sort().forEach((code) => {
+          const opt = document.createElement("option");
+          opt.value = code;
+          opt.textContent = `${code} - ${getName(code)}`;
+          if (code === "GBP") opt.selected = true;
+          select.appendChild(opt);
+        });
+
+        select.addEventListener("change", () => { SELECTED_DEST = null; renderDestinations(); });
+        document.getElementById("destFilter").addEventListener("input", renderDestinations);
+        document.getElementById("boardFilter").addEventListener("input", renderLeaderboard);
+
+        document.querySelectorAll(".chip-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const panel = btn.dataset.panel;
+            const trend = btn.dataset.trend;
+            document.querySelectorAll(`.chip-btn[data-panel="${panel}"]`).forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            if (panel === "board") {
+              BOARD_TREND_FILTER = trend;
+              renderLeaderboard();
+            } else {
+              DEST_TREND_FILTER = trend;
+              renderDestinations();
+            }
+          });
+        });
+
+        const dlg = document.getElementById("methodDialog");
+        document.getElementById("openMethodBtn").addEventListener("click", () => dlg.showModal());
+        document.getElementById("closeMethodBtn").addEventListener("click", () => dlg.close());
+
+        renderDestinations();
+        renderLeaderboard();
+      }
+
+      init().catch((err) => {
+        document.getElementById("meta").textContent = "Data feed unavailable";
+        showBanner("Could not load /data/scores.json: " + err.message);
+        const msg = `<div class="notice"><strong>Could not load /data/scores.json:</strong> ${err.message}.</div>`;
+        document.getElementById("destWrap").innerHTML = msg;
+        document.getElementById("boardWrap").innerHTML = msg;
+      });
+    })();
+  </script>
+</body>
+</html>
