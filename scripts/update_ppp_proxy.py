@@ -23,14 +23,18 @@ def fetch_latest_big_mac():
         if raw_usd in (None, ""):
             raw_usd = r.get("USD_raw")
         try:
+            local_price = float(r["local_price"])
             dollar_ex = float(r["dollar_ex"])
+            dollar_price = float(r["dollar_price"])
             usd_raw = float(raw_usd)
         except (TypeError, ValueError):
             continue
         if ccy == "EUR" and r.get("iso_a3") != "EUZ":
             continue
         by_ccy[ccy] = {
+            "local_price": round(local_price, 2),
             "dollar_ex_anchor": dollar_ex,
+            "usd_price_anchor": round(dollar_price, 2),
             "ppp_gap_pct_vs_usd": round(usd_raw * 100, 2),
         }
     return latest_date, by_ccy
@@ -59,14 +63,18 @@ def main():
 
     for ccy, info in big_mac.items():
         entry = currencies.setdefault(ccy, {})
+        local_price = info["local_price"]
         anchor_ex = info["dollar_ex_anchor"]
         anchor_gap_pct = info["ppp_gap_pct_vs_usd"]
 
-        entry["ppp_gap_pct_vs_usd"] = anchor_gap_pct
+        entry["big_mac_local_price"] = local_price
         entry["big_mac_anchor_fx"] = anchor_ex
+        entry["big_mac_usd_price_anchor"] = info["usd_price_anchor"]
+        entry["ppp_gap_pct_vs_usd"] = anchor_gap_pct
 
         spot_today = usd_pairs.get(ccy)
         if spot_today and anchor_ex > 0:
+            entry["big_mac_usd_price_today"] = round(local_price / spot_today, 2)
             adj_factor = (1.0 + anchor_gap_pct / 100.0) / (spot_today / anchor_ex)
             entry["ppp_adj_gap_pct_vs_usd"] = round((adj_factor - 1.0) * 100.0, 2)
 
