@@ -82,16 +82,17 @@
     .control-group { display: flex; flex-direction: column; gap: 0.22rem; }
     .control-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 
-    select, input[type="text"] {
+    select, input[type="text"], input[type="number"] {
       background: var(--surface-subtle); border: 1px solid var(--line-strong); border-radius: 10px;
       padding: 0.5rem 0.78rem; font-size: 0.89rem; font-weight: 500; color: var(--ink);
     }
     .ghost-btn {
       background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px;
       padding: 0.5rem 0.82rem; font-size: 0.84rem; font-weight: 650; color: var(--ink-2); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.35rem;
     }
     .ghost-btn:hover { background: var(--surface-subtle); color: var(--ink); }
-    .ghost-btn.small { padding: 0.32rem 0.62rem; font-size: 0.76rem; }
+    .ghost-btn.small { padding: 0.34rem 0.64rem; font-size: 0.76rem; }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 1.05rem; }
     .kpi-card {
@@ -216,6 +217,23 @@
     .meta-box .v { font-size: 0.92rem; font-weight: 700; margin-top: 0.18rem; }
     .meta-box .hint { font-size: 0.76rem; color: var(--muted); margin-top: 0.25rem; line-height: 1.35; font-weight: 400; }
 
+    .converter-box {
+      margin-top: 0.85rem; padding: 0.9rem 1rem; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--surface-subtle);
+      display: grid; grid-template-columns: minmax(220px, 1.1fr) minmax(260px, 1.9fr);
+      gap: 1rem; align-items: center;
+    }
+    .converter-input-row { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.35rem; }
+    .converter-input-row input { width: 155px; font-variant-numeric: tabular-nums; }
+    .converter-output-main { font-size: 1.02rem; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .converter-output-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.22rem; }
+    .converter-actions { display: flex; gap: 0.55rem; flex-wrap: wrap; margin-top: 0.6rem; align-items: center; }
+    .broker-cta {
+      font-size: 0.79rem; font-weight: 700; color: var(--brand-accent); text-decoration: none;
+      padding: 0.36rem 0.68rem; border-radius: 8px; border: 1px solid #99f6e4; background: #f0fdfa;
+    }
+    .broker-cta.pending { color: var(--muted); border-color: var(--line); background: var(--surface); cursor: default; }
+
     .partners-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.65rem; }
     .disclosure-note {
       font-size: 0.8rem; color: var(--ink-2); background: var(--surface-subtle);
@@ -251,17 +269,20 @@
 
     dialog {
       border: 1px solid var(--line); border-radius: 16px; padding: 0;
-      max-width: 640px; width: calc(100% - 2rem); box-shadow: var(--shadow-md);
+      max-width: 680px; width: calc(100% - 2rem); box-shadow: var(--shadow-md);
       background: var(--surface); color: var(--ink);
     }
     dialog::backdrop { background: rgba(15, 23, 42, 0.45); }
     .modal-body { padding: 1.25rem 1.35rem; }
     .modal-body h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
     .modal-body p { margin: 0 0 0.7rem; font-size: 0.88rem; color: var(--ink-2); }
+    .verdict-table { width: 100%; border-collapse: collapse; margin: 0.45rem 0 0.9rem; font-size: 0.82rem; }
+    .verdict-table th, .verdict-table td { border-bottom: 1px solid var(--line); padding: 0.45rem 0.4rem; text-align: left; }
+    .verdict-table th { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; }
 
     @media (max-width: 1120px) {
       .kpi-grid, .inspector-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .dashboard-grid, .partner-grid { grid-template-columns: 1fr; }
+      .dashboard-grid, .partner-grid, .converter-box { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
       .kpi-grid, .inspector-grid { grid-template-columns: 1fr; }
@@ -332,6 +353,7 @@
               <button class="chip-btn" data-panel="dest" data-trend="UP">UP</button>
               <button class="chip-btn" data-panel="dest" data-trend="DOWN">DOWN</button>
             </div>
+            <button class="ghost-btn small" id="exportWatchlistBtn" type="button" title="Download pinned watchlist (or current view) as CSV">Export CSV</button>
             <input type="text" id="destFilter" class="search-input" placeholder="Search country or code..." aria-label="Search destination country or code" />
           </div>
         </div>
@@ -371,11 +393,14 @@
           <h2 class="panel-title" id="inspTitle">Destination Context Inspector</h2>
           <div class="panel-subtitle" id="inspSubtitle">Select any destination row for FX-adjusted PPP gap, macro inflation &amp; notes.</div>
         </div>
-        <div style="display:flex; align-items:center; gap:0.5rem;">
-          <button class="ghost-btn small" id="copyLinkBtn" type="button">Copy Corridor Link</button>
+        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <button class="ghost-btn small" id="shareCorridorBtn" type="button" title="Copy a shareable summary &amp; corridor link">
+            <span aria-hidden="true">&#8599;</span> Share
+          </button>
           <span class="tag tag-managed" id="inspPairBadge">-</span>
         </div>
       </div>
+
       <div class="inspector-grid">
         <div class="meta-box">
           <div class="k">Implied PPP / Big Mac Gap</div>
@@ -391,6 +416,22 @@
           <div class="k">CPI / HICP &amp; Macro Context</div>
           <div class="v" id="inspCarry">-</div>
           <div class="hint" id="inspSeason">Select a destination to inspect inflation, sub-indices &amp; notes.</div>
+        </div>
+      </div>
+
+      <div class="converter-box" aria-label="Corridor converter and budget translator">
+        <div>
+          <label class="control-label" for="convertAmount">Amount to Convert &amp; Translate</label>
+          <div class="converter-input-row">
+            <span class="code-cell" id="convertBaseCode">GBP</span>
+            <input type="number" id="convertAmount" min="0" step="50" value="1000" aria-label="Amount in home currency" />
+          </div>
+          <div class="converter-output-sub" id="convertRateHint">Indicative EOD reference rate (not an executable quote).</div>
+        </div>
+        <div>
+          <div class="converter-output-main" id="convertResult">-</div>
+          <div class="converter-output-sub" id="budgetTranslation">Select a corridor to translate PPP-adjusted buying power.</div>
+          <div class="converter-actions" id="converterBrokerLinks"></div>
         </div>
       </div>
     </section>
@@ -430,13 +471,28 @@
 
   <dialog id="methodDialog">
     <div class="modal-body">
-      <h3>RateRank Methodology &amp; Disclosures</h3>
-      <p><strong>FX Score &amp; 1Y Rank:</strong> Computed daily from Frankfurter API v2 reference rates using a log Z-score valuation model, 50/200d trend tags, and 365-day rank distribution.</p>
-      <p><strong>Plain-English Verdict:</strong> Combines FX score (is the exchange rate favorable relative to its recent history?) with PPP gap (is local purchasing power cheaper than home?) so you spot contradictions quickly.</p>
-      <p><strong>Daily FX-Adjustment (<code>FX-adj</code>):</strong> Between McDonald's survey dates, the local menu price is held constant at the anchor date and re-converted every day using today's spot FX rate from <code>scores.json</code>.</p>
-      <p><strong>Macro Context:</strong> Supplemented monthly via World Bank WDI (annual CPI &amp; private consumption PPP) and Eurostat HICP (EU food/housing inflation) into <code>/data/context.json</code>.</p>
-      <p><strong>Individual Eurozone Countries (<code>FX: EUR</code>):</strong> Member countries display their own local Big Mac menu price and PPP gap while sharing the live <code>EUR</code> spot rate, score, trend, and rank.</p>
-      <p><strong>Monetisation:</strong> Partner links are clearly labelled and never alter rank order.</p>
+      <h3>Methodology &amp; Disclosures</h3>
+      <p><strong>FX Score &amp; Trend:</strong> Scores reflect how favorable a destination's current exchange rate is relative to its recent historical range, using end-of-day reference rates from Frankfurter API v2. The model combines a log Z-score valuation signal with 50-day and 200-day moving average trends (<strong>UP</strong>, <strong>FLAT</strong>, or <strong>DOWN</strong>).</p>
+      <p><strong>1-Year Rank:</strong> Shows where today's score sits between the corridor's best and worst readings over the past 365 days, alongside its 1-year mean.</p>
+      <p><strong>Purchasing Power (PPP) &amp; Verdict Badges:</strong> PPP compares a destination's Big Mac price converted at today's spot rate against your home currency benchmark (<em>The Economist</em>, CC BY 4.0, rolled forward daily with FX). The <strong>Verdict</strong> combines two thresholds: <em>FX timing</em> (Score &ge; +0.5 = Favourable FX, &le; &minus;0.5 = Unfavourable FX) and <em>local cost</em> (PPP &le; &minus;10% = Lower local cost, &ge; +10% = Higher local cost).</p>
+      <table class="verdict-table" aria-label="Verdict matrix">
+        <thead>
+          <tr><th>Verdict Label</th><th>FX Timing</th><th>Local Cost (PPP)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Top value</strong></td><td>Favourable (&ge; +0.5)</td><td>Lower (&le; &minus;10%)</td></tr>
+          <tr><td><strong>Good FX · High cost</strong></td><td>Favourable (&ge; +0.5)</td><td>Higher (&ge; +10%)</td></tr>
+          <tr><td><strong>Weak FX · Low cost</strong></td><td>Unfavourable (&le; &minus;0.5)</td><td>Lower (&le; &minus;10%)</td></tr>
+          <tr><td><strong>Avoid window</strong></td><td>Unfavourable (&le; &minus;0.5)</td><td>Higher (&ge; +10%)</td></tr>
+          <tr><td><strong>Fair FX · Low cost</strong></td><td>Neutral</td><td>Lower (&le; &minus;10%)</td></tr>
+          <tr><td><strong>Fair FX · High cost</strong></td><td>Neutral</td><td>Higher (&ge; +10%)</td></tr>
+          <tr><td><strong>Favourable FX</strong> / <strong>Unfavourable FX</strong></td><td>Favourable / Unfavourable</td><td>No PPP data</td></tr>
+          <tr><td><strong>Neutral</strong></td><td>Neutral</td><td>Near parity / No PPP</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Budget Translator:</strong> Multiplies your converted amount by <code>100 / (100 + PPP%)</code> to estimate equivalent purchasing power back home. It is a directional model—not a personal cost-of-living index.</p>
+      <p><strong>Macro Context &amp; Eurozone (<code>FX: EUR</code>):</strong> Supplemented with World Bank WDI (annual CPI &amp; PPP) and Eurostat HICP (monthly EU inflation). Eurozone states share the live <code>EUR</code> spot rate, score, and trend while showing their own local Big Mac benchmark.</p>
+      <p><strong>Disclosures:</strong> Informational reference data only—not financial, tax, or FX execution advice. Reference rates are indicative and differ from retail bank or broker quotes. Partner links are clearly labelled affiliate links and never influence rankings.</p>
       <button class="ghost-btn" id="closeMethodBtn" type="button">Close</button>
     </div>
   </dialog>
@@ -546,6 +602,8 @@
       let BOARD_SORT = { key: "rank", dir: "asc" };
       let SELECTED_DEST = null;
       let WATCHLIST = new Set();
+      let CURRENT_VIEW_ROWS = [];
+      let ACTIVE_INSPECTOR_CTX = null;
 
       function trackEvent(name, payload = {}) {
         window.__rrEvents = window.__rrEvents || [];
@@ -597,25 +655,26 @@
         if (t === "DOWN") return '<span class="trend-badge trend-down" title="DOWN (50d below 200d)">&#8595;</span>';
         return '<span class="trend-badge trend-flat" title="FLAT">&#8594;</span>';
       }
+
       function getVerdict(score, ppp) {
         const fxGood = score >= 0.5;
         const fxBad = score <= -0.5;
         if (!ppp) {
-          if (fxGood) return { label: "Cheap FX", cls: "verdict-great" };
-          if (fxBad) return { label: "Pricey FX", cls: "verdict-weak" };
-          return { label: "Neutral FX", cls: "verdict-neutral" };
+          if (fxGood) return { label: "Favourable FX", cls: "verdict-great" };
+          if (fxBad) return { label: "Unfavourable FX", cls: "verdict-weak" };
+          return { label: "Neutral", cls: "verdict-neutral" };
         }
         const pppCheap = ppp.rel <= -10;
         const pppPricey = ppp.rel >= 10;
-        if (fxGood && pppCheap) return { label: "Cheap FX · Bargain", cls: "verdict-great" };
-        if (fxGood && pppPricey) return { label: "Cheap FX · Pricey local", cls: "verdict-mixed" };
-        if (fxBad && pppCheap) return { label: "Weak FX · Still cheap", cls: "verdict-mixed" };
-        if (fxBad && pppPricey) return { label: "Weak FX · Expensive", cls: "verdict-weak" };
-        if (pppCheap) return { label: "Fair FX · Bargain", cls: "verdict-great" };
-        if (pppPricey) return { label: "Fair FX · Pricey", cls: "verdict-weak" };
-        if (fxGood) return { label: "Good FX window", cls: "verdict-great" };
-        if (fxBad) return { label: "Poor FX window", cls: "verdict-weak" };
-        return { label: "Balanced", cls: "verdict-neutral" };
+        if (fxGood && pppCheap) return { label: "Top value", cls: "verdict-great" };
+        if (fxGood && pppPricey) return { label: "Good FX · High cost", cls: "verdict-mixed" };
+        if (fxBad && pppCheap) return { label: "Weak FX · Low cost", cls: "verdict-mixed" };
+        if (fxBad && pppPricey) return { label: "Avoid window", cls: "verdict-weak" };
+        if (pppCheap) return { label: "Fair FX · Low cost", cls: "verdict-great" };
+        if (pppPricey) return { label: "Fair FX · High cost", cls: "verdict-weak" };
+        if (fxGood) return { label: "Favourable FX", cls: "verdict-great" };
+        if (fxBad) return { label: "Unfavourable FX", cls: "verdict-weak" };
+        return { label: "Neutral", cls: "verdict-neutral" };
       }
 
       function pickFirst(obj, keys) {
@@ -755,6 +814,52 @@
         `;
       }
 
+      function renderConverterAndTranslator(base, code, displayName, spot, ppp) {
+        document.getElementById("convertBaseCode").textContent = base;
+        const rawAmt = Number(document.getElementById("convertAmount").value);
+        const amount = Number.isFinite(rawAmt) && rawAmt >= 0 ? rawAmt : 0;
+        const spotNum = Number(spot);
+
+        if (!spotNum || Number.isNaN(spotNum) || spotNum <= 0) {
+          document.getElementById("convertResult").textContent = "Spot rate unavailable";
+          document.getElementById("budgetTranslation").textContent = "Cannot convert or translate without a spot FX rate.";
+        } else {
+          const converted = amount * spotNum;
+          document.getElementById("convertResult").textContent =
+            `${formatMoney(amount, base)} ≈ ${formatMoney(converted, code)}`;
+          document.getElementById("convertRateHint").textContent =
+            `Reference EOD rate: 1 ${base} = ${formatSpot(spotNum)} ${code} (not an executable quote).`;
+
+          if (ppp && typeof ppp.rel === "number" && (100 + ppp.rel) > 15) {
+            const equivHome = amount * (100 / (100 + ppp.rel));
+            const diffPct = Math.round(((equivHome - amount) / Math.max(amount, 1)) * 100);
+            const dirWord = diffPct >= 0 ? "more" : "less";
+            document.getElementById("budgetTranslation").textContent =
+              `PPP Budget Translator: ${formatMoney(converted, code)} in ${displayName} stretches roughly like ${formatMoney(equivHome, base)} at home (${Math.abs(diffPct)}% ${dirWord} local buying power).`;
+          } else {
+            document.getElementById("budgetTranslation").textContent =
+              `PPP Budget Translator: no Big Mac PPP gap available for ${code} to estimate home-equivalent buying power.`;
+          }
+        }
+
+        const partners = Array.isArray(CTX.partners) && CTX.partners.length ? CTX.partners : DEFAULT_PARTNERS;
+        const actionsEl = document.getElementById("converterBrokerLinks");
+        const brokerCandidates = partners.slice(0, 2);
+        actionsEl.innerHTML = brokerCandidates.map((p) => {
+          const href = typeof p.href === "string" ? p.href.trim() : "";
+          const hasUrl = /^https?:\/\//i.test(href);
+          const label = `${p.cta || p.name} (${base} → ${code})`;
+          if (hasUrl) {
+            return `<a class="broker-cta" href="${href}" target="_blank" rel="noopener sponsored nofollow" data-partner="${p.name}">${label} &rarr;</a>`;
+          }
+          return `<span class="broker-cta pending">${p.name}: partner link pending approval</span>`;
+        }).join("");
+
+        actionsEl.querySelectorAll("a[data-partner]").forEach((a) => {
+          a.addEventListener("click", () => trackEvent("converter_broker_clicked", { partner: a.dataset.partner, base, dest: code, amount }));
+        });
+      }
+
       function renderInspector(base, item) {
         if (!item) return;
         const row = item.r || item;
@@ -767,6 +872,17 @@
         const ppp = computeRelativePppGap(base, code, countryObj);
         const bm = computeBigMacHomePrice(base, code, spot, countryObj);
         const verdict = getVerdict(Number(row.score ?? 0), ppp);
+
+        ACTIVE_INSPECTOR_CTX = {
+          base,
+          code,
+          displayName,
+          spot,
+          score: Number(row.score ?? 0),
+          trend: String(row.momentum ?? row.trend ?? r.direction ?? "FLAT").toUpperCase(),
+          ppp,
+          verdict
+        };
 
         document.getElementById("inspTitle").textContent = `${displayName} (${code}) vs ${base}`;
         document.getElementById("inspSubtitle").textContent = `Spot ${formatSpot(spot)} · Score ${formatScore(row.score ?? 0)} · ${verdict.label}${countryObj ? " · Shared EUR FX" : ""}`;
@@ -818,6 +934,8 @@
         document.getElementById("inspSeason").textContent = detailParts.length
           ? detailParts.join(" · ")
           : "No macro or seasonality note recorded for this destination.";
+
+        renderConverterAndTranslator(base, code, displayName, spot, ppp);
       }
 
       function renderPartners(base, rows) {
@@ -873,6 +991,41 @@
           if (t === "UP") up++; else if (t === "DOWN") down++; else flat++;
         });
         document.getElementById("kpiTrend").textContent = `${up} ↑ · ${flat} → · ${down} ↓`;
+      }
+
+      function exportWatchlistCsv(base) {
+        const pinnedRows = CURRENT_VIEW_ROWS.filter((item) => WATCHLIST.has(item.rowId));
+        const rowsToExport = pinnedRows.length ? pinnedRows : CURRENT_VIEW_ROWS;
+        if (!rowsToExport.length) {
+          showBanner("Nothing to export for the current view.");
+          return;
+        }
+        const headers = ["Base", "Rank", "Destination", "Code", "Spot", "Score", "Verdict", "Trend", "PPP_Gap_Pct"];
+        const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const lines = [
+          headers.join(","),
+          ...rowsToExport.map((item) => [
+            base,
+            item.rank,
+            item.name,
+            item.code,
+            item.spot ?? "",
+            formatScore(item.score),
+            item.verdict.label,
+            item.trend,
+            item.ppp ? item.ppp.rel : ""
+          ].map(esc).join(","))
+        ];
+        const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `raterank-${pinnedRows.length ? "watchlist" : "rankings"}-${base.toLowerCase()}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        trackEvent("watchlist_exported", { base, count: rowsToExport.length, pinnedOnly: pinnedRows.length > 0 });
       }
 
       function renderDestinations() {
@@ -954,6 +1107,8 @@
             }
             return cmp !== 0 ? cmp : a.name.localeCompare(b.name);
           });
+
+          CURRENT_VIEW_ROWS = enriched;
 
           if (!enriched.length) {
             const msg = DEST_TREND_FILTER === "PINNED"
@@ -1252,15 +1407,37 @@
         });
         document.getElementById("destFilter").addEventListener("input", renderDestinations);
         document.getElementById("boardFilter").addEventListener("input", renderLeaderboard);
+        document.getElementById("convertAmount").addEventListener("input", () => {
+          if (ACTIVE_INSPECTOR_CTX) {
+            renderConverterAndTranslator(
+              ACTIVE_INSPECTOR_CTX.base,
+              ACTIVE_INSPECTOR_CTX.code,
+              ACTIVE_INSPECTOR_CTX.displayName,
+              ACTIVE_INSPECTOR_CTX.spot,
+              ACTIVE_INSPECTOR_CTX.ppp
+            );
+          }
+        });
 
-        document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+        document.getElementById("exportWatchlistBtn").addEventListener("click", () => {
+          exportWatchlistCsv(document.getElementById("baseSelect").value);
+        });
+
+        document.getElementById("shareCorridorBtn").addEventListener("click", async () => {
+          const ctx = ACTIVE_INSPECTOR_CTX;
+          const pppPart = ctx && ctx.ppp ? `, ${ctx.ppp.rel > 0 ? "+" : ""}${ctx.ppp.rel}% PPP` : "";
+          const summary = ctx
+            ? `${ctx.base}→${ctx.code}: Score ${formatScore(ctx.score)} (${ctx.verdict.label}${pppPart}, ${ctx.trend}) — ${window.location.href}`
+            : window.location.href;
+          trackEvent("corridor_shared", { base: ctx?.base, dest: ctx?.code });
           try {
-            await navigator.clipboard.writeText(window.location.href);
-            const btn = document.getElementById("copyLinkBtn");
+            await navigator.clipboard.writeText(summary);
+            const btn = document.getElementById("shareCorridorBtn");
+            const prev = btn.innerHTML;
             btn.textContent = "Copied!";
-            setTimeout(() => { btn.textContent = "Copy Corridor Link"; }, 1600);
+            setTimeout(() => { btn.innerHTML = prev; }, 1600);
           } catch (_) {
-            showBanner("Copy this URL: " + window.location.href);
+            showBanner("Share text: " + summary);
           }
         });
 
