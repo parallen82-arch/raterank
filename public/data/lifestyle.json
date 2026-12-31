@@ -1,0 +1,29 @@
+{
+  "as_of": "2026-12-31",
+  "scope": "Curated hub estimates (not exhaustive national averages)",
+  "currencies": {
+    "RON": {
+      "hub": "Bucharest",
+      "rent_1br_centre_usd": 650,
+      "broadband_usd": 12,
+      "hotdesk_day_usd": 18,
+      "meal_cheap_usd": 10
+    },
+    "PLN": {
+      "hub": "Warsaw",
+      "rent_1br_centre_usd": 950,
+      "broadband_usd": 16,
+      "hotdesk_day_usd": 22,
+      "meal_cheap_usd": 11
+    }
+  },
+  "countries": {
+    "ESP": {
+      "hub": "Valencia / Madrid",
+      "rent_1br_centre_usd": 1250,
+      "broadband_usd": 35,
+      "hotdesk_day_usd": 25,
+      "meal_cheap_usd": 15
+    }
+  }
+}
