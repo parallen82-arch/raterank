@@ -126,8 +126,20 @@
     thead th {
       position: sticky; top: 0; z-index: 2; background: #f8fafc; color: var(--muted);
       font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
-      padding: 0.68rem 0.62rem; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap;
+      padding: 0; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap;
     }
+    .sort-btn {
+      appearance: none; -webkit-appearance: none; background: transparent; border: 0;
+      color: inherit; font: inherit; text-transform: inherit; letter-spacing: inherit;
+      width: 100%; padding: 0.68rem 0.62rem; display: inline-flex; align-items: center;
+      justify-content: space-between; gap: 0.35rem; cursor: pointer; text-align: left;
+    }
+    .sort-btn:hover { background: #eef2f6; color: var(--ink); }
+    .sort-btn[aria-sort="ascending"], .sort-btn[aria-sort="descending"] { color: var(--ink); }
+    .sort-ind { font-size: 0.68rem; opacity: 0.45; flex-shrink: 0; }
+    .sort-btn[aria-sort="ascending"] .sort-ind,
+    .sort-btn[aria-sort="descending"] .sort-ind { opacity: 1; color: var(--brand-accent); }
+
     tbody td { padding: 0.62rem 0.62rem; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
     tbody tr.dest-row { cursor: pointer; }
     tbody tr:hover { background: #f8fafc; }
@@ -449,11 +461,15 @@
         DKK: "kr ", PLN: "zł ", INR: "₹", CNY: "¥", BRL: "R$", MXN: "MX$"
       };
 
+      const TREND_ORDER = { UP: 1, FLAT: 0, DOWN: -1 };
+
       let DATA = null;
       let CTX = { currencies: {}, partners: [], ppp_anchor_date: "", ppp_adj_as_of: "", ppp_source: "" };
       let LEADERBOARD_TRENDS = {};
       let DEST_TREND_FILTER = "ALL";
       let BOARD_TREND_FILTER = "ALL";
+      let DEST_SORT = { key: "rank", dir: "asc" };
+      let BOARD_SORT = { key: "rank", dir: "asc" };
       let SELECTED_DEST = null;
 
       function formatDate(raw) {
@@ -567,6 +583,33 @@
           homePrice,
           baseLocal
         };
+      }
+
+      function sortHeader(label, key, sortState, title = "") {
+        const active = sortState.key === key;
+        const ariaSort = active ? (sortState.dir === "asc" ? "ascending" : "descending") : "none";
+        const ind = active ? (sortState.dir === "asc" ? "▲" : "▼") : "⇅";
+        const titleAttr = title ? ` title="${title}"` : "";
+        return `
+          <th${titleAttr}>
+            <button type="button" class="sort-btn" data-sort-key="${key}" aria-sort="${ariaSort}">
+              <span>${label}</span>
+              <span class="sort-ind" aria-hidden="true">${ind}</span>
+            </button>
+          </th>
+        `;
+      }
+
+      function compareNullable(a, b, dir, isString = false) {
+        const aMissing = a === null || a === undefined || (typeof a === "number" && Number.isNaN(a)) || (isString && a === "");
+        const bMissing = b === null || b === undefined || (typeof b === "number" && Number.isNaN(b)) || (isString && b === "");
+        if (aMissing && bMissing) return 0;
+        if (aMissing) return 1;
+        if (bMissing) return -1;
+        let cmp = 0;
+        if (isString) cmp = String(a).localeCompare(String(b), undefined, { sensitivity: "base" });
+        else cmp = Number(a) - Number(b);
+        return dir === "asc" ? cmp : -cmp;
       }
 
       function renderRankBar(r, currentRank) {
@@ -702,46 +745,81 @@
           renderPartners(base, allRows);
 
           const maxAbs = Math.max(1, ...allRows.map((r) => Math.abs(Number(r.score ?? r.avg_score ?? 0))));
-          const filtered = allRows
-            .map((r, idx) => ({ r, rank: idx + 1 }))
-            .filter(({ r }) => {
+          const enriched = allRows
+            .map((r, idx) => {
+              const code = getCode(r);
+              const spotRaw = r.spot ?? r.rate ?? r.fx_rate;
+              const spotNum = spotRaw !== undefined && spotRaw !== null && spotRaw !== "" && !Number.isNaN(Number(spotRaw)) ? Number(spotRaw) : null;
+              const scoreNum = r.score ?? r.avg_score;
+              const score = scoreNum !== undefined && scoreNum !== null && !Number.isNaN(Number(scoreNum)) ? Number(scoreNum) : 0;
               const trend = String(r.momentum ?? r.trend ?? r.direction ?? "FLAT").toUpperCase();
+              const ppp = computeRelativePppGap(base, code);
+              const bm = computeBigMacHomePrice(base, code, spotNum);
+              return {
+                r,
+                rank: idx + 1,
+                code,
+                name: getName(code),
+                spot: spotNum,
+                score,
+                trend,
+                ppp,
+                bm
+              };
+            })
+            .filter(({ code, name, trend }) => {
               if (DEST_TREND_FILTER !== "ALL" && trend !== DEST_TREND_FILTER) return false;
               if (!query) return true;
-              const code = getCode(r).toLowerCase();
-              return code.includes(query) || getName(getCode(r)).toLowerCase().includes(query);
+              return code.toLowerCase().includes(query) || name.toLowerCase().includes(query);
             });
 
-          if (!filtered.length) {
+          enriched.sort((a, b) => {
+            let cmp = 0;
+            switch (DEST_SORT.key) {
+              case "rank": cmp = compareNullable(a.rank, b.rank, DEST_SORT.dir); break;
+              case "destination": cmp = compareNullable(a.name, b.name, DEST_SORT.dir, true); break;
+              case "code": cmp = compareNullable(a.code, b.code, DEST_SORT.dir, true); break;
+              case "bigmac": cmp = compareNullable(a.bm ? a.bm.homePrice : null, b.bm ? b.bm.homePrice : null, DEST_SORT.dir); break;
+              case "ppp": cmp = compareNullable(a.ppp ? a.ppp.rel : null, b.ppp ? b.ppp.rel : null, DEST_SORT.dir); break;
+              case "spot": cmp = compareNullable(a.spot, b.spot, DEST_SORT.dir); break;
+              case "score": cmp = compareNullable(a.score, b.score, DEST_SORT.dir); break;
+              case "trend": cmp = compareNullable(TREND_ORDER[a.trend] ?? 0, TREND_ORDER[b.trend] ?? 0, DEST_SORT.dir); break;
+              case "yearRank": cmp = compareNullable(a.rank, b.rank, DEST_SORT.dir); break;
+              default: cmp = compareNullable(a.rank, b.rank, "asc");
+            }
+            return cmp !== 0 ? cmp : a.rank - b.rank;
+          });
+
+          if (!enriched.length) {
             wrap.innerHTML = '<div class="notice">No matching destinations for the current filter.</div>';
             return;
           }
 
-          if (!SELECTED_DEST || !filtered.some(({ r }) => getCode(r) === SELECTED_DEST)) {
-            SELECTED_DEST = getCode(filtered[0].r);
+          if (!SELECTED_DEST || !enriched.some(({ code }) => code === SELECTED_DEST)) {
+            SELECTED_DEST = enriched[0].code;
           }
 
           let html = `
             <table>
               <thead>
                 <tr>
-                  <th>#</th><th>Destination</th><th>Code</th>
-                  <th title="Big Mac menu price converted at today's spot rate">Big Mac (${base})</th>
-                  <th title="Negative = cheaper than home; positive = pricier than home">PPP</th>
-                  <th>Spot (${base}&rarr;)</th><th>Score</th><th>Trend</th><th>1 Year Rank</th>
+                  ${sortHeader("#", "rank", DEST_SORT, "Original rank")}
+                  ${sortHeader("Destination", "destination", DEST_SORT)}
+                  ${sortHeader("Code", "code", DEST_SORT)}
+                  ${sortHeader(`Big Mac (${base})`, "bigmac", DEST_SORT, "Big Mac menu price converted at today's spot rate")}
+                  ${sortHeader("PPP", "ppp", DEST_SORT, "Negative = cheaper than home; positive = pricier than home")}
+                  ${sortHeader(`Spot (${base}&rarr;)`, "spot", DEST_SORT)}
+                  ${sortHeader("Score", "score", DEST_SORT)}
+                  ${sortHeader("Trend", "trend", DEST_SORT)}
+                  ${sortHeader("1 Year Rank", "yearRank", DEST_SORT)}
                 </tr>
               </thead>
               <tbody>
           `;
 
-          filtered.forEach(({ r, rank }) => {
-            const code = getCode(r);
-            const score = Number(r.score ?? r.avg_score ?? 0);
-            const spot = r.spot ?? r.rate ?? r.fx_rate;
+          enriched.forEach(({ r, rank, code, name, spot, score, trend, ppp, bm }) => {
             const isPos = score >= 0;
             const barPct = Math.min(100, (Math.abs(score) / maxAbs) * 100);
-            const ppp = computeRelativePppGap(base, code);
-            const bm = computeBigMacHomePrice(base, code, spot);
 
             const bmText = bm
               ? `<span class="num" title="Local anchor price: ${bm.localPrice.toFixed(2)} ${code} (${CTX.ppp_anchor_date || "survey"})">${formatMoney(bm.homePrice, base)}</span>`
@@ -755,7 +833,7 @@
             html += `
               <tr class="dest-row ${selected ? "selected" : ""}" data-code="${code}">
                 <td class="num">${rank}</td>
-                <td>${getName(code)}</td>
+                <td>${name}</td>
                 <td><span class="code-cell">${code || "-"}</span></td>
                 <td>${bmText}</td>
                 <td>${pppText}</td>
@@ -766,7 +844,7 @@
                     <div class="score-mini-track"><div class="score-mini-fill ${isPos ? "pos" : "neg"}" style="width:${barPct}%;"></div></div>
                   </div>
                 </td>
-                <td>${formatTrend(r.momentum ?? r.trend ?? r.direction)}</td>
+                <td>${formatTrend(trend)}</td>
                 <td>${renderRankBar(r, rank)}</td>
               </tr>
             `;
@@ -774,8 +852,22 @@
 
           wrap.innerHTML = `${html}</tbody></table>`;
 
-          const activeRow = filtered.find(({ r }) => getCode(r) === SELECTED_DEST)?.r || filtered[0].r;
+          const activeRow = enriched.find(({ code }) => code === SELECTED_DEST)?.r || enriched[0].r;
           renderInspector(base, activeRow);
+
+          wrap.querySelectorAll(".sort-btn").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+              e.stopPropagation();
+              const key = btn.getAttribute("data-sort-key");
+              if (DEST_SORT.key === key) {
+                DEST_SORT.dir = DEST_SORT.dir === "desc" ? "asc" : "desc";
+              } else {
+                DEST_SORT.key = key;
+                DEST_SORT.dir = (key === "rank" || key === "destination" || key === "code" || key === "yearRank") ? "asc" : "desc";
+              }
+              renderDestinations();
+            });
+          });
 
           wrap.querySelectorAll(".dest-row").forEach((tr) => {
             tr.addEventListener("click", () => {
@@ -800,31 +892,60 @@
           }
 
           const filtered = rows
-            .map((r, i) => ({
-              r,
-              rank: i + 1,
-              code: getCode(r),
-              trend: String(r.momentum ?? r.trend ?? r.direction ?? LEADERBOARD_TRENDS[getCode(r)] ?? "FLAT").toUpperCase()
-            }))
-            .filter(({ code, trend }) => {
+            .map((r, i) => {
+              const code = getCode(r);
+              return {
+                r,
+                rank: i + 1,
+                code,
+                name: getName(code),
+                avg: Number(getAvgScore(r)),
+                trend: String(r.momentum ?? r.trend ?? r.direction ?? LEADERBOARD_TRENDS[code] ?? "FLAT").toUpperCase()
+              };
+            })
+            .filter(({ code, name, trend }) => {
               if (BOARD_TREND_FILTER !== "ALL" && trend !== BOARD_TREND_FILTER) return false;
               if (!query) return true;
-              return code.toLowerCase().includes(query) || getName(code).toLowerCase().includes(query);
+              return code.toLowerCase().includes(query) || name.toLowerCase().includes(query);
             });
+
+          filtered.sort((a, b) => {
+            let cmp = 0;
+            switch (BOARD_SORT.key) {
+              case "rank": cmp = compareNullable(a.rank, b.rank, BOARD_SORT.dir); break;
+              case "name": cmp = compareNullable(a.name, b.name, BOARD_SORT.dir, true); break;
+              case "code": cmp = compareNullable(a.code, b.code, BOARD_SORT.dir, true); break;
+              case "avg": cmp = compareNullable(a.avg, b.avg, BOARD_SORT.dir); break;
+              case "trend": cmp = compareNullable(TREND_ORDER[a.trend] ?? 0, TREND_ORDER[b.trend] ?? 0, BOARD_SORT.dir); break;
+              default: cmp = compareNullable(a.rank, b.rank, "asc");
+            }
+            return cmp !== 0 ? cmp : a.rank - b.rank;
+          });
 
           if (!filtered.length) {
             wrap.innerHTML = '<div class="notice">No matching currencies for the current filter.</div>';
             return;
           }
 
-          let html = '<table><thead><tr><th>#</th><th>Country / Bloc</th><th>Code</th><th>Avg Score</th><th>Trend</th></tr></thead><tbody>';
-          filtered.forEach(({ r, rank, code, trend }) => {
-            const avg = Number(getAvgScore(r));
+          let html = `
+            <table>
+              <thead>
+                <tr>
+                  ${sortHeader("#", "rank", BOARD_SORT)}
+                  ${sortHeader("Country / Bloc", "name", BOARD_SORT)}
+                  ${sortHeader("Code", "code", BOARD_SORT)}
+                  ${sortHeader("Avg Score", "avg", BOARD_SORT)}
+                  ${sortHeader("Trend", "trend", BOARD_SORT)}
+                </tr>
+              </thead>
+              <tbody>
+          `;
+          filtered.forEach(({ rank, code, name, avg, trend }) => {
             const canSelect = Boolean(rankingsMap[code]);
             html += `
               <tr class="${canSelect ? "board-row" : ""}" ${canSelect ? `data-code="${code}" title="Switch home currency to ${code}"` : ""}>
                 <td class="num">${rank}</td>
-                <td>${getName(code)}</td>
+                <td>${name}</td>
                 <td><span class="code-cell">${code || "-"}</span></td>
                 <td class="num ${avg >= 0 ? "pos" : "neg"}">${formatScore(avg)}</td>
                 <td>${formatTrend(trend)}</td>
@@ -832,6 +953,21 @@
             `;
           });
           wrap.innerHTML = `${html}</tbody></table>`;
+
+          wrap.querySelectorAll(".sort-btn").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+              e.stopPropagation();
+              const key = btn.getAttribute("data-sort-key");
+              if (BOARD_SORT.key === key) {
+                BOARD_SORT.dir = BOARD_SORT.dir === "desc" ? "asc" : "desc";
+              } else {
+                BOARD_SORT.key = key;
+                BOARD_SORT.dir = (key === "rank" || key === "name" || key === "code") ? "asc" : "desc";
+              }
+              renderLeaderboard();
+            });
+          });
+
           wrap.querySelectorAll(".board-row").forEach((tr) => {
             tr.addEventListener("click", () => {
               const code = tr.getAttribute("data-code");
