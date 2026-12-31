@@ -389,7 +389,7 @@
       <p><strong>FX Score &amp; 1Y Rank:</strong> Computed daily from Frankfurter API v2 reference rates using a log Z-score valuation model, 50/200d trend tags, and 365-day rank distribution.</p>
       <p><strong>How to read PPP / Big Mac Gap:</strong> Uses <em>The Economist</em>'s semi-annual Big Mac survey as a simple purchasing-power benchmark. A <strong>negative</strong> value (e.g. <code>-31%</code> for Peru) means a Big Mac costs ~31% less there than at home after converting at today's exchange rate — more buying power for your currency. A <strong>positive</strong> value (e.g. <code>+20%</code> for Switzerland) means it costs ~20% more.</p>
       <p><strong>Daily FX-Adjustment (<code>FX-adj</code>):</strong> Between McDonald's survey dates, the local menu price is held constant at the anchor date and re-converted every day using today's spot FX rate from <code>scores.json</code>. If a destination currency weakens against your home currency, its converted burger price and PPP gap fall automatically.</p>
-      <p><strong>Individual Eurozone Countries:</strong> When country-level Big Mac data is present in <code>context.json</code>, Eurozone rows expand into individual member countries sharing the live <code>EUR</code> spot rate, score, trend, and rank.</p>
+      <p><strong>Individual Eurozone Countries:</strong> When country-level Big Mac data is present in <code>context.json</code>, Eurozone rows expand into individual member countries sharing the live <code>EUR</code> spot rate, score, trend, and rank across both tables.</p>
       <p><strong>Monetisation:</strong> Affiliate/partner slots are clearly labelled and never alter rank order.</p>
       <button class="ghost-btn" id="closeMethodBtn" type="button">Close</button>
     </div>
@@ -926,23 +926,43 @@
             return;
           }
 
-          const filtered = rows
-            .map((r, i) => {
-              const code = getCode(r);
-              return {
+          const eurCountries = Object.values(CTX.countries || {}).filter((c) => c && c.currency === "EUR");
+          const expandedBoard = [];
+          rows.forEach((r, i) => {
+            const code = getCode(r);
+            const rank = i + 1;
+            const avg = Number(getAvgScore(r));
+            const trend = String(r.momentum ?? r.trend ?? r.direction ?? LEADERBOARD_TRENDS[code] ?? "FLAT").toUpperCase();
+            if (code === "EUR" && eurCountries.length > 0) {
+              eurCountries.forEach((c) => {
+                expandedBoard.push({
+                  r,
+                  rank,
+                  code,
+                  iso: c.iso_a3 || "",
+                  name: c.name || getName(code),
+                  avg,
+                  trend
+                });
+              });
+            } else {
+              expandedBoard.push({
                 r,
-                rank: i + 1,
+                rank,
                 code,
+                iso: "",
                 name: getName(code),
-                avg: Number(getAvgScore(r)),
-                trend: String(r.momentum ?? r.trend ?? r.direction ?? LEADERBOARD_TRENDS[code] ?? "FLAT").toUpperCase()
-              };
-            })
-            .filter(({ code, name, trend }) => {
-              if (BOARD_TREND_FILTER !== "ALL" && trend !== BOARD_TREND_FILTER) return false;
-              if (!query) return true;
-              return code.toLowerCase().includes(query) || name.toLowerCase().includes(query);
-            });
+                avg,
+                trend
+              });
+            }
+          });
+
+          const filtered = expandedBoard.filter(({ code, iso, name, trend }) => {
+            if (BOARD_TREND_FILTER !== "ALL" && trend !== BOARD_TREND_FILTER) return false;
+            if (!query) return true;
+            return code.toLowerCase().includes(query) || name.toLowerCase().includes(query) || iso.toLowerCase().includes(query);
+          });
 
           filtered.sort((a, b) => {
             let cmp = 0;
@@ -954,7 +974,7 @@
               case "trend": cmp = compareNullable(TREND_ORDER[a.trend] ?? 0, TREND_ORDER[b.trend] ?? 0, BOARD_SORT.dir); break;
               default: cmp = compareNullable(a.rank, b.rank, "asc");
             }
-            return cmp !== 0 ? cmp : a.rank - b.rank;
+            return cmp !== 0 ? cmp : a.name.localeCompare(b.name);
           });
 
           if (!filtered.length) {
