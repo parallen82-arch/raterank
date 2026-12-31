@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RateRank — FX Value &amp; Momentum Intelligence</title>
+  <title>RateRank — FX Value &amp; Purchasing Power Radar</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <style>
     :root {
@@ -45,18 +45,12 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .container { max-width: 1460px; margin: 0 auto; padding: 1.4rem 1.25rem 3rem; }
+    .container { max-width: 1480px; margin: 0 auto; padding: 1.4rem 1.25rem 3rem; }
 
     .banner {
-      display: none;
-      margin-bottom: 1rem;
-      padding: 0.85rem 1.1rem;
-      border-radius: 12px;
-      border: 1px solid var(--warn-line);
-      background: var(--warn-bg);
-      color: var(--warn);
-      font-size: 0.88rem;
-      font-weight: 600;
+      display: none; margin-bottom: 1rem; padding: 0.85rem 1.1rem; border-radius: 12px;
+      border: 1px solid var(--warn-line); background: var(--warn-bg); color: var(--warn);
+      font-size: 0.88rem; font-weight: 600;
     }
 
     .header {
@@ -75,6 +69,11 @@
       padding: 0.2rem 0.5rem; border-radius: 999px; background: #0f172a; color: #f8fafc;
     }
     .pill-teal { background: #ccfbf1; color: #115e59; border: 1px solid #99f6e4; }
+    .pill-eur {
+      font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 0.1rem 0.36rem; border-radius: 5px; background: #eff6ff; color: #1d4ed8;
+      border: 1px solid #bfdbfe; margin-left: 0.35rem; vertical-align: middle;
+    }
     .subtitle { margin: 0.2rem 0 0; font-size: 0.85rem; color: var(--muted); }
 
     .controls { display: flex; align-items: flex-end; gap: 0.7rem; flex-wrap: wrap; }
@@ -90,6 +89,7 @@
       padding: 0.5rem 0.82rem; font-size: 0.84rem; font-weight: 650; color: var(--ink-2); cursor: pointer;
     }
     .ghost-btn:hover { background: var(--surface-subtle); color: var(--ink); }
+    .ghost-btn.small { padding: 0.32rem 0.62rem; font-size: 0.76rem; }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 1.05rem; }
     .kpi-card {
@@ -104,7 +104,7 @@
     .kpi-value { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; margin-top: 0.3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .kpi-sub { font-size: 0.79rem; color: var(--muted); margin-top: 0.18rem; }
 
-    .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(360px, 1fr); gap: 1rem; align-items: start; }
+    .dashboard-grid { display: grid; grid-template-columns: minmax(0, 2.05fr) minmax(350px, 1fr); gap: 1rem; align-items: start; }
     .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-sm); overflow: hidden; }
     .panel-header {
       padding: 0.95rem 1.15rem; border-bottom: 1px solid var(--line); display: flex;
@@ -122,30 +122,37 @@
     .chip-btn.active { background: var(--ink); color: #ffffff; }
 
     .table-scroll { max-height: 700px; overflow: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     thead th {
       position: sticky; top: 0; z-index: 2; background: #f8fafc; color: var(--muted);
-      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      font-size: 0.69rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
       padding: 0; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap;
     }
     .sort-btn {
       appearance: none; -webkit-appearance: none; background: transparent; border: 0;
       color: inherit; font: inherit; text-transform: inherit; letter-spacing: inherit;
-      width: 100%; padding: 0.68rem 0.62rem; display: inline-flex; align-items: center;
-      justify-content: space-between; gap: 0.35rem; cursor: pointer; text-align: left;
+      width: 100%; padding: 0.66rem 0.55rem; display: inline-flex; align-items: center;
+      justify-content: space-between; gap: 0.3rem; cursor: pointer; text-align: left;
     }
     .sort-btn:hover { background: #eef2f6; color: var(--ink); }
     .sort-btn[aria-sort="ascending"], .sort-btn[aria-sort="descending"] { color: var(--ink); }
-    .sort-ind { font-size: 0.68rem; opacity: 0.45; flex-shrink: 0; }
+    .sort-ind { font-size: 0.66rem; opacity: 0.45; flex-shrink: 0; }
     .sort-btn[aria-sort="ascending"] .sort-ind,
     .sort-btn[aria-sort="descending"] .sort-ind { opacity: 1; color: var(--brand-accent); }
 
-    tbody td { padding: 0.62rem 0.62rem; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    tbody td { padding: 0.58rem 0.55rem; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
     tbody tr.dest-row { cursor: pointer; }
     tbody tr:hover { background: #f8fafc; }
     tbody tr.dest-row.selected { background: #f0fdfa; }
     .board-row { cursor: pointer; }
     .board-row:hover { background: #f0fdfa !important; }
+
+    .pin-btn {
+      border: 0; background: transparent; cursor: pointer; font-size: 0.95rem;
+      line-height: 1; padding: 0.15rem 0.25rem; color: #cbd5e1;
+    }
+    .pin-btn.pinned { color: #d97706; }
+    .pin-btn:hover { color: #b45309; }
 
     .num { font-variant-numeric: tabular-nums; }
     .pos { color: var(--pos); font-weight: 700; }
@@ -153,9 +160,18 @@
     .muted-cell { color: var(--muted); }
     .code-cell {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-weight: 700;
-      font-size: 0.8rem; color: var(--ink-2); background: #f1f5f9; border: 1px solid #e2e8f0;
-      border-radius: 6px; padding: 0.12rem 0.4rem; display: inline-block;
+      font-size: 0.78rem; color: var(--ink-2); background: #f1f5f9; border: 1px solid #e2e8f0;
+      border-radius: 6px; padding: 0.1rem 0.36rem; display: inline-block;
     }
+
+    .verdict {
+      display: inline-block; font-size: 0.69rem; font-weight: 700; padding: 0.18rem 0.48rem;
+      border-radius: 999px; white-space: nowrap; border: 1px solid transparent;
+    }
+    .verdict-great { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .verdict-mixed { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .verdict-weak { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+    .verdict-neutral { background: #f1f5f9; color: #475569; border-color: #e2e8f0; }
 
     .tag {
       display: inline-block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
@@ -163,7 +179,7 @@
     }
     .tag-managed { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
 
-    .score-cell { display: flex; flex-direction: column; gap: 0.2rem; min-width: 68px; }
+    .score-cell { display: flex; flex-direction: column; gap: 0.2rem; min-width: 62px; }
     .score-mini-track { width: 100%; height: 4px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
     .score-mini-fill { height: 100%; border-radius: 999px; }
     .score-mini-fill.pos { background: #059669; }
@@ -171,14 +187,14 @@
 
     .trend-badge {
       display: inline-flex; align-items: center; justify-content: center;
-      min-width: 2.1rem; height: 1.65rem; padding: 0 0.42rem; border-radius: 7px;
-      font-weight: 900; font-size: 1.05rem; line-height: 1;
+      min-width: 2rem; height: 1.55rem; padding: 0 0.36rem; border-radius: 7px;
+      font-weight: 900; font-size: 1rem; line-height: 1;
     }
     .trend-up { color: var(--pos); background: var(--pos-bg); border: 1px solid var(--pos-line); }
     .trend-down { color: var(--neg); background: var(--neg-bg); border: 1px solid var(--neg-line); }
     .trend-flat { color: var(--flat); background: var(--flat-bg); border: 1px solid var(--flat-line); }
 
-    .rank-bar-wrap { min-width: 150px; max-width: 195px; }
+    .rank-bar-wrap { min-width: 140px; max-width: 185px; }
     .rank-track { position: relative; height: 8px; background: #e2e8f0; border-radius: 999px; margin: 6px 0 4px; }
     .rank-fill { position: absolute; inset: 0; border-radius: 999px; background: linear-gradient(90deg, #a7f3d0 0%, #f1f5f9 52%, #fecaca 100%); }
     .rank-avg-tick { position: absolute; top: -3px; width: 2px; height: 14px; background: #334155; transform: translateX(-50%); border-radius: 1px; }
@@ -186,7 +202,7 @@
     .rank-curr-dot.good { background: #047857; }
     .rank-curr-dot.mid { background: #334155; }
     .rank-curr-dot.bad { background: #b91c1c; }
-    .rank-meta { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); font-variant-numeric: tabular-nums; gap: 0.3rem; }
+    .rank-meta { display: flex; justify-content: space-between; font-size: 0.69rem; color: var(--muted); font-variant-numeric: tabular-nums; gap: 0.3rem; }
 
     .inspector, .partners {
       margin-top: 1rem; background: var(--surface); border: 1px solid var(--line);
@@ -201,7 +217,7 @@
     .partners-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
     .partner-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
     .partner-card {
-      border: 1px solid var(--line); border-radius: 12px; padding: 0.85rem 0.95rem;
+      border: 1px solid var(--line); border-radius: 12px; padding: 0.9rem 1rem;
       background: var(--surface-subtle); display: flex; flex-direction: column; justify-content: space-between; gap: 0.65rem;
     }
     .partner-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
@@ -254,7 +270,7 @@
         <div>
           <div class="brand-title-row">
             <h1 class="brand-name">RateRank</h1>
-            <span class="pill">FX Index</span>
+            <span class="pill">FX &amp; PPP Radar</span>
             <span class="pill pill-teal">Daily EOD</span>
           </div>
           <p class="subtitle" id="meta">Loading reference rates &amp; composite scores...</p>
@@ -272,12 +288,12 @@
 
     <section class="kpi-grid" aria-label="Key summary metrics">
       <div class="kpi-card">
-        <div class="kpi-label">Strongest Value</div>
+        <div class="kpi-label">Strongest FX Window</div>
         <div class="kpi-value" id="kpiBest">-</div>
         <div class="kpi-sub" id="kpiBestSub">-</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Weakest Value</div>
+        <div class="kpi-label">Weakest FX Window</div>
         <div class="kpi-value" id="kpiWorst">-</div>
         <div class="kpi-sub" id="kpiWorstSub">-</div>
       </div>
@@ -298,11 +314,12 @@
         <div class="panel-header">
           <div>
             <h2 class="panel-title">Destination Rankings</h2>
-            <div class="panel-subtitle" id="destSubtitle">Relative value, spot rate, trend &amp; 1-year rank</div>
+            <div class="panel-subtitle" id="destSubtitle">FX value, purchasing power &amp; timing verdict for remote workers, importers &amp; flyers</div>
           </div>
           <div class="panel-tools">
             <div class="chip-group" role="group" aria-label="Destination trend filter">
               <button class="chip-btn active" data-panel="dest" data-trend="ALL">All</button>
+              <button class="chip-btn" data-panel="dest" data-trend="PINNED">&#9733; Watchlist</button>
               <button class="chip-btn" data-panel="dest" data-trend="UP">UP</button>
               <button class="chip-btn" data-panel="dest" data-trend="DOWN">DOWN</button>
             </div>
@@ -345,7 +362,10 @@
           <h2 class="panel-title" id="inspTitle">Destination Context Inspector</h2>
           <div class="panel-subtitle" id="inspSubtitle">Select any destination row for FX-adjusted PPP gap &amp; notes.</div>
         </div>
-        <span class="tag tag-managed" id="inspPairBadge">-</span>
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <button class="ghost-btn small" id="copyLinkBtn" type="button">Copy Corridor Link</button>
+          <span class="tag tag-managed" id="inspPairBadge">-</span>
+        </div>
       </div>
       <div class="inspector-grid">
         <div class="meta-box">
@@ -369,10 +389,10 @@
     <section class="partners" aria-label="Disclosed partner placements">
       <div class="partners-head">
         <div>
-          <h2 class="panel-title">Corridor Execution &amp; Monetisation Slots</h2>
-          <div class="panel-subtitle" id="partnerContext">Disclosed commercial slots — rankings remain strictly algorithmic.</div>
+          <h2 class="panel-title">Built for Remote Workers, Importers &amp; Frequent Flyers</h2>
+          <div class="panel-subtitle" id="partnerContext">Disclosed partner tools — rankings remain strictly algorithmic.</div>
         </div>
-        <span class="pill pill-teal">Disclosed</span>
+        <span class="pill pill-teal">Affiliate Disclosed</span>
       </div>
       <div class="partner-grid" id="partnerGrid"></div>
     </section>
@@ -387,10 +407,10 @@
     <div class="modal-body">
       <h3>RateRank Methodology &amp; Disclosures</h3>
       <p><strong>FX Score &amp; 1Y Rank:</strong> Computed daily from Frankfurter API v2 reference rates using a log Z-score valuation model, 50/200d trend tags, and 365-day rank distribution.</p>
-      <p><strong>How to read PPP / Big Mac Gap:</strong> Uses <em>The Economist</em>'s semi-annual Big Mac survey as a simple purchasing-power benchmark. A <strong>negative</strong> value (e.g. <code>-31%</code> for Peru) means a Big Mac costs ~31% less there than at home after converting at today's exchange rate — more buying power for your currency. A <strong>positive</strong> value (e.g. <code>+20%</code> for Switzerland) means it costs ~20% more.</p>
-      <p><strong>Daily FX-Adjustment (<code>FX-adj</code>):</strong> Between McDonald's survey dates, the local menu price is held constant at the anchor date and re-converted every day using today's spot FX rate from <code>scores.json</code>. If a destination currency weakens against your home currency, its converted burger price and PPP gap fall automatically.</p>
-      <p><strong>Individual Eurozone Countries:</strong> When country-level Big Mac data is present in <code>context.json</code>, Eurozone rows expand into individual member countries sharing the live <code>EUR</code> spot rate, score, trend, and rank across both tables.</p>
-      <p><strong>Monetisation:</strong> Affiliate/partner slots are clearly labelled and never alter rank order.</p>
+      <p><strong>Plain-English Verdict:</strong> Combines FX score (is the exchange rate favorable relative to its recent history?) with PPP gap (is local purchasing power cheaper than home?) so you spot contradictions quickly.</p>
+      <p><strong>Daily FX-Adjustment (<code>FX-adj</code>):</strong> Between McDonald's survey dates, the local menu price is held constant at the anchor date and re-converted every day using today's spot FX rate from <code>scores.json</code>.</p>
+      <p><strong>Individual Eurozone Countries (<code>FX: EUR</code>):</strong> Member countries display their own local Big Mac menu price and PPP gap while sharing the live <code>EUR</code> spot rate, score, trend, and rank.</p>
+      <p><strong>Monetisation:</strong> Partner links are clearly labelled and never alter rank order.</p>
       <button class="ghost-btn" id="closeMethodBtn" type="button">Close</button>
     </div>
   </dialog>
@@ -413,6 +433,31 @@
     });
 
     (function () {
+      // Swap these href values with your approved Partnerize (Wise) & Impact (Revolut, Airalo) links
+      const DEFAULT_PARTNERS = [
+        {
+          name: "Wise Business & Personal",
+          disclosure: "Importers / Remote",
+          summary: "Mid-market FX transfers and multi-currency accounts for paying overseas suppliers or receiving client invoices.",
+          cta: "Compare Wise transfer",
+          href: "https://wise.com/"
+        },
+        {
+          name: "Revolut Multi-Currency",
+          disclosure: "Frequent Flyers",
+          summary: "Hold, exchange, and spend abroad across 30+ currencies with built-in FX alerts and travel tools.",
+          cta: "Explore Revolut",
+          href: "https://www.revolut.com/"
+        },
+        {
+          name: "Airalo Global eSIM",
+          disclosure: "Nomads / Travel",
+          summary: "Instant local data eSIMs in 200+ destinations—skip airport roaming markups the moment you land.",
+          cta: "Browse eSIM plans",
+          href: "https://www.airalo.com/"
+        }
+      ];
+
       const COUNTRY_NAMES = {
         AED: "United Arab Emirates", AFN: "Afghanistan", ALL: "Albania", AMD: "Armenia",
         ANG: "Curacao & Sint Maarten", AOA: "Angola", ARS: "Argentina", AUD: "Australia",
@@ -463,6 +508,7 @@
       };
 
       const TREND_ORDER = { UP: 1, FLAT: 0, DOWN: -1 };
+      const WATCH_KEY = "raterank_watchlist_v1";
 
       let DATA = null;
       let CTX = { currencies: {}, countries: {}, partners: [], ppp_anchor_date: "", ppp_adj_as_of: "", ppp_source: "" };
@@ -472,6 +518,25 @@
       let DEST_SORT = { key: "rank", dir: "asc" };
       let BOARD_SORT = { key: "rank", dir: "asc" };
       let SELECTED_DEST = null;
+      let WATCHLIST = new Set();
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(WATCH_KEY) || "[]");
+        if (Array.isArray(saved)) WATCHLIST = new Set(saved);
+      } catch (_) {}
+
+      function saveWatchlist() {
+        try { localStorage.setItem(WATCH_KEY, JSON.stringify([...WATCHLIST])); } catch (_) {}
+      }
+
+      function syncUrl(base, rowId) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set("base", base);
+          if (rowId) url.searchParams.set("dest", rowId);
+          window.history.replaceState({}, "", url.toString());
+        } catch (_) {}
+      }
 
       function formatDate(raw) {
         if (!raw) return "latest";
@@ -500,6 +565,27 @@
         if (t === "DOWN") return '<span class="trend-badge trend-down" title="DOWN (50d below 200d)">&#8595;</span>';
         return '<span class="trend-badge trend-flat" title="FLAT">&#8594;</span>';
       }
+      function getVerdict(score, ppp) {
+        const fxGood = score >= 0.5;
+        const fxBad = score <= -0.5;
+        if (!ppp) {
+          if (fxGood) return { label: "Cheap FX", cls: "verdict-great" };
+          if (fxBad) return { label: "Pricey FX", cls: "verdict-weak" };
+          return { label: "Neutral FX", cls: "verdict-neutral" };
+        }
+        const pppCheap = ppp.rel <= -10;
+        const pppPricey = ppp.rel >= 10;
+        if (fxGood && pppCheap) return { label: "Cheap FX · Bargain", cls: "verdict-great" };
+        if (fxGood && pppPricey) return { label: "Cheap FX · Pricey local", cls: "verdict-mixed" };
+        if (fxBad && pppCheap) return { label: "Weak FX · Still cheap", cls: "verdict-mixed" };
+        if (fxBad && pppPricey) return { label: "Weak FX · Expensive", cls: "verdict-weak" };
+        if (pppCheap) return { label: "Fair FX · Bargain", cls: "verdict-great" };
+        if (pppPricey) return { label: "Fair FX · Pricey", cls: "verdict-weak" };
+        if (fxGood) return { label: "Good FX window", cls: "verdict-great" };
+        if (fxBad) return { label: "Poor FX window", cls: "verdict-weak" };
+        return { label: "Balanced", cls: "verdict-neutral" };
+      }
+
       function pickFirst(obj, keys) {
         if (!obj || typeof obj !== "object") return undefined;
         for (const k of keys) {
@@ -579,11 +665,7 @@
         const homePrice = d.big_mac_local_price / spot;
         const baseCtx = (CTX.currencies || {})[base];
         const baseLocal = baseCtx && typeof baseCtx.big_mac_local_price === "number" ? baseCtx.big_mac_local_price : null;
-        return {
-          localPrice: d.big_mac_local_price,
-          homePrice,
-          baseLocal
-        };
+        return { localPrice: d.big_mac_local_price, homePrice, baseLocal };
       }
 
       function sortHeader(label, key, sortState, title = "") {
@@ -651,9 +733,10 @@
         const spot = row.spot ?? row.rate;
         const ppp = computeRelativePppGap(base, code, countryObj);
         const bm = computeBigMacHomePrice(base, code, spot, countryObj);
+        const verdict = getVerdict(Number(row.score ?? 0), ppp);
 
         document.getElementById("inspTitle").textContent = `${displayName} (${code}) vs ${base}`;
-        document.getElementById("inspSubtitle").textContent = `Spot ${formatSpot(spot)} · Score ${formatScore(row.score ?? 0)}${countryObj ? " · EUR FX bloc" : ""}`;
+        document.getElementById("inspSubtitle").textContent = `Spot ${formatSpot(spot)} · Score ${formatScore(row.score ?? 0)} · ${verdict.label}${countryObj ? " · Shared EUR FX" : ""}`;
         document.getElementById("inspPairBadge").textContent = countryObj ? `${base} / ${code} (${countryObj.iso_a3})` : `${base} / ${code}`;
 
         if (ppp) {
@@ -689,14 +772,10 @@
 
       function renderPartners(base, rows) {
         const grid = document.getElementById("partnerGrid");
-        const partners = Array.isArray(CTX.partners) && CTX.partners.length ? CTX.partners : [
-          { name: "Multi-Currency Travel Cards", disclosure: "Affiliate", summary: "Compare FX markups and ATM limits once affiliate links are configured.", cta: "Methodology", href: "#methodology" },
-          { name: "Corridor Transfer Quotes", disclosure: "Affiliate", summary: "Benchmark reference rates against live transfer quotes.", cta: "Methodology", href: "#methodology" },
-          { name: "RateRank Pro & Alerts", disclosure: "Roadmap", summary: "Scheduled exports and threshold watchlists.", cta: "Methodology", href: "#methodology" }
-        ];
+        const partners = Array.isArray(CTX.partners) && CTX.partners.length ? CTX.partners : DEFAULT_PARTNERS;
         const topUp = rows.filter((r) => String(r.momentum ?? r.trend ?? "").toUpperCase() === "UP").slice(0, 3).map(getCode);
         document.getElementById("partnerContext").textContent =
-          `Home ${base}${topUp.length ? ` · Top UP corridors: ${topUp.join(", ")}` : ""} · Ranks strictly algorithmic.`;
+          `Home ${base}${topUp.length ? ` · Top UP corridors: ${topUp.join(", ")}` : ""} · Disclosed affiliate links never alter rankings.`;
 
         grid.innerHTML = partners.map((p) => `
           <div class="partner-card">
@@ -707,7 +786,7 @@
               </div>
               <p class="partner-copy">${p.summary}</p>
             </div>
-            <a class="partner-cta" href="${p.href || "#methodology"}">${p.cta || "Learn more"} &rarr;</a>
+            <a class="partner-cta" href="${p.href || "#methodology"}" target="_blank" rel="noopener sponsored">${p.cta || "Learn more"} &rarr;</a>
           </div>
         `).join("");
       }
@@ -743,7 +822,7 @@
           const allRows = normalizeRows(getRankingsMap(DATA)[base]);
 
           document.getElementById("destSubtitle").textContent =
-            `Relative value, Big Mac PPP, spot rate & 1-year rank from ${base} (${getName(base)})`;
+            `FX value, purchasing power & timing verdict from ${base} (${getName(base)})`;
 
           renderKPIs(allRows, base);
           renderPartners(base, allRows);
@@ -786,22 +865,12 @@
               const trend = String(r.momentum ?? r.trend ?? r.direction ?? "FLAT").toUpperCase();
               const ppp = computeRelativePppGap(base, code, countryObj);
               const bm = computeBigMacHomePrice(base, code, spotNum, countryObj);
-              return {
-                r,
-                rank,
-                rowId,
-                code,
-                name,
-                countryObj,
-                spot: spotNum,
-                score,
-                trend,
-                ppp,
-                bm
-              };
+              const verdict = getVerdict(score, ppp);
+              return { r, rank, rowId, code, name, countryObj, spot: spotNum, score, trend, ppp, bm, verdict };
             })
-            .filter(({ code, name, countryObj, trend }) => {
-              if (DEST_TREND_FILTER !== "ALL" && trend !== DEST_TREND_FILTER) return false;
+            .filter(({ rowId, code, name, countryObj, trend }) => {
+              if (DEST_TREND_FILTER === "PINNED" && !WATCHLIST.has(rowId)) return false;
+              if ((DEST_TREND_FILTER === "UP" || DEST_TREND_FILTER === "DOWN") && trend !== DEST_TREND_FILTER) return false;
               if (!query) return true;
               const iso = countryObj && countryObj.iso_a3 ? String(countryObj.iso_a3).toLowerCase() : "";
               return code.toLowerCase().includes(query) || name.toLowerCase().includes(query) || iso.includes(query);
@@ -817,6 +886,7 @@
               case "ppp": cmp = compareNullable(a.ppp ? a.ppp.rel : null, b.ppp ? b.ppp.rel : null, DEST_SORT.dir); break;
               case "spot": cmp = compareNullable(a.spot, b.spot, DEST_SORT.dir); break;
               case "score": cmp = compareNullable(a.score, b.score, DEST_SORT.dir); break;
+              case "verdict": cmp = compareNullable(a.verdict.label, b.verdict.label, DEST_SORT.dir, true); break;
               case "trend": cmp = compareNullable(TREND_ORDER[a.trend] ?? 0, TREND_ORDER[b.trend] ?? 0, DEST_SORT.dir); break;
               case "yearRank": cmp = compareNullable(a.rank, b.rank, DEST_SORT.dir); break;
               default: cmp = compareNullable(a.rank, b.rank, "asc");
@@ -825,7 +895,10 @@
           });
 
           if (!enriched.length) {
-            wrap.innerHTML = '<div class="notice">No matching destinations for the current filter.</div>';
+            const msg = DEST_TREND_FILTER === "PINNED"
+              ? 'No pinned destinations yet. Click the ★ next to any country to build your watchlist.'
+              : 'No matching destinations for the current filter.';
+            wrap.innerHTML = `<div class="notice">${msg}</div>`;
             return;
           }
 
@@ -837,13 +910,15 @@
             <table>
               <thead>
                 <tr>
+                  <th style="width:28px;"></th>
                   ${sortHeader("#", "rank", DEST_SORT, "Original rank")}
                   ${sortHeader("Destination", "destination", DEST_SORT)}
                   ${sortHeader("Code", "code", DEST_SORT)}
-                  ${sortHeader(`Big Mac (${base})`, "bigmac", DEST_SORT, "Big Mac menu price converted at today's spot rate")}
-                  ${sortHeader("PPP", "ppp", DEST_SORT, "Negative = cheaper than home; positive = pricier than home")}
+                  ${sortHeader(`Big Mac (${base})`, "bigmac", DEST_SORT)}
+                  ${sortHeader("PPP", "ppp", DEST_SORT)}
                   ${sortHeader(`Spot (${base}&rarr;)`, "spot", DEST_SORT)}
                   ${sortHeader("Score", "score", DEST_SORT)}
+                  ${sortHeader("Verdict", "verdict", DEST_SORT)}
                   ${sortHeader("Trend", "trend", DEST_SORT)}
                   ${sortHeader("1 Year Rank", "yearRank", DEST_SORT)}
                 </tr>
@@ -852,9 +927,10 @@
           `;
 
           enriched.forEach((item) => {
-            const { r, rank, rowId, code, name, spot, score, trend, ppp, bm } = item;
+            const { r, rank, rowId, code, name, countryObj, spot, score, trend, ppp, bm, verdict } = item;
             const isPos = score >= 0;
             const barPct = Math.min(100, (Math.abs(score) / maxAbs) * 100);
+            const isPinned = WATCHLIST.has(rowId);
 
             const bmText = bm
               ? `<span class="num" title="Local anchor price: ${bm.localPrice.toFixed(2)} ${code} (${CTX.ppp_anchor_date || "survey"})">${formatMoney(bm.homePrice, base)}</span>`
@@ -864,11 +940,13 @@
               ? `<span class="num ${ppp.rel <= 0 ? "pos" : "neg"}" title="${ppp.rel <= 0 ? Math.abs(ppp.rel) + "% cheaper than " + base : ppp.rel + "% pricier than " + base} (${ppp.label})">${ppp.rel > 0 ? "+" : ""}${ppp.rel}%</span>`
               : '<span class="muted-cell">-</span>';
             const selected = rowId === SELECTED_DEST;
+            const eurBadge = countryObj ? '<span class="pill-eur" title="Shared EUR FX score &amp; spot rate">FX: EUR</span>' : '';
 
             html += `
               <tr class="dest-row ${selected ? "selected" : ""}" data-row-id="${rowId}">
+                <td style="text-align:center;"><button type="button" class="pin-btn ${isPinned ? "pinned" : ""}" data-pin-id="${rowId}" title="${isPinned ? "Remove from watchlist" : "Pin to watchlist"}">&#9733;</button></td>
                 <td class="num">${rank}</td>
-                <td>${name}</td>
+                <td>${name}${eurBadge}</td>
                 <td><span class="code-cell">${code || "-"}</span></td>
                 <td>${bmText}</td>
                 <td>${pppText}</td>
@@ -879,6 +957,7 @@
                     <div class="score-mini-track"><div class="score-mini-fill ${isPos ? "pos" : "neg"}" style="width:${barPct}%;"></div></div>
                   </div>
                 </td>
+                <td><span class="verdict ${verdict.cls}">${verdict.label}</span></td>
                 <td>${formatTrend(trend)}</td>
                 <td>${renderRankBar(r, rank)}</td>
               </tr>
@@ -889,6 +968,7 @@
 
           const activeItem = enriched.find(({ rowId }) => rowId === SELECTED_DEST) || enriched[0];
           renderInspector(base, activeItem);
+          syncUrl(base, activeItem.rowId);
 
           wrap.querySelectorAll(".sort-btn").forEach((btn) => {
             btn.addEventListener("click", (e) => {
@@ -898,8 +978,19 @@
                 DEST_SORT.dir = DEST_SORT.dir === "desc" ? "asc" : "desc";
               } else {
                 DEST_SORT.key = key;
-                DEST_SORT.dir = (key === "rank" || key === "destination" || key === "code" || key === "yearRank") ? "asc" : "desc";
+                DEST_SORT.dir = (key === "rank" || key === "destination" || key === "code" || key === "yearRank" || key === "verdict") ? "asc" : "desc";
               }
+              renderDestinations();
+            });
+          });
+
+          wrap.querySelectorAll(".pin-btn").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+              e.stopPropagation();
+              const id = btn.getAttribute("data-pin-id");
+              if (WATCHLIST.has(id)) WATCHLIST.delete(id);
+              else WATCHLIST.add(id);
+              saveWatchlist();
               renderDestinations();
             });
           });
@@ -935,26 +1026,10 @@
             const trend = String(r.momentum ?? r.trend ?? r.direction ?? LEADERBOARD_TRENDS[code] ?? "FLAT").toUpperCase();
             if (code === "EUR" && eurCountries.length > 0) {
               eurCountries.forEach((c) => {
-                expandedBoard.push({
-                  r,
-                  rank,
-                  code,
-                  iso: c.iso_a3 || "",
-                  name: c.name || getName(code),
-                  avg,
-                  trend
-                });
+                expandedBoard.push({ r, rank, code, iso: c.iso_a3 || "", name: c.name || getName(code), avg, trend });
               });
             } else {
-              expandedBoard.push({
-                r,
-                rank,
-                code,
-                iso: "",
-                name: getName(code),
-                avg,
-                trend
-              });
+              expandedBoard.push({ r, rank, code, iso: "", name: getName(code), avg, trend });
             }
           });
 
@@ -1049,11 +1124,8 @@
               reject(new Error(`HTTP ${xhr.status} fetching ${url}`));
               return;
             }
-            try {
-              resolve(JSON.parse(xhr.responseText));
-            } catch (e) {
-              reject(new Error(`Invalid JSON in ${url}: ${e.message}`));
-            }
+            try { resolve(JSON.parse(xhr.responseText)); }
+            catch (e) { reject(new Error(`Invalid JSON in ${url}: ${e.message}`)); }
           };
           xhr.onerror = () => reject(new Error(`Network error fetching ${url}`));
           xhr.ontimeout = () => reject(new Error(`Timed out after ${Math.round(timeoutMs / 1000)}s fetching ${url}`));
@@ -1069,15 +1141,15 @@
             const res = await fetch(url, { cache: "no-store", signal: controller.signal });
             if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${url}`);
             return JSON.parse(await res.text());
-          } finally {
-            clearTimeout(timer);
-          }
-        } catch (_) {
-          return xhrJson(url, timeoutMs);
-        }
+          } finally { clearTimeout(timer); }
+        } catch (_) { return xhrJson(url, timeoutMs); }
       }
 
       async function init() {
+        const params = new URLSearchParams(window.location.search);
+        const urlBase = (params.get("base") || "").toUpperCase();
+        const urlDest = params.get("dest") || "";
+
         document.getElementById("meta").textContent = "Downloading /data/scores.json...";
         DATA = await safeFetchJson("/data/scores.json", 15000);
 
@@ -1103,13 +1175,26 @@
           const opt = document.createElement("option");
           opt.value = code;
           opt.textContent = `${code} - ${getName(code)}`;
-          if (code === "GBP") opt.selected = true;
+          if (urlBase && rankingsMap[urlBase] ? code === urlBase : code === "GBP") opt.selected = true;
           select.appendChild(opt);
         });
+
+        if (urlDest) SELECTED_DEST = urlDest;
 
         select.addEventListener("change", () => { SELECTED_DEST = null; renderDestinations(); });
         document.getElementById("destFilter").addEventListener("input", renderDestinations);
         document.getElementById("boardFilter").addEventListener("input", renderLeaderboard);
+
+        document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(window.location.href);
+            const btn = document.getElementById("copyLinkBtn");
+            btn.textContent = "Copied!";
+            setTimeout(() => { btn.textContent = "Copy Corridor Link"; }, 1600);
+          } catch (_) {
+            showBanner("Copy this URL: " + window.location.href);
+          }
+        });
 
         document.querySelectorAll(".chip-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
