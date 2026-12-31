@@ -22,10 +22,10 @@
       "seasonality_note": "Peak UK outbound Jul-Aug & Dec",
       "ppp_gap_pct_vs_usd": 18.97,
       "big_mac_anchor_fx": 0.74187,
-      "ppp_adj_gap_pct_vs_usd": 12.29,
+      "ppp_adj_gap_pct_vs_usd": 12.31,
       "big_mac_local_price": 5.49,
       "big_mac_usd_price_anchor": 7.4,
-      "big_mac_usd_price_today": 6.98
+      "big_mac_usd_price_today": 6.99
     },
     "EUR": {
       "regime": "floating",
@@ -34,7 +34,7 @@
       "seasonality_note": "Peak Med travel Jun-Sep",
       "ppp_gap_pct_vs_usd": 13.81,
       "big_mac_anchor_fx": 0.87439,
-      "ppp_adj_gap_pct_vs_usd": 5.61,
+      "ppp_adj_gap_pct_vs_usd": 5.58,
       "big_mac_local_price": 6.19,
       "big_mac_usd_price_anchor": 7.08,
       "big_mac_usd_price_today": 6.57
@@ -62,7 +62,7 @@
     "AUD": {
       "ppp_gap_pct_vs_usd": -4.35,
       "big_mac_anchor_fx": 1.42867347667691,
-      "ppp_adj_gap_pct_vs_usd": -11.39,
+      "ppp_adj_gap_pct_vs_usd": -11.4,
       "big_mac_local_price": 8.5,
       "big_mac_usd_price_anchor": 5.95,
       "big_mac_usd_price_today": 5.51
@@ -94,7 +94,7 @@
     "CAD": {
       "ppp_gap_pct_vs_usd": -6.52,
       "big_mac_anchor_fx": 1.40515,
-      "ppp_adj_gap_pct_vs_usd": -8.9,
+      "ppp_adj_gap_pct_vs_usd": -8.87,
       "big_mac_local_price": 8.17,
       "big_mac_usd_price_anchor": 5.81,
       "big_mac_usd_price_today": 5.67
@@ -110,7 +110,7 @@
     "CNY": {
       "ppp_gap_pct_vs_usd": -37.08,
       "big_mac_anchor_fx": 6.7708,
-      "ppp_adj_gap_pct_vs_usd": -36.08,
+      "ppp_adj_gap_pct_vs_usd": -36.07,
       "big_mac_local_price": 26.5,
       "big_mac_usd_price_anchor": 3.91,
       "big_mac_usd_price_today": 3.98
@@ -118,7 +118,7 @@
     "COP": {
       "ppp_gap_pct_vs_usd": 28.67,
       "big_mac_anchor_fx": 3236.28,
-      "ppp_adj_gap_pct_vs_usd": 20.63,
+      "ppp_adj_gap_pct_vs_usd": 20.64,
       "big_mac_local_price": 25900.0,
       "big_mac_usd_price_anchor": 8.0,
       "big_mac_usd_price_today": 7.5
@@ -126,7 +126,7 @@
     "CRC": {
       "ppp_gap_pct_vs_usd": 12.47,
       "big_mac_anchor_fx": 450.28,
-      "ppp_adj_gap_pct_vs_usd": 13.17,
+      "ppp_adj_gap_pct_vs_usd": 13.12,
       "big_mac_local_price": 3150.0,
       "big_mac_usd_price_anchor": 7.0,
       "big_mac_usd_price_today": 7.04
@@ -134,7 +134,7 @@
     "CZK": {
       "ppp_gap_pct_vs_usd": -12.63,
       "big_mac_anchor_fx": 21.1625,
-      "ppp_adj_gap_pct_vs_usd": -19.94,
+      "ppp_adj_gap_pct_vs_usd": -19.97,
       "big_mac_local_price": 115.0,
       "big_mac_usd_price_anchor": 5.43,
       "big_mac_usd_price_today": 4.98
@@ -142,15 +142,15 @@
     "DKK": {
       "ppp_gap_pct_vs_usd": 13.14,
       "big_mac_anchor_fx": 6.5366,
-      "ppp_adj_gap_pct_vs_usd": 4.93,
+      "ppp_adj_gap_pct_vs_usd": 4.89,
       "big_mac_local_price": 46.0,
       "big_mac_usd_price_anchor": 7.04,
-      "big_mac_usd_price_today": 6.53
+      "big_mac_usd_price_today": 6.52
     },
     "EGP": {
       "ppp_gap_pct_vs_usd": -53.87,
       "big_mac_anchor_fx": 50.53,
-      "ppp_adj_gap_pct_vs_usd": -56.44,
+      "ppp_adj_gap_pct_vs_usd": -56.43,
       "big_mac_local_price": 145.0,
       "big_mac_usd_price_anchor": 2.87,
       "big_mac_usd_price_today": 2.71
@@ -174,7 +174,7 @@
     "HUF": {
       "ppp_gap_pct_vs_usd": -14.83,
       "big_mac_anchor_fx": 313.352,
-      "ppp_adj_gap_pct_vs_usd": -22.22,
+      "ppp_adj_gap_pct_vs_usd": -22.23,
       "big_mac_local_price": 1660.0,
       "big_mac_usd_price_anchor": 5.3,
       "big_mac_usd_price_today": 4.84
@@ -198,7 +198,7 @@
     "ILS": {
       "ppp_gap_pct_vs_usd": 23.29,
       "big_mac_anchor_fx": 2.9993,
-      "ppp_adj_gap_pct_vs_usd": 10.67,
+      "ppp_adj_gap_pct_vs_usd": 10.57,
       "big_mac_local_price": 23.0,
       "big_mac_usd_price_anchor": 7.67,
       "big_mac_usd_price_today": 6.88
@@ -206,7 +206,7 @@
     "JPY": {
       "ppp_gap_pct_vs_usd": -50.42,
       "big_mac_anchor_fx": 162.135,
-      "ppp_adj_gap_pct_vs_usd": -50.55,
+      "ppp_adj_gap_pct_vs_usd": -50.56,
       "big_mac_local_price": 500.0,
       "big_mac_usd_price_anchor": 3.08,
       "big_mac_usd_price_today": 3.08
@@ -222,7 +222,7 @@
     "KWD": {
       "ppp_gap_pct_vs_usd": -27.28,
       "big_mac_anchor_fx": 0.3095,
-      "ppp_adj_gap_pct_vs_usd": -27.78,
+      "ppp_adj_gap_pct_vs_usd": -27.79,
       "big_mac_local_price": 1.4,
       "big_mac_usd_price_anchor": 4.52,
       "big_mac_usd_price_today": 4.49
@@ -238,7 +238,7 @@
     "MYR": {
       "ppp_gap_pct_vs_usd": -42.64,
       "big_mac_anchor_fx": 4.078,
-      "ppp_adj_gap_pct_vs_usd": -43.91,
+      "ppp_adj_gap_pct_vs_usd": -43.93,
       "big_mac_local_price": 14.55,
       "big_mac_usd_price_anchor": 3.57,
       "big_mac_usd_price_today": 3.49
@@ -246,7 +246,7 @@
     "MXN": {
       "ppp_gap_pct_vs_usd": 0.79,
       "big_mac_anchor_fx": 17.386,
-      "ppp_adj_gap_pct_vs_usd": -12.32,
+      "ppp_adj_gap_pct_vs_usd": -12.34,
       "big_mac_local_price": 109.0,
       "big_mac_usd_price_anchor": 6.27,
       "big_mac_usd_price_today": 5.45
@@ -262,7 +262,7 @@
     "NZD": {
       "ppp_gap_pct_vs_usd": -17.43,
       "big_mac_anchor_fx": 1.71335560695622,
-      "ppp_adj_gap_pct_vs_usd": -24.24,
+      "ppp_adj_gap_pct_vs_usd": -24.27,
       "big_mac_local_price": 8.8,
       "big_mac_usd_price_anchor": 5.14,
       "big_mac_usd_price_today": 4.71
@@ -278,7 +278,7 @@
     "NOK": {
       "ppp_gap_pct_vs_usd": 29.47,
       "big_mac_anchor_fx": 9.68565,
-      "ppp_adj_gap_pct_vs_usd": 25.36,
+      "ppp_adj_gap_pct_vs_usd": 25.33,
       "big_mac_local_price": 78.0,
       "big_mac_usd_price_anchor": 8.05,
       "big_mac_usd_price_today": 7.8
@@ -302,7 +302,7 @@
     "PEN": {
       "ppp_gap_pct_vs_usd": -19.75,
       "big_mac_anchor_fx": 3.3857,
-      "ppp_adj_gap_pct_vs_usd": -22.37,
+      "ppp_adj_gap_pct_vs_usd": -22.35,
       "big_mac_local_price": 16.9,
       "big_mac_usd_price_anchor": 4.99,
       "big_mac_usd_price_today": 4.83
@@ -318,7 +318,7 @@
     "PLN": {
       "ppp_gap_pct_vs_usd": -0.03,
       "big_mac_anchor_fx": 3.77915,
-      "ppp_adj_gap_pct_vs_usd": -9.77,
+      "ppp_adj_gap_pct_vs_usd": -9.82,
       "big_mac_local_price": 23.5,
       "big_mac_usd_price_anchor": 6.22,
       "big_mac_usd_price_today": 5.61
@@ -358,7 +358,7 @@
     "ZAR": {
       "ppp_gap_pct_vs_usd": -43.96,
       "big_mac_anchor_fx": 16.325,
-      "ppp_adj_gap_pct_vs_usd": -49.01,
+      "ppp_adj_gap_pct_vs_usd": -49.03,
       "big_mac_local_price": 56.9,
       "big_mac_usd_price_anchor": 3.49,
       "big_mac_usd_price_today": 3.17
@@ -366,7 +366,7 @@
     "KRW": {
       "ppp_gap_pct_vs_usd": -38.33,
       "big_mac_anchor_fx": 1485.9,
-      "ppp_adj_gap_pct_vs_usd": -31.23,
+      "ppp_adj_gap_pct_vs_usd": -31.22,
       "big_mac_local_price": 5700.0,
       "big_mac_usd_price_anchor": 3.84,
       "big_mac_usd_price_today": 4.28
@@ -374,7 +374,7 @@
     "SEK": {
       "ppp_gap_pct_vs_usd": 15.14,
       "big_mac_anchor_fx": 9.63495,
-      "ppp_adj_gap_pct_vs_usd": 4.84,
+      "ppp_adj_gap_pct_vs_usd": 4.8,
       "big_mac_local_price": 69.0,
       "big_mac_usd_price_anchor": 7.16,
       "big_mac_usd_price_today": 6.52
@@ -382,10 +382,10 @@
     "CHF": {
       "ppp_gap_pct_vs_usd": 45.37,
       "big_mac_anchor_fx": 0.80735,
-      "ppp_adj_gap_pct_vs_usd": 35.16,
+      "ppp_adj_gap_pct_vs_usd": 35.11,
       "big_mac_local_price": 7.3,
       "big_mac_usd_price_anchor": 9.04,
-      "big_mac_usd_price_today": 8.41
+      "big_mac_usd_price_today": 8.4
     },
     "TWD": {
       "ppp_gap_pct_vs_usd": -61.04,
@@ -406,7 +406,7 @@
     "TRY": {
       "ppp_gap_pct_vs_usd": 11.11,
       "big_mac_anchor_fx": 47.0275,
-      "ppp_adj_gap_pct_vs_usd": 0.96,
+      "ppp_adj_gap_pct_vs_usd": 0.94,
       "big_mac_local_price": 325.0,
       "big_mac_usd_price_anchor": 6.91,
       "big_mac_usd_price_today": 6.28
@@ -414,7 +414,7 @@
     "UAH": {
       "ppp_gap_pct_vs_usd": -46.37,
       "big_mac_anchor_fx": 44.6702,
-      "ppp_adj_gap_pct_vs_usd": -47.09,
+      "ppp_adj_gap_pct_vs_usd": -47.13,
       "big_mac_local_price": 149.0,
       "big_mac_usd_price_anchor": 3.34,
       "big_mac_usd_price_today": 3.29
@@ -430,7 +430,7 @@
     "UYU": {
       "ppp_gap_pct_vs_usd": 43.7,
       "big_mac_anchor_fx": 40.165,
-      "ppp_adj_gap_pct_vs_usd": 39.4,
+      "ppp_adj_gap_pct_vs_usd": 39.41,
       "big_mac_local_price": 359.0,
       "big_mac_usd_price_anchor": 8.94,
       "big_mac_usd_price_today": 8.67
@@ -446,7 +446,7 @@
     "VND": {
       "ppp_gap_pct_vs_usd": -53.46,
       "big_mac_anchor_fx": 26255.5,
-      "ppp_adj_gap_pct_vs_usd": -52.98,
+      "ppp_adj_gap_pct_vs_usd": -52.99,
       "big_mac_local_price": 76000.0,
       "big_mac_usd_price_anchor": 2.89,
       "big_mac_usd_price_today": 2.92
@@ -489,11 +489,7 @@
       "big_mac_usd_price_anchor": 5.17,
       "ppp_gap_pct_vs_usd": -16.83,
       "big_mac_usd_price_today": 5.17,
-      "ppp_adj_gap_pct_vs_usd": -16.82,
-      "cpi_yoy_pct": 1.25,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 2.53,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -16.82
     },
     "ARG": {
       "iso_a3": "ARG",
@@ -504,9 +500,7 @@
       "big_mac_usd_price_anchor": 5.91,
       "ppp_gap_pct_vs_usd": -5.04,
       "big_mac_usd_price_today": 5.34,
-      "ppp_adj_gap_pct_vs_usd": -14.11,
-      "cpi_yoy_pct": 219.88,
-      "cpi_yoy_pct_year": "2024"
+      "ppp_adj_gap_pct_vs_usd": -14.11
     },
     "AUS": {
       "iso_a3": "AUS",
@@ -517,11 +511,7 @@
       "big_mac_usd_price_anchor": 5.95,
       "ppp_gap_pct_vs_usd": -4.35,
       "big_mac_usd_price_today": 5.51,
-      "ppp_adj_gap_pct_vs_usd": -11.39,
-      "cpi_yoy_pct": 2.87,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 1.46,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -11.4
     },
     "AUT": {
       "iso_a3": "AUT",
@@ -532,17 +522,7 @@
       "big_mac_usd_price_anchor": 6.44,
       "ppp_gap_pct_vs_usd": 3.52,
       "big_mac_usd_price_today": 5.97,
-      "ppp_adj_gap_pct_vs_usd": -3.94,
-      "cpi_yoy_pct": 3.53,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.75,
-      "wb_ppp_factor_year": "2025",
-      "eu_hicp_all_yoy": 3.8,
-      "eu_hicp_all_yoy_period": "2025-12",
-      "eu_hicp_food_yoy": 3.6,
-      "eu_hicp_food_yoy_period": "2025-12",
-      "eu_hicp_housing_yoy": 8.7,
-      "eu_hicp_housing_yoy_period": "2025-12"
+      "ppp_adj_gap_pct_vs_usd": -3.97
     },
     "AZE": {
       "iso_a3": "AZE",
@@ -553,11 +533,7 @@
       "big_mac_usd_price_anchor": 4.26,
       "ppp_gap_pct_vs_usd": -31.44,
       "big_mac_usd_price_today": 4.26,
-      "ppp_adj_gap_pct_vs_usd": -31.45,
-      "cpi_yoy_pct": 5.62,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.54,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -31.45
     },
     "BEL": {
       "iso_a3": "BEL",
@@ -568,17 +544,7 @@
       "big_mac_usd_price_anchor": 6.16,
       "ppp_gap_pct_vs_usd": -0.9,
       "big_mac_usd_price_today": 5.72,
-      "ppp_adj_gap_pct_vs_usd": -8.04,
-      "cpi_yoy_pct": 2.47,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.77,
-      "wb_ppp_factor_year": "2025",
-      "eu_hicp_all_yoy": 2.2,
-      "eu_hicp_all_yoy_period": "2025-12",
-      "eu_hicp_food_yoy": 2.7,
-      "eu_hicp_food_yoy_period": "2025-12",
-      "eu_hicp_housing_yoy": 0.9,
-      "eu_hicp_housing_yoy_period": "2025-12"
+      "ppp_adj_gap_pct_vs_usd": -8.07
     },
     "BGR": {
       "iso_a3": "BGR",
@@ -589,11 +555,7 @@
       "big_mac_usd_price_anchor": 6.5,
       "ppp_gap_pct_vs_usd": 4.44,
       "big_mac_usd_price_today": 6.03,
-      "ppp_adj_gap_pct_vs_usd": -3.09,
-      "cpi_yoy_pct": 4.58,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.41,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -3.11
     },
     "BHR": {
       "iso_a3": "BHR",
@@ -604,11 +566,7 @@
       "big_mac_usd_price_anchor": 4.77,
       "ppp_gap_pct_vs_usd": -23.25,
       "big_mac_usd_price_today": 4.79,
-      "ppp_adj_gap_pct_vs_usd": -23.04,
-      "cpi_yoy_pct": -0.14,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.18,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -23.04
     },
     "BRA": {
       "iso_a3": "BRA",
@@ -619,11 +577,7 @@
       "big_mac_usd_price_anchor": 4.71,
       "ppp_gap_pct_vs_usd": -24.35,
       "big_mac_usd_price_today": 4.2,
-      "ppp_adj_gap_pct_vs_usd": -32.53,
-      "cpi_yoy_pct": 5.02,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 2.58,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -32.53
     },
     "CAN": {
       "iso_a3": "CAN",
@@ -634,11 +588,7 @@
       "big_mac_usd_price_anchor": 5.81,
       "ppp_gap_pct_vs_usd": -6.52,
       "big_mac_usd_price_today": 5.67,
-      "ppp_adj_gap_pct_vs_usd": -8.9,
-      "cpi_yoy_pct": 2.07,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 1.26,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -8.87
     },
     "CHE": {
       "iso_a3": "CHE",
@@ -648,12 +598,8 @@
       "big_mac_anchor_fx": 0.80735,
       "big_mac_usd_price_anchor": 9.04,
       "ppp_gap_pct_vs_usd": 45.37,
-      "big_mac_usd_price_today": 8.41,
-      "ppp_adj_gap_pct_vs_usd": 35.16,
-      "cpi_yoy_pct": 0.15,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 1.07,
-      "wb_ppp_factor_year": "2025"
+      "big_mac_usd_price_today": 8.4,
+      "ppp_adj_gap_pct_vs_usd": 35.11
     },
     "CHL": {
       "iso_a3": "CHL",
@@ -664,11 +610,7 @@
       "big_mac_usd_price_anchor": 5.41,
       "ppp_gap_pct_vs_usd": -13.06,
       "big_mac_usd_price_today": 4.88,
-      "ppp_adj_gap_pct_vs_usd": -21.6,
-      "cpi_yoy_pct": 4.21,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 486.88,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -21.6
     },
     "CHN": {
       "iso_a3": "CHN",
@@ -679,11 +621,7 @@
       "big_mac_usd_price_anchor": 3.91,
       "ppp_gap_pct_vs_usd": -37.08,
       "big_mac_usd_price_today": 3.98,
-      "ppp_adj_gap_pct_vs_usd": -36.08,
-      "cpi_yoy_pct": 0.06,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 3.46,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -36.07
     },
     "COL": {
       "iso_a3": "COL",
@@ -694,11 +632,7 @@
       "big_mac_usd_price_anchor": 8.0,
       "ppp_gap_pct_vs_usd": 28.67,
       "big_mac_usd_price_today": 7.5,
-      "ppp_adj_gap_pct_vs_usd": 20.63,
-      "cpi_yoy_pct": 5.14,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 1665.59,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": 20.64
     },
     "CRI": {
       "iso_a3": "CRI",
@@ -709,11 +643,7 @@
       "big_mac_usd_price_anchor": 7.0,
       "ppp_gap_pct_vs_usd": 12.47,
       "big_mac_usd_price_today": 7.04,
-      "ppp_adj_gap_pct_vs_usd": 13.17,
-      "cpi_yoy_pct": -0.07,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 314.54,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": 13.12
     },
     "CZE": {
       "iso_a3": "CZE",
@@ -724,11 +654,7 @@
       "big_mac_usd_price_anchor": 5.43,
       "ppp_gap_pct_vs_usd": -12.63,
       "big_mac_usd_price_today": 4.98,
-      "ppp_adj_gap_pct_vs_usd": -19.94,
-      "cpi_yoy_pct": 2.46,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 14.66,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -19.97
     },
     "DEU": {
       "iso_a3": "DEU",
@@ -739,17 +665,7 @@
       "big_mac_usd_price_anchor": 7.99,
       "ppp_gap_pct_vs_usd": 28.52,
       "big_mac_usd_price_today": 7.42,
-      "ppp_adj_gap_pct_vs_usd": 19.26,
-      "cpi_yoy_pct": 2.17,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.72,
-      "wb_ppp_factor_year": "2025",
-      "eu_hicp_all_yoy": 2.0,
-      "eu_hicp_all_yoy_period": "2025-12",
-      "eu_hicp_food_yoy": 1.7,
-      "eu_hicp_food_yoy_period": "2025-12",
-      "eu_hicp_housing_yoy": 1.2,
-      "eu_hicp_housing_yoy_period": "2025-12"
+      "ppp_adj_gap_pct_vs_usd": 19.22
     },
     "DNK": {
       "iso_a3": "DNK",
@@ -759,12 +675,8 @@
       "big_mac_anchor_fx": 6.5366,
       "big_mac_usd_price_anchor": 7.04,
       "ppp_gap_pct_vs_usd": 13.14,
-      "big_mac_usd_price_today": 6.53,
-      "ppp_adj_gap_pct_vs_usd": 4.93,
-      "cpi_yoy_pct": 1.89,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 6.92,
-      "wb_ppp_factor_year": "2025"
+      "big_mac_usd_price_today": 6.52,
+      "ppp_adj_gap_pct_vs_usd": 4.89
     },
     "EGY": {
       "iso_a3": "EGY",
@@ -775,11 +687,7 @@
       "big_mac_usd_price_anchor": 2.87,
       "ppp_gap_pct_vs_usd": -53.87,
       "big_mac_usd_price_today": 2.71,
-      "ppp_adj_gap_pct_vs_usd": -56.44,
-      "cpi_yoy_pct": 14.07,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 7.72,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -56.43
     },
     "ESP": {
       "iso_a3": "ESP",
@@ -790,17 +698,7 @@
       "big_mac_usd_price_anchor": 6.75,
       "ppp_gap_pct_vs_usd": 8.48,
       "big_mac_usd_price_today": 6.26,
-      "ppp_adj_gap_pct_vs_usd": 0.66,
-      "cpi_yoy_pct": 2.67,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.61,
-      "wb_ppp_factor_year": "2025",
-      "eu_hicp_all_yoy": 3.0,
-      "eu_hicp_all_yoy_period": "2025-12",
-      "eu_hicp_food_yoy": 3.0,
-      "eu_hicp_food_yoy_period": "2025-12",
-      "eu_hicp_housing_yoy": 5.6,
-      "eu_hicp_housing_yoy_period": "2025-12"
+      "ppp_adj_gap_pct_vs_usd": 0.63
     },
     "EST": {
       "iso_a3": "EST",
@@ -811,17 +709,7 @@
       "big_mac_usd_price_anchor": 5.38,
       "ppp_gap_pct_vs_usd": -13.58,
       "big_mac_usd_price_today": 4.99,
-      "ppp_adj_gap_pct_vs_usd": -19.81,
-      "cpi_yoy_pct": 4.83,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.67,
-      "wb_ppp_factor_year": "2025",
-      "eu_hicp_all_yoy": 4.0,
-      "eu_hicp_all_yoy_period": "2025-12",
-      "eu_hicp_food_yoy": 5.6,
-      "eu_hicp_food_yoy_period": "2025-12",
-      "eu_hicp_housing_yoy": 0.8,
-      "eu_hicp_housing_yoy_period": "2025-12"
+      "ppp_adj_gap_pct_vs_usd": -19.83
     },
     "FIN": {
       "iso_a3": "FIN",
@@ -832,17 +720,7 @@
       "big_mac_usd_price_anchor": 7.26,
       "ppp_gap_pct_vs_usd": 16.76,
       "big_mac_usd_price_today": 6.74,
-      "ppp_adj_gap_pct_vs_usd": 8.35,
-      "cpi_yoy_pct": 0.33,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.8,
-      "wb_ppp_factor_year": "2025",
-      "eu_hicp_all_yoy": 1.7,
-      "eu_hicp_all_yoy_period": "2025-12",
-      "eu_hicp_food_yoy": 2.0,
-      "eu_hicp_food_yoy_period": "2025-12",
-      "eu_hicp_housing_yoy": 1.4,
-      "eu_hicp_housing_yoy_period": "2025-12"
+      "ppp_adj_gap_pct_vs_usd": 8.32
     },
     "FRA": {
       "iso_a3": "FRA",
@@ -853,17 +731,7 @@
       "big_mac_usd_price_anchor": 6.4,
       "ppp_gap_pct_vs_usd": 2.97,
       "big_mac_usd_price_today": 5.94,
-      "ppp_adj_gap_pct_vs_usd": -4.45,
-      "cpi_yoy_pct": 0.94,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.73,
-      "wb_ppp_factor_year": "2025",
-      "eu_hicp_all_yoy": 0.7,
-      "eu_hicp_all_yoy_period": "2025-12",
-      "eu_hicp_food_yoy": 1.8,
-      "eu_hicp_food_yoy_period": "2025-12",
-      "eu_hicp_housing_yoy": -1.3,
-      "eu_hicp_housing_yoy_period": "2025-12"
+      "ppp_adj_gap_pct_vs_usd": -4.48
     },
     "GBR": {
       "iso_a3": "GBR",
@@ -873,12 +741,8 @@
       "big_mac_anchor_fx": 0.74187,
       "big_mac_usd_price_anchor": 7.4,
       "ppp_gap_pct_vs_usd": 18.97,
-      "big_mac_usd_price_today": 6.98,
-      "ppp_adj_gap_pct_vs_usd": 12.29,
-      "cpi_yoy_pct": 3.88,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.7,
-      "wb_ppp_factor_year": "2025"
+      "big_mac_usd_price_today": 6.99,
+      "ppp_adj_gap_pct_vs_usd": 12.31
     },
     "GRC": {
       "iso_a3": "GRC",
@@ -889,17 +753,7 @@
       "big_mac_usd_price_anchor": 5.6,
       "ppp_gap_pct_vs_usd": -9.91,
       "big_mac_usd_price_today": 5.2,
-      "ppp_adj_gap_pct_vs_usd": -16.4,
-      "cpi_yoy_pct": 2.48,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.58,
-      "wb_ppp_factor_year": "2025",
-      "eu_hicp_all_yoy": 2.9,
-      "eu_hicp_all_yoy_period": "2025-12",
-      "eu_hicp_food_yoy": 3.8,
-      "eu_hicp_food_yoy_period": "2025-12",
-      "eu_hicp_housing_yoy": 3.9,
-      "eu_hicp_housing_yoy_period": "2025-12"
+      "ppp_adj_gap_pct_vs_usd": -16.43
     },
     "GTM": {
       "iso_a3": "GTM",
@@ -910,11 +764,7 @@
       "big_mac_usd_price_anchor": 4.46,
       "ppp_gap_pct_vs_usd": -28.26,
       "big_mac_usd_price_today": 4.43,
-      "ppp_adj_gap_pct_vs_usd": -28.71,
-      "cpi_yoy_pct": 1.49,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 3.43,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -28.71
     },
     "HKG": {
       "iso_a3": "HKG",
@@ -925,11 +775,7 @@
       "big_mac_usd_price_anchor": 3.25,
       "ppp_gap_pct_vs_usd": -47.7,
       "big_mac_usd_price_today": 3.25,
-      "ppp_adj_gap_pct_vs_usd": -47.75,
-      "cpi_yoy_pct": 1.44,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 5.77,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -47.75
     },
     "HND": {
       "iso_a3": "HND",
@@ -940,11 +786,7 @@
       "big_mac_usd_price_anchor": 5.19,
       "ppp_gap_pct_vs_usd": -16.52,
       "big_mac_usd_price_today": 5.18,
-      "ppp_adj_gap_pct_vs_usd": -16.78,
-      "cpi_yoy_pct": 4.6,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 12.62,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -16.78
     },
     "HRV": {
       "iso_a3": "HRV",
@@ -954,18 +796,8 @@
       "big_mac_anchor_fx": 0.87439,
       "big_mac_usd_price_anchor": 5.72,
       "ppp_gap_pct_vs_usd": -8.07,
-      "big_mac_usd_price_today": 5.31,
-      "ppp_adj_gap_pct_vs_usd": -14.7,
-      "cpi_yoy_pct": 3.69,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.52,
-      "wb_ppp_factor_year": "2025",
-      "eu_hicp_all_yoy": 3.8,
-      "eu_hicp_all_yoy_period": "2025-12",
-      "eu_hicp_food_yoy": 2.9,
-      "eu_hicp_food_yoy_period": "2025-12",
-      "eu_hicp_housing_yoy": 9.1,
-      "eu_hicp_housing_yoy_period": "2025-12"
+      "big_mac_usd_price_today": 5.3,
+      "ppp_adj_gap_pct_vs_usd": -14.72
     },
     "HUN": {
       "iso_a3": "HUN",
@@ -976,11 +808,7 @@
       "big_mac_usd_price_anchor": 5.3,
       "ppp_gap_pct_vs_usd": -14.83,
       "big_mac_usd_price_today": 4.84,
-      "ppp_adj_gap_pct_vs_usd": -22.22,
-      "cpi_yoy_pct": 4.41,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 204.54,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -22.23
     },
     "IDN": {
       "iso_a3": "IDN",
@@ -991,11 +819,7 @@
       "big_mac_usd_price_anchor": 2.38,
       "ppp_gap_pct_vs_usd": -61.73,
       "big_mac_usd_price_today": 2.33,
-      "ppp_adj_gap_pct_vs_usd": -62.58,
-      "cpi_yoy_pct": 1.91,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 5065.97,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -62.58
     },
     "IND": {
       "iso_a3": "IND",
@@ -1006,11 +830,7 @@
       "big_mac_usd_price_anchor": 2.45,
       "ppp_gap_pct_vs_usd": -60.54,
       "big_mac_usd_price_today": 2.53,
-      "ppp_adj_gap_pct_vs_usd": -59.4,
-      "cpi_yoy_pct": 2.4,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 19.84,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -59.4
     },
     "IRL": {
       "iso_a3": "IRL",
@@ -1021,17 +841,7 @@
       "big_mac_usd_price_anchor": 7.55,
       "ppp_gap_pct_vs_usd": 21.35,
       "big_mac_usd_price_today": 7.0,
-      "ppp_adj_gap_pct_vs_usd": 12.6,
-      "cpi_yoy_pct": 2.21,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.9,
-      "wb_ppp_factor_year": "2025",
-      "eu_hicp_all_yoy": 2.7,
-      "eu_hicp_all_yoy_period": "2025-12",
-      "eu_hicp_food_yoy": 4.2,
-      "eu_hicp_food_yoy_period": "2025-12",
-      "eu_hicp_housing_yoy": 3.2,
-      "eu_hicp_housing_yoy_period": "2025-12"
+      "ppp_adj_gap_pct_vs_usd": 12.57
     },
     "ISR": {
       "iso_a3": "ISR",
@@ -1042,11 +852,7 @@
       "big_mac_usd_price_anchor": 7.67,
       "ppp_gap_pct_vs_usd": 23.29,
       "big_mac_usd_price_today": 6.88,
-      "ppp_adj_gap_pct_vs_usd": 10.67,
-      "cpi_yoy_pct": 3.04,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 3.66,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": 10.57
     },
     "ITA": {
       "iso_a3": "ITA",
@@ -1057,17 +863,7 @@
       "big_mac_usd_price_anchor": 7.5,
       "ppp_gap_pct_vs_usd": 20.62,
       "big_mac_usd_price_today": 6.96,
-      "ppp_adj_gap_pct_vs_usd": 11.93,
-      "cpi_yoy_pct": 1.53,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.64,
-      "wb_ppp_factor_year": "2025",
-      "eu_hicp_all_yoy": 1.2,
-      "eu_hicp_all_yoy_period": "2025-12",
-      "eu_hicp_food_yoy": 2.4,
-      "eu_hicp_food_yoy_period": "2025-12",
-      "eu_hicp_housing_yoy": -1.9,
-      "eu_hicp_housing_yoy_period": "2025-12"
+      "ppp_adj_gap_pct_vs_usd": 11.9
     },
     "JOR": {
       "iso_a3": "JOR",
@@ -1078,11 +874,7 @@
       "big_mac_usd_price_anchor": 3.53,
       "ppp_gap_pct_vs_usd": -43.31,
       "big_mac_usd_price_today": 3.53,
-      "ppp_adj_gap_pct_vs_usd": -43.31,
-      "cpi_yoy_pct": 1.77,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.32,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -43.31
     },
     "JPN": {
       "iso_a3": "JPN",
@@ -1093,11 +885,7 @@
       "big_mac_usd_price_anchor": 3.08,
       "ppp_gap_pct_vs_usd": -50.42,
       "big_mac_usd_price_today": 3.08,
-      "ppp_adj_gap_pct_vs_usd": -50.55,
-      "cpi_yoy_pct": 3.17,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 103.34,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -50.56
     },
     "KOR": {
       "iso_a3": "KOR",
@@ -1108,11 +896,7 @@
       "big_mac_usd_price_anchor": 3.84,
       "ppp_gap_pct_vs_usd": -38.33,
       "big_mac_usd_price_today": 4.28,
-      "ppp_adj_gap_pct_vs_usd": -31.23,
-      "cpi_yoy_pct": 2.12,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 880.13,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -31.22
     },
     "KWT": {
       "iso_a3": "KWT",
@@ -1123,11 +907,7 @@
       "big_mac_usd_price_anchor": 4.52,
       "ppp_gap_pct_vs_usd": -27.28,
       "big_mac_usd_price_today": 4.49,
-      "ppp_adj_gap_pct_vs_usd": -27.78,
-      "cpi_yoy_pct": 2.36,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.18,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -27.79
     },
     "LBN": {
       "iso_a3": "LBN",
@@ -1138,11 +918,7 @@
       "big_mac_usd_price_anchor": 5.36,
       "ppp_gap_pct_vs_usd": -13.82,
       "big_mac_usd_price_today": 5.35,
-      "ppp_adj_gap_pct_vs_usd": -14.02,
-      "cpi_yoy_pct": 14.6,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 58470.14,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -14.02
     },
     "LTU": {
       "iso_a3": "LTU",
@@ -1153,17 +929,7 @@
       "big_mac_usd_price_anchor": 5.09,
       "ppp_gap_pct_vs_usd": -18.18,
       "big_mac_usd_price_today": 4.72,
-      "ppp_adj_gap_pct_vs_usd": -24.08,
-      "cpi_yoy_pct": 3.79,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.55,
-      "wb_ppp_factor_year": "2025",
-      "eu_hicp_all_yoy": 3.2,
-      "eu_hicp_all_yoy_period": "2025-12",
-      "eu_hicp_food_yoy": 4.2,
-      "eu_hicp_food_yoy_period": "2025-12",
-      "eu_hicp_housing_yoy": 1.5,
-      "eu_hicp_housing_yoy_period": "2025-12"
+      "ppp_adj_gap_pct_vs_usd": -24.1
     },
     "LVA": {
       "iso_a3": "LVA",
@@ -1174,17 +940,7 @@
       "big_mac_usd_price_anchor": 4.23,
       "ppp_gap_pct_vs_usd": -31.97,
       "big_mac_usd_price_today": 3.93,
-      "ppp_adj_gap_pct_vs_usd": -36.87,
-      "cpi_yoy_pct": 3.75,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.55,
-      "wb_ppp_factor_year": "2025",
-      "eu_hicp_all_yoy": 3.4,
-      "eu_hicp_all_yoy_period": "2025-12",
-      "eu_hicp_food_yoy": 4.3,
-      "eu_hicp_food_yoy_period": "2025-12",
-      "eu_hicp_housing_yoy": 6.9,
-      "eu_hicp_housing_yoy_period": "2025-12"
+      "ppp_adj_gap_pct_vs_usd": -36.89
     },
     "MDA": {
       "iso_a3": "MDA",
@@ -1195,11 +951,7 @@
       "big_mac_usd_price_anchor": 4.56,
       "ppp_gap_pct_vs_usd": -26.71,
       "big_mac_usd_price_today": 4.26,
-      "ppp_adj_gap_pct_vs_usd": -31.47,
-      "cpi_yoy_pct": 7.76,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 8.77,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -31.47
     },
     "MEX": {
       "iso_a3": "MEX",
@@ -1210,11 +962,7 @@
       "big_mac_usd_price_anchor": 6.27,
       "ppp_gap_pct_vs_usd": 0.79,
       "big_mac_usd_price_today": 5.45,
-      "ppp_adj_gap_pct_vs_usd": -12.32,
-      "cpi_yoy_pct": 3.81,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 11.31,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -12.34
     },
     "MYS": {
       "iso_a3": "MYS",
@@ -1225,11 +973,7 @@
       "big_mac_usd_price_anchor": 3.57,
       "ppp_gap_pct_vs_usd": -42.64,
       "big_mac_usd_price_today": 3.49,
-      "ppp_adj_gap_pct_vs_usd": -43.91,
-      "cpi_yoy_pct": 1.38,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 1.43,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -43.93
     },
     "NIC": {
       "iso_a3": "NIC",
@@ -1240,11 +984,7 @@
       "big_mac_usd_price_anchor": 5.11,
       "ppp_gap_pct_vs_usd": -17.91,
       "big_mac_usd_price_today": 5.11,
-      "ppp_adj_gap_pct_vs_usd": -17.91,
-      "cpi_yoy_pct": 2.08,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 13.53,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -17.91
     },
     "NLD": {
       "iso_a3": "NLD",
@@ -1255,17 +995,7 @@
       "big_mac_usd_price_anchor": 7.16,
       "ppp_gap_pct_vs_usd": 15.1,
       "big_mac_usd_price_today": 6.64,
-      "ppp_adj_gap_pct_vs_usd": 6.8,
-      "cpi_yoy_pct": 3.2,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.77,
-      "wb_ppp_factor_year": "2025",
-      "eu_hicp_all_yoy": 2.7,
-      "eu_hicp_all_yoy_period": "2025-12",
-      "eu_hicp_food_yoy": 3.3,
-      "eu_hicp_food_yoy_period": "2025-12",
-      "eu_hicp_housing_yoy": 3.6,
-      "eu_hicp_housing_yoy_period": "2025-12"
+      "ppp_adj_gap_pct_vs_usd": 6.78
     },
     "NOR": {
       "iso_a3": "NOR",
@@ -1276,11 +1006,7 @@
       "big_mac_usd_price_anchor": 8.05,
       "ppp_gap_pct_vs_usd": 29.47,
       "big_mac_usd_price_today": 7.8,
-      "ppp_adj_gap_pct_vs_usd": 25.36,
-      "cpi_yoy_pct": 3.04,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 10.0,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": 25.33
     },
     "NZL": {
       "iso_a3": "NZL",
@@ -1291,11 +1017,7 @@
       "big_mac_usd_price_anchor": 5.14,
       "ppp_gap_pct_vs_usd": -17.43,
       "big_mac_usd_price_today": 4.71,
-      "ppp_adj_gap_pct_vs_usd": -24.24,
-      "cpi_yoy_pct": 2.84,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 1.53,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -24.27
     },
     "OMN": {
       "iso_a3": "OMN",
@@ -1306,11 +1028,7 @@
       "big_mac_usd_price_anchor": 3.97,
       "ppp_gap_pct_vs_usd": -36.12,
       "big_mac_usd_price_today": 3.98,
-      "ppp_adj_gap_pct_vs_usd": -36.03,
-      "cpi_yoy_pct": 0.97,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.18,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -36.03
     },
     "PAK": {
       "iso_a3": "PAK",
@@ -1321,11 +1039,7 @@
       "big_mac_usd_price_anchor": 3.89,
       "ppp_gap_pct_vs_usd": -37.53,
       "big_mac_usd_price_today": 3.91,
-      "ppp_adj_gap_pct_vs_usd": -37.15,
-      "cpi_yoy_pct": 3.55,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 65.4,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -37.15
     },
     "PER": {
       "iso_a3": "PER",
@@ -1336,11 +1050,7 @@
       "big_mac_usd_price_anchor": 4.99,
       "ppp_gap_pct_vs_usd": -19.75,
       "big_mac_usd_price_today": 4.83,
-      "ppp_adj_gap_pct_vs_usd": -22.37,
-      "cpi_yoy_pct": 1.53,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 1.93,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -22.35
     },
     "PHL": {
       "iso_a3": "PHL",
@@ -1351,11 +1061,7 @@
       "big_mac_usd_price_anchor": 2.74,
       "ppp_gap_pct_vs_usd": -55.95,
       "big_mac_usd_price_today": 2.63,
-      "ppp_adj_gap_pct_vs_usd": -57.71,
-      "cpi_yoy_pct": 1.66,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 20.53,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -57.71
     },
     "POL": {
       "iso_a3": "POL",
@@ -1366,11 +1072,7 @@
       "big_mac_usd_price_anchor": 6.22,
       "ppp_gap_pct_vs_usd": -0.03,
       "big_mac_usd_price_today": 5.61,
-      "ppp_adj_gap_pct_vs_usd": -9.77,
-      "cpi_yoy_pct": 3.81,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 2.06,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -9.82
     },
     "PRT": {
       "iso_a3": "PRT",
@@ -1380,18 +1082,8 @@
       "big_mac_anchor_fx": 0.87439,
       "big_mac_usd_price_anchor": 6.46,
       "ppp_gap_pct_vs_usd": 3.89,
-      "big_mac_usd_price_today": 6.0,
-      "ppp_adj_gap_pct_vs_usd": -3.6,
-      "cpi_yoy_pct": 2.34,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.57,
-      "wb_ppp_factor_year": "2025",
-      "eu_hicp_all_yoy": 2.4,
-      "eu_hicp_all_yoy_period": "2025-12",
-      "eu_hicp_food_yoy": 3.5,
-      "eu_hicp_food_yoy_period": "2025-12",
-      "eu_hicp_housing_yoy": 1.5,
-      "eu_hicp_housing_yoy_period": "2025-12"
+      "big_mac_usd_price_today": 5.99,
+      "ppp_adj_gap_pct_vs_usd": -3.62
     },
     "QAT": {
       "iso_a3": "QAT",
@@ -1402,11 +1094,7 @@
       "big_mac_usd_price_anchor": 4.94,
       "ppp_gap_pct_vs_usd": -20.52,
       "big_mac_usd_price_today": 4.95,
-      "ppp_adj_gap_pct_vs_usd": -20.5,
-      "cpi_yoy_pct": 1.27,
-      "cpi_yoy_pct_year": "2024",
-      "wb_ppp_factor": 2.76,
-      "wb_ppp_factor_year": "2024"
+      "ppp_adj_gap_pct_vs_usd": -20.5
     },
     "ROU": {
       "iso_a3": "ROU",
@@ -1417,11 +1105,7 @@
       "big_mac_usd_price_anchor": 4.01,
       "ppp_gap_pct_vs_usd": -35.61,
       "big_mac_usd_price_today": 3.64,
-      "ppp_adj_gap_pct_vs_usd": -41.54,
-      "cpi_yoy_pct": 7.19,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 2.18,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -41.54
     },
     "SAU": {
       "iso_a3": "SAU",
@@ -1432,11 +1116,7 @@
       "big_mac_usd_price_anchor": 5.06,
       "ppp_gap_pct_vs_usd": -18.65,
       "big_mac_usd_price_today": 5.07,
-      "ppp_adj_gap_pct_vs_usd": -18.54,
-      "cpi_yoy_pct": 2.04,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 1.87,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -18.54
     },
     "SGP": {
       "iso_a3": "SGP",
@@ -1447,11 +1127,7 @@
       "big_mac_usd_price_anchor": 5.77,
       "ppp_gap_pct_vs_usd": -7.15,
       "big_mac_usd_price_today": 5.72,
-      "ppp_adj_gap_pct_vs_usd": -7.97,
-      "cpi_yoy_pct": 0.9,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 1.02,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -7.97
     },
     "SVK": {
       "iso_a3": "SVK",
@@ -1461,18 +1137,8 @@
       "big_mac_anchor_fx": 0.87439,
       "big_mac_usd_price_anchor": 5.72,
       "ppp_gap_pct_vs_usd": -8.07,
-      "big_mac_usd_price_today": 5.31,
-      "ppp_adj_gap_pct_vs_usd": -14.7,
-      "cpi_yoy_pct": 4.0,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.57,
-      "wb_ppp_factor_year": "2025",
-      "eu_hicp_all_yoy": 4.1,
-      "eu_hicp_all_yoy_period": "2025-12",
-      "eu_hicp_food_yoy": 2.8,
-      "eu_hicp_food_yoy_period": "2025-12",
-      "eu_hicp_housing_yoy": 3.7,
-      "eu_hicp_housing_yoy_period": "2025-12"
+      "big_mac_usd_price_today": 5.3,
+      "ppp_adj_gap_pct_vs_usd": -14.72
     },
     "SVN": {
       "iso_a3": "SVN",
@@ -1483,17 +1149,7 @@
       "big_mac_usd_price_anchor": 5.26,
       "ppp_gap_pct_vs_usd": -15.42,
       "big_mac_usd_price_today": 4.88,
-      "ppp_adj_gap_pct_vs_usd": -21.52,
-      "cpi_yoy_pct": 2.37,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.59,
-      "wb_ppp_factor_year": "2025",
-      "eu_hicp_all_yoy": 2.6,
-      "eu_hicp_all_yoy_period": "2025-12",
-      "eu_hicp_food_yoy": 4.7,
-      "eu_hicp_food_yoy_period": "2025-12",
-      "eu_hicp_housing_yoy": 4.4,
-      "eu_hicp_housing_yoy_period": "2025-12"
+      "ppp_adj_gap_pct_vs_usd": -21.54
     },
     "SWE": {
       "iso_a3": "SWE",
@@ -1504,11 +1160,7 @@
       "big_mac_usd_price_anchor": 7.16,
       "ppp_gap_pct_vs_usd": 15.14,
       "big_mac_usd_price_today": 6.52,
-      "ppp_adj_gap_pct_vs_usd": 4.84,
-      "cpi_yoy_pct": 0.68,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 8.89,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": 4.8
     },
     "THA": {
       "iso_a3": "THA",
@@ -1519,11 +1171,7 @@
       "big_mac_usd_price_anchor": 4.02,
       "ppp_gap_pct_vs_usd": -35.44,
       "big_mac_usd_price_today": 3.97,
-      "ppp_adj_gap_pct_vs_usd": -36.19,
-      "cpi_yoy_pct": -0.13,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 10.61,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -36.19
     },
     "TUR": {
       "iso_a3": "TUR",
@@ -1534,11 +1182,7 @@
       "big_mac_usd_price_anchor": 6.91,
       "ppp_gap_pct_vs_usd": 11.11,
       "big_mac_usd_price_today": 6.28,
-      "ppp_adj_gap_pct_vs_usd": 0.96,
-      "cpi_yoy_pct": 34.88,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 17.74,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": 0.94
     },
     "TWN": {
       "iso_a3": "TWN",
@@ -1560,11 +1204,7 @@
       "big_mac_usd_price_anchor": 3.34,
       "ppp_gap_pct_vs_usd": -46.37,
       "big_mac_usd_price_today": 3.29,
-      "ppp_adj_gap_pct_vs_usd": -47.09,
-      "cpi_yoy_pct": 12.73,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 11.86,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -47.13
     },
     "URY": {
       "iso_a3": "URY",
@@ -1575,11 +1215,7 @@
       "big_mac_usd_price_anchor": 8.94,
       "ppp_gap_pct_vs_usd": 43.7,
       "big_mac_usd_price_today": 8.67,
-      "ppp_adj_gap_pct_vs_usd": 39.4,
-      "cpi_yoy_pct": 4.65,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 29.86,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": 39.41
     },
     "USA": {
       "iso_a3": "USA",
@@ -1590,11 +1226,7 @@
       "big_mac_usd_price_anchor": 6.22,
       "ppp_gap_pct_vs_usd": 0.0,
       "big_mac_usd_price_today": 6.22,
-      "ppp_adj_gap_pct_vs_usd": 0.0,
-      "cpi_yoy_pct": 2.95,
-      "cpi_yoy_pct_year": "2024",
-      "wb_ppp_factor": 1.0,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": 0.0
     },
     "VEN": {
       "iso_a3": "VEN",
@@ -1605,9 +1237,7 @@
       "big_mac_usd_price_anchor": 4.51,
       "ppp_gap_pct_vs_usd": -27.54,
       "big_mac_usd_price_today": 3.44,
-      "ppp_adj_gap_pct_vs_usd": -44.71,
-      "cpi_yoy_pct": 252.04,
-      "cpi_yoy_pct_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -44.71
     },
     "VNM": {
       "iso_a3": "VNM",
@@ -1618,11 +1248,7 @@
       "big_mac_usd_price_anchor": 2.89,
       "ppp_gap_pct_vs_usd": -53.46,
       "big_mac_usd_price_today": 2.92,
-      "ppp_adj_gap_pct_vs_usd": -52.98,
-      "cpi_yoy_pct": 3.31,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 7203.37,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -52.99
     },
     "ZAF": {
       "iso_a3": "ZAF",
@@ -1633,841 +1259,7 @@
       "big_mac_usd_price_anchor": 3.49,
       "ppp_gap_pct_vs_usd": -43.96,
       "big_mac_usd_price_today": 3.17,
-      "ppp_adj_gap_pct_vs_usd": -49.01,
-      "cpi_yoy_pct": 3.21,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 7.74,
-      "wb_ppp_factor_year": "2025"
-    },
-    "AFE": {
-      "cpi_yoy_pct": 4.27,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "AFW": {
-      "cpi_yoy_pct": 1.77,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "ARB": {
-      "cpi_yoy_pct": 1.66,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "CSS": {
-      "cpi_yoy_pct": 1.11,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "CEB": {
-      "cpi_yoy_pct": 3.81,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "EAR": {
-      "cpi_yoy_pct": 3.45,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "EAS": {
-      "cpi_yoy_pct": 2.02,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "EAP": {
-      "cpi_yoy_pct": 2.21,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "TEA": {
-      "cpi_yoy_pct": 2.06,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "EMU": {
-      "cpi_yoy_pct": 2.47,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "ECS": {
-      "cpi_yoy_pct": 3.75,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "ECA": {
-      "cpi_yoy_pct": 4.07,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "TEC": {
-      "cpi_yoy_pct": 4.33,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "EUU": {
-      "cpi_yoy_pct": 2.47,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "FCV": {
-      "cpi_yoy_pct": 4.42,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "HPC": {
-      "cpi_yoy_pct": 3.4,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "IBD": {
-      "cpi_yoy_pct": 3.75,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "IBT": {
-      "cpi_yoy_pct": 3.55,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "IDB": {
-      "cpi_yoy_pct": 2.4,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "IDX": {
-      "cpi_yoy_pct": 3.57,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "IDA": {
-      "cpi_yoy_pct": 3.4,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "LTE": {
-      "cpi_yoy_pct": 3.71,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "LCN": {
-      "cpi_yoy_pct": 2.31,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "LAC": {
-      "cpi_yoy_pct": 3.81,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "TLA": {
-      "cpi_yoy_pct": 2.53,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "LDC": {
-      "cpi_yoy_pct": 3.57,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "LMY": {
-      "cpi_yoy_pct": 3.56,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "MEA": {
-      "cpi_yoy_pct": 2.2,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "MNA": {
-      "cpi_yoy_pct": 3.55,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "TMN": {
-      "cpi_yoy_pct": 2.66,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "MIC": {
-      "cpi_yoy_pct": 3.55,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "NAC": {
-      "cpi_yoy_pct": 2.67,
-      "cpi_yoy_pct_year": "2024"
-    },
-    "OED": {
-      "cpi_yoy_pct": 2.84,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "OSS": {
-      "cpi_yoy_pct": 2.81,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "PSS": {
-      "cpi_yoy_pct": 2.21,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "PST": {
-      "cpi_yoy_pct": 2.42,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "PRE": {
-      "cpi_yoy_pct": 3.26,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "SST": {
-      "cpi_yoy_pct": 2.25,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "SAS": {
-      "cpi_yoy_pct": 3.56,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "TSA": {
-      "cpi_yoy_pct": 3.56,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "SSF": {
-      "cpi_yoy_pct": 3.37,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "SSA": {
-      "cpi_yoy_pct": 3.4,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "TSS": {
-      "cpi_yoy_pct": 3.37,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "WLD": {
-      "cpi_yoy_pct": 3.17,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "AFG": {
-      "cpi_yoy_pct": -6.6,
-      "cpi_yoy_pct_year": "2024",
-      "wb_ppp_factor": 13.99,
-      "wb_ppp_factor_year": "2024"
-    },
-    "ALB": {
-      "cpi_yoy_pct": 2.15,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 47.12,
-      "wb_ppp_factor_year": "2025"
-    },
-    "DZA": {
-      "cpi_yoy_pct": 1.42,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 41.74,
-      "wb_ppp_factor_year": "2025"
-    },
-    "AGO": {
-      "cpi_yoy_pct": 20.16,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 364.1,
-      "wb_ppp_factor_year": "2025"
-    },
-    "ATG": {
-      "cpi_yoy_pct": 1.37,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 2.19,
-      "wb_ppp_factor_year": "2025"
-    },
-    "ARM": {
-      "cpi_yoy_pct": 3.31,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 158.53,
-      "wb_ppp_factor_year": "2025"
-    },
-    "BHS": {
-      "cpi_yoy_pct": 1.11,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 1.09,
-      "wb_ppp_factor_year": "2025"
-    },
-    "BGD": {
-      "cpi_yoy_pct": 8.77,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 34.94,
-      "wb_ppp_factor_year": "2025"
-    },
-    "BRB": {
-      "cpi_yoy_pct": 0.85,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "BLR": {
-      "cpi_yoy_pct": 6.6,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.85,
-      "wb_ppp_factor_year": "2025"
-    },
-    "BLZ": {
-      "cpi_yoy_pct": 1.06,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 1.09,
-      "wb_ppp_factor_year": "2025"
-    },
-    "BEN": {
-      "cpi_yoy_pct": 1.1,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 196.18,
-      "wb_ppp_factor_year": "2025"
-    },
-    "BTN": {
-      "cpi_yoy_pct": 3.56,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 21.05,
-      "wb_ppp_factor_year": "2025"
-    },
-    "BOL": {
-      "cpi_yoy_pct": 19.52,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 2.7,
-      "wb_ppp_factor_year": "2025"
-    },
-    "BIH": {
-      "cpi_yoy_pct": 3.98,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.77,
-      "wb_ppp_factor_year": "2025"
-    },
-    "BWA": {
-      "cpi_yoy_pct": 2.66,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 5.31,
-      "wb_ppp_factor_year": "2025"
-    },
-    "BRN": {
-      "cpi_yoy_pct": -0.3,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.53,
-      "wb_ppp_factor_year": "2025"
-    },
-    "BFA": {
-      "cpi_yoy_pct": -0.59,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 193.11,
-      "wb_ppp_factor_year": "2025"
-    },
-    "BDI": {
-      "cpi_yoy_pct": 34.13,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 1344.64,
-      "wb_ppp_factor_year": "2025"
-    },
-    "CPV": {
-      "cpi_yoy_pct": 2.34,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 52.98,
-      "wb_ppp_factor_year": "2025"
-    },
-    "KHM": {
-      "cpi_yoy_pct": 2.35,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 1472.8,
-      "wb_ppp_factor_year": "2025"
-    },
-    "CMR": {
-      "cpi_yoy_pct": 3.4,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 209.01,
-      "wb_ppp_factor_year": "2025"
-    },
-    "CAF": {
-      "cpi_yoy_pct": 1.0,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 259.02,
-      "wb_ppp_factor_year": "2025"
-    },
-    "TCD": {
-      "cpi_yoy_pct": -3.91,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 222.76,
-      "wb_ppp_factor_year": "2025"
-    },
-    "COM": {
-      "cpi_yoy_pct": 3.25,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 253.73,
-      "wb_ppp_factor_year": "2025"
-    },
-    "COG": {
-      "cpi_yoy_pct": 2.4,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 231.27,
-      "wb_ppp_factor_year": "2025"
-    },
-    "CIV": {
-      "cpi_yoy_pct": 0.13,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 228.26,
-      "wb_ppp_factor_year": "2025"
-    },
-    "CYP": {
-      "cpi_yoy_pct": 0.13,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.59,
-      "wb_ppp_factor_year": "2025",
-      "eu_hicp_all_yoy": 0.1,
-      "eu_hicp_all_yoy_period": "2025-12",
-      "eu_hicp_food_yoy": -2.1,
-      "eu_hicp_food_yoy_period": "2025-12",
-      "eu_hicp_housing_yoy": -3.2,
-      "eu_hicp_housing_yoy_period": "2025-12"
-    },
-    "DJI": {
-      "cpi_yoy_pct": -0.31,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 88.55,
-      "wb_ppp_factor_year": "2025"
-    },
-    "DMA": {
-      "cpi_yoy_pct": 2.53,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 1.56,
-      "wb_ppp_factor_year": "2025"
-    },
-    "DOM": {
-      "cpi_yoy_pct": 3.87,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 23.81,
-      "wb_ppp_factor_year": "2025"
-    },
-    "ECU": {
-      "cpi_yoy_pct": 0.71,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.44,
-      "wb_ppp_factor_year": "2025"
-    },
-    "SLV": {
-      "cpi_yoy_pct": 0.26,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.47,
-      "wb_ppp_factor_year": "2025"
-    },
-    "GNQ": {
-      "cpi_yoy_pct": 2.37,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 264.67,
-      "wb_ppp_factor_year": "2025"
-    },
-    "ETH": {
-      "cpi_yoy_pct": 13.23,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 27.01,
-      "wb_ppp_factor_year": "2025"
-    },
-    "FJI": {
-      "cpi_yoy_pct": -1.38,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.89,
-      "wb_ppp_factor_year": "2025"
-    },
-    "GAB": {
-      "cpi_yoy_pct": 1.77,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 280.85,
-      "wb_ppp_factor_year": "2025"
-    },
-    "GMB": {
-      "cpi_yoy_pct": 11.56,
-      "cpi_yoy_pct_year": "2024",
-      "wb_ppp_factor": 19.39,
-      "wb_ppp_factor_year": "2024"
-    },
-    "GEO": {
-      "cpi_yoy_pct": 3.87,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 1.09,
-      "wb_ppp_factor_year": "2025"
-    },
-    "GHA": {
-      "cpi_yoy_pct": 14.2,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 5.25,
-      "wb_ppp_factor_year": "2025"
-    },
-    "GRD": {
-      "cpi_yoy_pct": 0.61,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 1.67,
-      "wb_ppp_factor_year": "2025"
-    },
-    "GIN": {
-      "cpi_yoy_pct": 3.57,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 3614.23,
-      "wb_ppp_factor_year": "2025"
-    },
-    "GNB": {
-      "cpi_yoy_pct": 0.87,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 224.85,
-      "wb_ppp_factor_year": "2025"
-    },
-    "GUY": {
-      "cpi_yoy_pct": 3.33,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 97.81,
-      "wb_ppp_factor_year": "2025"
-    },
-    "HTI": {
-      "cpi_yoy_pct": 28.64,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 133.53,
-      "wb_ppp_factor_year": "2025"
-    },
-    "ISL": {
-      "cpi_yoy_pct": 4.09,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 166.6,
-      "wb_ppp_factor_year": "2025"
-    },
-    "IRN": {
-      "cpi_yoy_pct": 42.17,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 157796.05,
-      "wb_ppp_factor_year": "2025"
-    },
-    "IRQ": {
-      "cpi_yoy_pct": 0.3,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 545.99,
-      "wb_ppp_factor_year": "2025"
-    },
-    "JAM": {
-      "cpi_yoy_pct": 4.0,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 98.24,
-      "wb_ppp_factor_year": "2025"
-    },
-    "KAZ": {
-      "cpi_yoy_pct": 11.38,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 190.88,
-      "wb_ppp_factor_year": "2025"
-    },
-    "KEN": {
-      "cpi_yoy_pct": 4.07,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 44.98,
-      "wb_ppp_factor_year": "2025"
-    },
-    "KIR": {
-      "cpi_yoy_pct": 6.51,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.97,
-      "wb_ppp_factor_year": "2025"
-    },
-    "XKX": {
-      "cpi_yoy_pct": 3.86,
-      "cpi_yoy_pct_year": "2025"
-    },
-    "KGZ": {
-      "cpi_yoy_pct": 8.21,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 29.32,
-      "wb_ppp_factor_year": "2025"
-    },
-    "LAO": {
-      "cpi_yoy_pct": 7.74,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 5870.11,
-      "wb_ppp_factor_year": "2025"
-    },
-    "LSO": {
-      "cpi_yoy_pct": 4.27,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 6.23,
-      "wb_ppp_factor_year": "2025"
-    },
-    "LBR": {
-      "cpi_yoy_pct": 8.32,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.53,
-      "wb_ppp_factor_year": "2025"
-    },
-    "LBY": {
-      "cpi_yoy_pct": 2.13,
-      "cpi_yoy_pct_year": "2024",
-      "wb_ppp_factor": 1.81,
-      "wb_ppp_factor_year": "2024"
-    },
-    "LUX": {
-      "cpi_yoy_pct": 2.26,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.87,
-      "wb_ppp_factor_year": "2025",
-      "eu_hicp_all_yoy": 3.3,
-      "eu_hicp_all_yoy_period": "2025-12",
-      "eu_hicp_food_yoy": 3.5,
-      "eu_hicp_food_yoy_period": "2025-12",
-      "eu_hicp_housing_yoy": 7.8,
-      "eu_hicp_housing_yoy_period": "2025-12"
-    },
-    "MAC": {
-      "cpi_yoy_pct": 0.33,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 4.95,
-      "wb_ppp_factor_year": "2025"
-    },
-    "MDG": {
-      "cpi_yoy_pct": 8.05,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 1315.38,
-      "wb_ppp_factor_year": "2025"
-    },
-    "MWI": {
-      "cpi_yoy_pct": 28.37,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 627.17,
-      "wb_ppp_factor_year": "2025"
-    },
-    "MDV": {
-      "cpi_yoy_pct": 4.01,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 9.57,
-      "wb_ppp_factor_year": "2025"
-    },
-    "MLI": {
-      "cpi_yoy_pct": 3.28,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 193.45,
-      "wb_ppp_factor_year": "2025"
-    },
-    "MLT": {
-      "cpi_yoy_pct": 2.36,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.61,
-      "wb_ppp_factor_year": "2025",
-      "eu_hicp_all_yoy": 2.4,
-      "eu_hicp_all_yoy_period": "2025-12",
-      "eu_hicp_food_yoy": 3.7,
-      "eu_hicp_food_yoy_period": "2025-12",
-      "eu_hicp_housing_yoy": 1.8,
-      "eu_hicp_housing_yoy_period": "2025-12"
-    },
-    "MRT": {
-      "cpi_yoy_pct": 1.55,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 12.19,
-      "wb_ppp_factor_year": "2025"
-    },
-    "MUS": {
-      "cpi_yoy_pct": 3.67,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 20.11,
-      "wb_ppp_factor_year": "2025"
-    },
-    "MNG": {
-      "cpi_yoy_pct": 8.61,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 1180.72,
-      "wb_ppp_factor_year": "2025"
-    },
-    "MNE": {
-      "cpi_yoy_pct": 3.9,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.44,
-      "wb_ppp_factor_year": "2025"
-    },
-    "MAR": {
-      "cpi_yoy_pct": 0.7,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 3.96,
-      "wb_ppp_factor_year": "2025"
-    },
-    "MOZ": {
-      "cpi_yoy_pct": 4.37,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 25.5,
-      "wb_ppp_factor_year": "2025"
-    },
-    "NAM": {
-      "cpi_yoy_pct": 3.51,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 7.38,
-      "wb_ppp_factor_year": "2025"
-    },
-    "NER": {
-      "cpi_yoy_pct": -4.45,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 199.58,
-      "wb_ppp_factor_year": "2025"
-    },
-    "NGA": {
-      "cpi_yoy_pct": 23.01,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 318.06,
-      "wb_ppp_factor_year": "2025"
-    },
-    "MKD": {
-      "cpi_yoy_pct": 4.07,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 22.39,
-      "wb_ppp_factor_year": "2025"
-    },
-    "PLW": {
-      "cpi_yoy_pct": -0.42,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.96,
-      "wb_ppp_factor_year": "2025"
-    },
-    "PAN": {
-      "cpi_yoy_pct": -0.19,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.5,
-      "wb_ppp_factor_year": "2025"
-    },
-    "PNG": {
-      "cpi_yoy_pct": 4.42,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 2.76,
-      "wb_ppp_factor_year": "2025"
-    },
-    "PRY": {
-      "cpi_yoy_pct": 4.04,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 2874.56,
-      "wb_ppp_factor_year": "2025"
-    },
-    "RUS": {
-      "cpi_yoy_pct": 8.72,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 30.75,
-      "wb_ppp_factor_year": "2025"
-    },
-    "RWA": {
-      "cpi_yoy_pct": 5.91,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 372.71,
-      "wb_ppp_factor_year": "2025"
-    },
-    "WSM": {
-      "cpi_yoy_pct": 2.21,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 1.88,
-      "wb_ppp_factor_year": "2025"
-    },
-    "SMR": {
-      "cpi_yoy_pct": 2.3,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.74,
-      "wb_ppp_factor_year": "2025"
-    },
-    "STP": {
-      "cpi_yoy_pct": 11.05,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 14.7,
-      "wb_ppp_factor_year": "2025"
-    },
-    "SEN": {
-      "cpi_yoy_pct": 1.46,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 226.51,
-      "wb_ppp_factor_year": "2025"
-    },
-    "SRB": {
-      "cpi_yoy_pct": 3.89,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 52.93,
-      "wb_ppp_factor_year": "2025"
-    },
-    "SYC": {
-      "cpi_yoy_pct": 0.3,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 8.45,
-      "wb_ppp_factor_year": "2025"
-    },
-    "SLE": {
-      "cpi_yoy_pct": 7.49,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 6.93,
-      "wb_ppp_factor_year": "2025"
-    },
-    "SLB": {
-      "cpi_yoy_pct": 3.36,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 7.65,
-      "wb_ppp_factor_year": "2025"
-    },
-    "SSD": {
-      "cpi_yoy_pct": 91.44,
-      "cpi_yoy_pct_year": "2024"
-    },
-    "LKA": {
-      "cpi_yoy_pct": -4.76,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 81.13,
-      "wb_ppp_factor_year": "2025"
-    },
-    "KNA": {
-      "cpi_yoy_pct": 3.56,
-      "cpi_yoy_pct_year": "2023",
-      "wb_ppp_factor": 2.15,
-      "wb_ppp_factor_year": "2023"
-    },
-    "LCA": {
-      "cpi_yoy_pct": 2.03,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 1.59,
-      "wb_ppp_factor_year": "2025"
-    },
-    "VCT": {
-      "cpi_yoy_pct": 0.82,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 1.68,
-      "wb_ppp_factor_year": "2025"
-    },
-    "SUR": {
-      "cpi_yoy_pct": 9.21,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 15.63,
-      "wb_ppp_factor_year": "2025"
-    },
-    "TJK": {
-      "cpi_yoy_pct": 3.39,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 3.2,
-      "wb_ppp_factor_year": "2025"
-    },
-    "TZA": {
-      "cpi_yoy_pct": 3.33,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 661.5,
-      "wb_ppp_factor_year": "2025"
-    },
-    "TLS": {
-      "cpi_yoy_pct": 0.43,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.45,
-      "wb_ppp_factor_year": "2025"
-    },
-    "TGO": {
-      "cpi_yoy_pct": 0.43,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 218.39,
-      "wb_ppp_factor_year": "2025"
-    },
-    "TON": {
-      "cpi_yoy_pct": 5.59,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 1.88,
-      "wb_ppp_factor_year": "2025"
-    },
-    "TTO": {
-      "cpi_yoy_pct": 0.99,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 3.84,
-      "wb_ppp_factor_year": "2025"
-    },
-    "TUN": {
-      "cpi_yoy_pct": 5.15,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.98,
-      "wb_ppp_factor_year": "2025"
-    },
-    "UGA": {
-      "cpi_yoy_pct": 3.58,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 1337.11,
-      "wb_ppp_factor_year": "2025"
-    },
-    "UZB": {
-      "cpi_yoy_pct": 8.8,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 3573.27,
-      "wb_ppp_factor_year": "2025"
-    },
-    "VUT": {
-      "cpi_yoy_pct": 0.66,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 122.24,
-      "wb_ppp_factor_year": "2025"
-    },
-    "PSE": {
-      "cpi_yoy_pct": 9.81,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 0.91,
-      "wb_ppp_factor_year": "2025"
-    },
-    "ZMB": {
-      "cpi_yoy_pct": 13.91,
-      "cpi_yoy_pct_year": "2025",
-      "wb_ppp_factor": 8.39,
-      "wb_ppp_factor_year": "2025"
+      "ppp_adj_gap_pct_vs_usd": -49.03
     }
   },
   "macro_sources": "World Bank WDI (annual) & Eurostat HICP (monthly, EU countries)"
