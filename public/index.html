@@ -3,8 +3,6 @@
 <head>
   <meta name='impact-site-verification' value='ff5b146e-2bd2-413c-b3bd-83e62738f733'>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RateRank — FX Value &amp; Purchasing Power Radar</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -72,6 +70,7 @@
       padding: 0.2rem 0.5rem; border-radius: 999px; background: #0f172a; color: #f8fafc;
     }
     .pill-teal { background: #ccfbf1; color: #115e59; border: 1px solid #99f6e4; }
+    .pill-amber { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
     .pill-eur {
       font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
       padding: 0.1rem 0.36rem; border-radius: 5px; background: #eff6ff; color: #1d4ed8;
@@ -217,7 +216,11 @@
     .meta-box .v { font-size: 0.92rem; font-weight: 700; margin-top: 0.18rem; }
     .meta-box .hint { font-size: 0.76rem; color: var(--muted); margin-top: 0.25rem; line-height: 1.35; font-weight: 400; }
 
-    .partners-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .partners-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.65rem; }
+    .disclosure-note {
+      font-size: 0.8rem; color: var(--ink-2); background: var(--surface-subtle);
+      border: 1px solid var(--line); border-radius: 10px; padding: 0.6rem 0.85rem; margin-bottom: 0.8rem;
+    }
     .partner-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
     .partner-card {
       border: 1px solid var(--line); border-radius: 12px; padding: 0.9rem 1rem;
@@ -227,6 +230,7 @@
     .partner-name { font-weight: 750; font-size: 0.92rem; }
     .partner-copy { font-size: 0.8rem; color: var(--muted); margin: 0.3rem 0 0; }
     .partner-cta { font-size: 0.8rem; font-weight: 700; color: var(--brand-accent); text-decoration: none; }
+    .partner-cta.pending { color: var(--muted); cursor: default; }
 
     .panel-footer {
       display: flex; justify-content: space-between; align-items: center; gap: 0.85rem;
@@ -238,9 +242,11 @@
     .legend-tick { width: 2px; height: 10px; background: #334155; }
 
     .footer {
-      margin-top: 1.4rem; padding: 0.95rem 1.25rem; border-top: 1px solid var(--line);
-      color: var(--muted); font-size: 0.79rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      margin-top: 1.4rem; padding: 1rem 1.25rem; border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 0.79rem; display: flex; flex-direction: column; gap: 0.45rem;
     }
+    .footer-row { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .footer a { color: var(--ink-2); }
     .notice { padding: 1.25rem 1.15rem; color: var(--muted); font-size: 0.9rem; }
 
     dialog {
@@ -363,7 +369,7 @@
       <div class="panel-header" style="padding:0 0 0.65rem; background:none; border-bottom:1px solid var(--line);">
         <div>
           <h2 class="panel-title" id="inspTitle">Destination Context Inspector</h2>
-          <div class="panel-subtitle" id="inspSubtitle">Select any destination row for FX-adjusted PPP gap &amp; notes.</div>
+          <div class="panel-subtitle" id="inspSubtitle">Select any destination row for FX-adjusted PPP gap, macro inflation &amp; notes.</div>
         </div>
         <div style="display:flex; align-items:center; gap:0.5rem;">
           <button class="ghost-btn small" id="copyLinkBtn" type="button">Copy Corridor Link</button>
@@ -382,9 +388,9 @@
           <div class="hint" id="inspBigMacHint">Local menu price from The Economist anchor, converted at today's spot rate.</div>
         </div>
         <div class="meta-box">
-          <div class="k">Carry &amp; Seasonality</div>
+          <div class="k">CPI / HICP &amp; Macro Context</div>
           <div class="v" id="inspCarry">-</div>
-          <div class="hint" id="inspSeason">Select a destination to inspect notes.</div>
+          <div class="hint" id="inspSeason">Select a destination to inspect inflation, sub-indices &amp; notes.</div>
         </div>
       </div>
     </section>
@@ -395,14 +401,30 @@
           <h2 class="panel-title">Built for Remote Workers, Importers &amp; Frequent Flyers</h2>
           <div class="panel-subtitle" id="partnerContext">Disclosed partner tools — rankings remain strictly algorithmic.</div>
         </div>
-        <span class="pill pill-teal">Affiliate Disclosed</span>
+        <span class="pill pill-amber">Ad &middot; Affiliate Links</span>
+      </div>
+      <div class="disclosure-note">
+        <strong>Ad disclosure:</strong> RateRank may earn a commission if you sign up via approved partner links below, at no extra cost to you. Partner relationships never influence algorithmic rankings.
       </div>
       <div class="partner-grid" id="partnerGrid"></div>
     </section>
 
     <footer class="footer" id="methodology">
-      <span>RateRank &middot; Log Z-score hybrid value &amp; 50/200d trend model</span>
-      <span>Reference rates are not executable FX quotes. Big Mac PPP data © The Economist (CC BY 4.0), rolled forward daily with spot FX.</span>
+      <div class="footer-row">
+        <span><strong>&copy; 2026 RateRank</strong> &middot; Log Z-score hybrid value &amp; 50/200d trend model</span>
+        <span>
+          <a href="#methodology" onclick="document.getElementById('openMethodBtn').click(); return false;">Methodology</a>
+          &middot;
+          <a href="mailto:hello@northc.co.uk">Contact</a>
+        </span>
+      </div>
+      <div class="footer-row" style="font-size:0.74rem; line-height:1.45;">
+        <span>
+          <strong>Disclaimer:</strong> Informational purposes only &mdash; not financial, tax, or FX advice; reference rates are not executable FX quotes.
+          <strong>Data Attribution:</strong> FX via Frankfurter API v2; Big Mac PPP &copy; The Economist (CC BY 4.0), rolled forward daily with spot FX; macro series via World Bank WDI &amp; Eurostat HICP.
+          <strong>Privacy:</strong> Watchlist pins stay in your browser (<code>localStorage</code>); aggregate first-party analytics only (no cookies).
+        </span>
+      </div>
     </footer>
   </div>
 
@@ -412,6 +434,7 @@
       <p><strong>FX Score &amp; 1Y Rank:</strong> Computed daily from Frankfurter API v2 reference rates using a log Z-score valuation model, 50/200d trend tags, and 365-day rank distribution.</p>
       <p><strong>Plain-English Verdict:</strong> Combines FX score (is the exchange rate favorable relative to its recent history?) with PPP gap (is local purchasing power cheaper than home?) so you spot contradictions quickly.</p>
       <p><strong>Daily FX-Adjustment (<code>FX-adj</code>):</strong> Between McDonald's survey dates, the local menu price is held constant at the anchor date and re-converted every day using today's spot FX rate from <code>scores.json</code>.</p>
+      <p><strong>Macro Context:</strong> Supplemented monthly via World Bank WDI (annual CPI &amp; private consumption PPP) and Eurostat HICP (EU food/housing inflation) into <code>/data/context.json</code>.</p>
       <p><strong>Individual Eurozone Countries (<code>FX: EUR</code>):</strong> Member countries display their own local Big Mac menu price and PPP gap while sharing the live <code>EUR</code> spot rate, score, trend, and rank.</p>
       <p><strong>Monetisation:</strong> Partner links are clearly labelled and never alter rank order.</p>
       <button class="ghost-btn" id="closeMethodBtn" type="button">Close</button>
@@ -436,28 +459,29 @@
     });
 
     (function () {
-      // Swap these href values with your approved Partnerize (Wise) & Impact (Revolut, Airalo) links
+      // Populate href once approved in Partnerize (Wise) or Impact (Revolut, Airalo).
+      // Leave empty to render a neutral "Pending approval" state instead of an unattributed link.
       const DEFAULT_PARTNERS = [
         {
           name: "Wise Business & Personal",
           disclosure: "Importers / Remote",
           summary: "Mid-market FX transfers and multi-currency accounts for paying overseas suppliers or receiving client invoices.",
           cta: "Compare Wise transfer",
-          href: "https://wise.com/"
+          href: ""
         },
         {
-          name: "Revolut Multi-Currency",
-          disclosure: "Frequent Flyers",
-          summary: "Hold, exchange, and spend abroad across 30+ currencies with built-in FX alerts and travel tools.",
+          name: "Revolut Business",
+          disclosure: "FX & Card Spend",
+          summary: "International transfers, multi-currency balances, and corporate card controls.",
           cta: "Explore Revolut",
-          href: "https://www.revolut.com/"
+          href: ""
         },
         {
           name: "Airalo Global eSIM",
           disclosure: "Nomads / Travel",
           summary: "Instant local data eSIMs in 200+ destinations—skip airport roaming markups the moment you land.",
           cta: "Browse eSIM plans",
-          href: "https://www.airalo.com/"
+          href: ""
         }
       ];
 
@@ -522,6 +546,11 @@
       let BOARD_SORT = { key: "rank", dir: "asc" };
       let SELECTED_DEST = null;
       let WATCHLIST = new Set();
+
+      function trackEvent(name, payload = {}) {
+        window.__rrEvents = window.__rrEvents || [];
+        window.__rrEvents.push({ name, payload, ts: Date.now() });
+      }
 
       try {
         const saved = JSON.parse(localStorage.getItem(WATCH_KEY) || "[]");
@@ -733,6 +762,7 @@
         const displayName = item.name || getName(code);
         const countryObj = item.countryObj || null;
         const ctx = countryObj || (CTX.currencies || {})[code] || {};
+        const ccyCtx = (CTX.currencies || {})[code] || {};
         const spot = row.spot ?? row.rate;
         const ppp = computeRelativePppGap(base, code, countryObj);
         const bm = computeBigMacHomePrice(base, code, spot, countryObj);
@@ -769,8 +799,25 @@
           document.getElementById("inspBigMacHint").textContent = "Local menu price will appear here once update_ppp_proxy.py writes big_mac_local_price.";
         }
 
-        document.getElementById("inspCarry").textContent = ctx.carry_note || (CTX.currencies && CTX.currencies[code] && CTX.currencies[code].carry_note) || "-";
-        document.getElementById("inspSeason").textContent = ctx.seasonality_note || (CTX.currencies && CTX.currencies[code] && CTX.currencies[code].seasonality_note) || "No seasonality note recorded for this destination.";
+        const cpiText = typeof ctx.eu_hicp_all_yoy === "number"
+          ? `EU HICP ${ctx.eu_hicp_all_yoy > 0 ? "+" : ""}${ctx.eu_hicp_all_yoy}% (${ctx.eu_hicp_all_yoy_period || "latest"})`
+          : (typeof ctx.cpi_yoy_pct === "number"
+            ? `CPI ${ctx.cpi_yoy_pct > 0 ? "+" : ""}${ctx.cpi_yoy_pct}% (${ctx.cpi_yoy_pct_year || "latest"})`
+            : (ctx.carry_note || ccyCtx.carry_note || "-"));
+
+        const detailParts = [];
+        if (typeof ctx.eu_hicp_food_yoy === "number") detailParts.push(`Food ${ctx.eu_hicp_food_yoy > 0 ? "+" : ""}${ctx.eu_hicp_food_yoy}%`);
+        if (typeof ctx.eu_hicp_housing_yoy === "number") detailParts.push(`Housing/Rent ${ctx.eu_hicp_housing_yoy > 0 ? "+" : ""}${ctx.eu_hicp_housing_yoy}%`);
+        if (!detailParts.length && typeof ctx.wb_ppp_factor === "number") {
+          detailParts.push(`WB PPP factor ${ctx.wb_ppp_factor} (${ctx.wb_ppp_factor_year || "latest"})`);
+        }
+        const note = ctx.seasonality_note || ccyCtx.seasonality_note;
+        if (note) detailParts.push(note);
+
+        document.getElementById("inspCarry").textContent = cpiText;
+        document.getElementById("inspSeason").textContent = detailParts.length
+          ? detailParts.join(" · ")
+          : "No macro or seasonality note recorded for this destination.";
       }
 
       function renderPartners(base, rows) {
@@ -780,18 +827,29 @@
         document.getElementById("partnerContext").textContent =
           `Home ${base}${topUp.length ? ` · Top UP corridors: ${topUp.join(", ")}` : ""} · Disclosed affiliate links never alter rankings.`;
 
-        grid.innerHTML = partners.map((p) => `
-          <div class="partner-card">
-            <div>
-              <div class="partner-top">
-                <span class="partner-name">${p.name}</span>
-                <span class="tag tag-managed">${p.disclosure || "Partner"}</span>
+        grid.innerHTML = partners.map((p) => {
+          const href = typeof p.href === "string" ? p.href.trim() : "";
+          const hasUrl = /^https?:\/\//i.test(href);
+          const ctaHtml = hasUrl
+            ? `<a class="partner-cta" href="${href}" target="_blank" rel="noopener sponsored nofollow" data-partner="${p.name}">${p.cta || "Learn more"} &rarr;</a>`
+            : `<span class="partner-cta pending">Partner link pending approval</span>`;
+          return `
+            <div class="partner-card">
+              <div>
+                <div class="partner-top">
+                  <span class="partner-name">${p.name}</span>
+                  <span class="tag tag-managed">${p.disclosure || "Partner"}</span>
+                </div>
+                <p class="partner-copy">${p.summary}</p>
               </div>
-              <p class="partner-copy">${p.summary}</p>
+              ${ctaHtml}
             </div>
-            <a class="partner-cta" href="${p.href || "#methodology"}" target="_blank" rel="noopener sponsored">${p.cta || "Learn more"} &rarr;</a>
-          </div>
-        `).join("");
+          `;
+        }).join("");
+
+        grid.querySelectorAll("a[data-partner]").forEach((a) => {
+          a.addEventListener("click", () => trackEvent("partner_clicked", { partner: a.dataset.partner, base }));
+        });
       }
 
       function renderKPIs(rows, base) {
@@ -994,6 +1052,7 @@
               if (WATCHLIST.has(id)) WATCHLIST.delete(id);
               else WATCHLIST.add(id);
               saveWatchlist();
+              trackEvent("watchlist_pinned", { id, base });
               renderDestinations();
             });
           });
@@ -1001,6 +1060,7 @@
           wrap.querySelectorAll(".dest-row").forEach((tr) => {
             tr.addEventListener("click", () => {
               SELECTED_DEST = tr.getAttribute("data-row-id");
+              trackEvent("dest_inspected", { id: SELECTED_DEST, base });
               renderDestinations();
             });
           });
@@ -1108,6 +1168,7 @@
               if (code && select.querySelector(`option[value="${code}"]`)) {
                 select.value = code;
                 SELECTED_DEST = null;
+                trackEvent("base_changed", { base: code, source: "leaderboard" });
                 renderDestinations();
               }
             });
@@ -1184,7 +1245,11 @@
 
         if (urlDest) SELECTED_DEST = urlDest;
 
-        select.addEventListener("change", () => { SELECTED_DEST = null; renderDestinations(); });
+        select.addEventListener("change", () => {
+          SELECTED_DEST = null;
+          trackEvent("base_changed", { base: select.value, source: "dropdown" });
+          renderDestinations();
+        });
         document.getElementById("destFilter").addEventListener("input", renderDestinations);
         document.getElementById("boardFilter").addEventListener("input", renderLeaderboard);
 
