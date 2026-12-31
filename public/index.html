@@ -822,13 +822,29 @@
 
         if (!spotNum || Number.isNaN(spotNum) || spotNum <= 0) {
           document.getElementById("convertResult").textContent = "Spot rate unavailable";
+          document.getElementById("convertRateHint").textContent = "Indicative EOD reference rate unavailable.";
           document.getElementById("budgetTranslation").textContent = "Cannot convert or translate without a spot FX rate.";
         } else {
           const converted = amount * spotNum;
+          const reciprocal = 1 / spotNum;
+          const pctShortcut = Math.round(reciprocal * 100);
+
+          // Format a clean mental-math shortcut for any magnitude (e.g. USD vs JPY/VND)
+          let quickRule = "";
+          if (reciprocal >= 0.05 && reciprocal <= 2) {
+            quickRule = `Menu math: multiply ${code} prices by ~${reciprocal.toFixed(2)} (take ~${pctShortcut}%)`;
+          } else if (reciprocal > 2) {
+            quickRule = `Menu math: multiply ${code} prices by ~${reciprocal.toLocaleString("en-GB", { maximumFractionDigits: 1 })}`;
+          } else {
+            const perUnit = Math.round(spotNum);
+            quickRule = `Menu math: divide ${code} prices by ~${perUnit.toLocaleString("en-GB")}`;
+          }
+
           document.getElementById("convertResult").textContent =
             `${formatMoney(amount, base)} ≈ ${formatMoney(converted, code)}`;
-          document.getElementById("convertRateHint").textContent =
-            `Reference EOD rate: 1 ${base} = ${formatSpot(spotNum)} ${code} (not an executable quote).`;
+          document.getElementById("convertRateHint").innerHTML =
+            `1 ${base} = <strong>${formatSpot(spotNum)} ${code}</strong> &middot; 1 ${code} = <strong>${formatSpot(reciprocal)} ${base}</strong><br>` +
+            `<span style="color:var(--brand-accent);font-weight:600;">${quickRule}</span>`;
 
           if (ppp && typeof ppp.rel === "number" && (100 + ppp.rel) > 15) {
             const equivHome = amount * (100 / (100 + ppp.rel));
@@ -859,7 +875,7 @@
           a.addEventListener("click", () => trackEvent("converter_broker_clicked", { partner: a.dataset.partner, base, dest: code, amount }));
         });
       }
-
+      
       function renderInspector(base, item) {
         if (!item) return;
         const row = item.r || item;
