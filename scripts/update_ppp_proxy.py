@@ -1,64 +1,74 @@
+import csv
+import io
 import json
+import urllib.request
 from pathlib import Path
 
 SCORES_PATH = Path("public/data/scores.json")
 CONTEXT_PATH = Path("public/data/context.json")
+BIG_MAC_URL = "https://raw.githubusercontent.com/TheEconomist/big-mac-data/master/output-data/big-mac-raw-index.csv"
 
-
-def extract_usd_spots(scores: dict) -> dict[str, float]:
-    spots = {"USD": 1.0}
-    maps = [
-        scores.get("rankings"),
-        scores.get("by_base"),
-        scores.get("destinations"),
-        scores.get("scores_by_base"),
-    ]
-    usd_rows = None
-    for m in maps:
-        if isinstance(m, dict) and isinstance(m.get("USD"), list):
-            usd_rows = m["USD"]
-            break
-    if not usd_rows:
-        return spots
-
-    for row in usd_rows:
-        if not isinstance(row, dict):
+def fetch_latest_big_mac():
+    with urllib.request.urlopen(BIG_MAC_URL, timeout=15) as resp:
+        text = resp.read().decode("utf-8")
+    rows = list(csv.DictReader(io.StringIO(text)))
+    latest_date = max(r["date"] for r in rows if r.get("date"))
+    by_ccy = {}
+    for r in rows:
+        if r["date"] != latest_date:
             continue
-        code = row.get("code") or row.get("currency") or row.get("ccy")
-        rate = row.get("spot") if row.get("spot") is not None else row.get("rate")
-        if code and isinstance(rate, (int, float)) and rate > 0:
-            spots[str(code).upper()] = float(rate)
-    return spots
+        ccy = r["currency_code"].strip().upper()
+        try:
+            dollar_ex = float(r["dollar_ex"])
+            usd_raw = float(r["USD_raw"])
+        except (TypeError, ValueError):
+            continue
+        # For EUR, The Economist has individual countries + aggregate EUZ
+        if ccy == "EUR" and r["iso_a3"] != "EUZ":
+            continue
+        by_ccy[ccy] = {
+            "dollar_ex_anchor": dollar_ex,
+            "ppp_gap_pct_vs_usd": round(usd_raw * 100, 2),
+        }
+    return latest_date, by_ccy
 
-
-def main() -> None:
+def main():
     scores = json.loads(SCORES_PATH.read_text(encoding="utf-8"))
-    ctx = json.loads(CONTEXT_PATH.read_text(encoding="utf-8"))
+    ctx = (
+        json.loads(CONTEXT_PATH.read_text(encoding="utf-8"))
+        if CONTEXT_PATH.exists()
+        else {"currencies": {}, "partners": []}
+    )
 
-    as_of = str(scores.get("as_of") or scores.get("date") or "")[:10]
-    spots = extract_usd_spots(scores)
+    usd_pairs = {
+        row["currency"]: float(row["spot"])
+        for row in scores.get("pairs", {}).get("USD", [])
+        if row.get("spot")
+    }
+    usd_pairs["USD"] = 1.0
+
+    anchor_date, big_mac = fetch_latest_big_mac()
     currencies = ctx.setdefault("currencies", {})
 
-    updated = 0
-    for code, entry in currencies.items():
-        if not isinstance(entry, dict):
-            continue
-        regime = str(entry.get("regime") or "").lower()
-        ppp_rate = entry.get("ppp_implied_rate_per_usd")
-        spot_rate = spots.get(code.upper())
+    for ccy, info in big_mac.items():
+        entry = currencies.setdefault(ccy, {})
+        anchor_ex = info["dollar_ex_anchor"]
+        anchor_gap_pct = info["ppp_gap_pct_vs_usd"]
 
-        if regime == "controls" or not isinstance(ppp_rate, (int, float)) or ppp_rate <= 0 or not spot_rate:
-            entry["ppp_adj_gap_pct_vs_usd"] = None
-            continue
+        entry["ppp_gap_pct_vs_usd"] = anchor_gap_pct
+        entry["big_mac_anchor_fx"] = anchor_ex
 
-        gap_pct = (spot_rate / float(ppp_rate) - 1.0) * 100.0
-        entry["ppp_adj_gap_pct_vs_usd"] = round(gap_pct, 1)
-        updated += 1
+        spot_today = usd_pairs.get(ccy)
+        if spot_today and anchor_ex > 0:
+            adj_factor = (1.0 + anchor_gap_pct / 100.0) / (spot_today / anchor_ex)
+            entry["ppp_adj_gap_pct_vs_usd"] = round((adj_factor - 1.0) * 100.0, 2)
 
-    ctx["ppp_adj_as_of"] = as_of
-    CONTEXT_PATH.write_text(json.dumps(ctx, indent=2) + "\n", encoding="utf-8")
-    print(f"Updated FX-adjusted PPP proxy for {updated} currencies (as_of={as_of}).")
+    ctx["ppp_anchor_date"] = anchor_date
+    ctx["ppp_adj_as_of"] = scores.get("data_end_date", "")
+    ctx["ppp_source"] = "The Economist Big Mac Index (CC BY 4.0), FX-adjusted daily"
 
+    CONTEXT_PATH.write_text(json.dumps(ctx, indent=2), encoding="utf-8")
+    print(f"Updated {len(big_mac)} Big Mac currencies (anchor {anchor_date}, FX as of {ctx['ppp_adj_as_of']}).")
 
 if __name__ == "__main__":
     main()
