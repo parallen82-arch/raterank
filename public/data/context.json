@@ -1,32 +1,293 @@
 {
   "ppp_anchor": "USD",
-  "ppp_anchor_date": "2026-07",
-  "ppp_source": "Big Mac / PPP Anchor (FX-adjusted daily)",
+  "ppp_anchor_date": "2026-07-01",
+  "ppp_source": "The Economist Big Mac Index (CC BY 4.0), FX-adjusted daily",
   "currencies": {
     "USD": {
       "regime": "floating",
       "ppp_implied_rate_per_usd": 1.0,
-      "ppp_gap_pct_vs_usd": 0,
+      "ppp_gap_pct_vs_usd": 0.0,
       "carry_note": "Benchmark funding rate",
-      "seasonality_note": "Year-round demand"
+      "seasonality_note": "Year-round demand",
+      "big_mac_anchor_fx": 1.0,
+      "ppp_adj_gap_pct_vs_usd": 0.0
     },
     "GBP": {
       "regime": "floating",
       "ppp_implied_rate_per_usd": 0.74,
       "carry_note": "Mid-tier policy rate",
-      "seasonality_note": "Peak UK outbound Jul-Aug & Dec"
+      "seasonality_note": "Peak UK outbound Jul-Aug & Dec",
+      "ppp_gap_pct_vs_usd": 18.98,
+      "big_mac_anchor_fx": 0.74187,
+      "ppp_adj_gap_pct_vs_usd": 12.37
     },
     "EUR": {
       "regime": "floating",
       "ppp_implied_rate_per_usd": 0.88,
       "carry_note": "Moderate yield",
-      "seasonality_note": "Peak Med travel Jun-Sep"
+      "seasonality_note": "Peak Med travel Jun-Sep",
+      "ppp_gap_pct_vs_usd": 13.81,
+      "big_mac_anchor_fx": 0.87439,
+      "ppp_adj_gap_pct_vs_usd": 5.7
     },
     "HKD": {
       "regime": "peg",
       "ppp_implied_rate_per_usd": 4.28,
       "carry_note": "USD Linked Exchange Rate (7.75-7.85)",
-      "seasonality_note": "Oct-Mar cooler season"
+      "seasonality_note": "Oct-Mar cooler season",
+      "ppp_gap_pct_vs_usd": -47.7,
+      "big_mac_anchor_fx": 7.83895,
+      "ppp_adj_gap_pct_vs_usd": -47.75
+    },
+    "ARS": {
+      "ppp_gap_pct_vs_usd": -5.04,
+      "big_mac_anchor_fx": 1472.98605,
+      "ppp_adj_gap_pct_vs_usd": -14.11
+    },
+    "AUD": {
+      "ppp_gap_pct_vs_usd": -4.35,
+      "big_mac_anchor_fx": 1.42867347667691,
+      "ppp_adj_gap_pct_vs_usd": -11.37
+    },
+    "AZN": {
+      "ppp_gap_pct_vs_usd": -31.44,
+      "big_mac_anchor_fx": 1.7,
+      "ppp_adj_gap_pct_vs_usd": -31.45
+    },
+    "BHD": {
+      "ppp_gap_pct_vs_usd": -23.25,
+      "big_mac_anchor_fx": 0.37705,
+      "ppp_adj_gap_pct_vs_usd": -23.04
+    },
+    "BRL": {
+      "ppp_gap_pct_vs_usd": -24.35,
+      "big_mac_anchor_fx": 5.07935,
+      "ppp_adj_gap_pct_vs_usd": -32.38
+    },
+    "CAD": {
+      "ppp_gap_pct_vs_usd": -6.52,
+      "big_mac_anchor_fx": 1.40515,
+      "ppp_adj_gap_pct_vs_usd": -8.87
+    },
+    "CLP": {
+      "ppp_gap_pct_vs_usd": -13.05,
+      "big_mac_anchor_fx": 922.715,
+      "ppp_adj_gap_pct_vs_usd": -21.7
+    },
+    "CNY": {
+      "ppp_gap_pct_vs_usd": -37.08,
+      "big_mac_anchor_fx": 6.7708,
+      "ppp_adj_gap_pct_vs_usd": -36.08
+    },
+    "COP": {
+      "ppp_gap_pct_vs_usd": 28.67,
+      "big_mac_anchor_fx": 3236.28,
+      "ppp_adj_gap_pct_vs_usd": 21.19
+    },
+    "CRC": {
+      "ppp_gap_pct_vs_usd": 12.47,
+      "big_mac_anchor_fx": 450.28,
+      "ppp_adj_gap_pct_vs_usd": 13.21
+    },
+    "CZK": {
+      "ppp_gap_pct_vs_usd": -12.63,
+      "big_mac_anchor_fx": 21.1625,
+      "ppp_adj_gap_pct_vs_usd": -19.88
+    },
+    "DKK": {
+      "ppp_gap_pct_vs_usd": 13.14,
+      "big_mac_anchor_fx": 6.5366,
+      "ppp_adj_gap_pct_vs_usd": 5.04
+    },
+    "EGP": {
+      "ppp_gap_pct_vs_usd": -53.86,
+      "big_mac_anchor_fx": 50.53,
+      "ppp_adj_gap_pct_vs_usd": -56.45
+    },
+    "GTQ": {
+      "ppp_gap_pct_vs_usd": -28.26,
+      "big_mac_anchor_fx": 7.6199,
+      "ppp_adj_gap_pct_vs_usd": -28.71
+    },
+    "HNL": {
+      "ppp_gap_pct_vs_usd": -16.52,
+      "big_mac_anchor_fx": 26.77,
+      "ppp_adj_gap_pct_vs_usd": -16.78
+    },
+    "HUF": {
+      "ppp_gap_pct_vs_usd": -14.83,
+      "big_mac_anchor_fx": 313.352,
+      "ppp_adj_gap_pct_vs_usd": -22.16
+    },
+    "INR": {
+      "ppp_gap_pct_vs_usd": -60.54,
+      "big_mac_anchor_fx": 96.26375,
+      "ppp_adj_gap_pct_vs_usd": -59.4
+    },
+    "IDR": {
+      "ppp_gap_pct_vs_usd": -61.73,
+      "big_mac_anchor_fx": 18065.0,
+      "ppp_adj_gap_pct_vs_usd": -62.59
+    },
+    "ILS": {
+      "ppp_gap_pct_vs_usd": 23.29,
+      "big_mac_anchor_fx": 2.9993,
+      "ppp_adj_gap_pct_vs_usd": 11.22
+    },
+    "JPY": {
+      "ppp_gap_pct_vs_usd": -50.42,
+      "big_mac_anchor_fx": 162.135,
+      "ppp_adj_gap_pct_vs_usd": -50.56
+    },
+    "JOD": {
+      "ppp_gap_pct_vs_usd": -43.31,
+      "big_mac_anchor_fx": 0.709,
+      "ppp_adj_gap_pct_vs_usd": -43.31
+    },
+    "KWD": {
+      "ppp_gap_pct_vs_usd": -27.28,
+      "big_mac_anchor_fx": 0.3095,
+      "ppp_adj_gap_pct_vs_usd": -27.78
+    },
+    "LBP": {
+      "ppp_gap_pct_vs_usd": -13.82,
+      "big_mac_anchor_fx": 89550.0,
+      "ppp_adj_gap_pct_vs_usd": -14.0
+    },
+    "MYR": {
+      "ppp_gap_pct_vs_usd": -42.64,
+      "big_mac_anchor_fx": 4.078,
+      "ppp_adj_gap_pct_vs_usd": -43.87
+    },
+    "MXN": {
+      "ppp_gap_pct_vs_usd": 0.79,
+      "big_mac_anchor_fx": 17.386,
+      "ppp_adj_gap_pct_vs_usd": -12.17
+    },
+    "MDL": {
+      "ppp_gap_pct_vs_usd": -26.71,
+      "big_mac_anchor_fx": 17.55,
+      "ppp_adj_gap_pct_vs_usd": -31.44
+    },
+    "NZD": {
+      "ppp_gap_pct_vs_usd": -17.43,
+      "big_mac_anchor_fx": 1.71335560695622,
+      "ppp_adj_gap_pct_vs_usd": -24.19
+    },
+    "NIO": {
+      "ppp_gap_pct_vs_usd": -17.91,
+      "big_mac_anchor_fx": 36.6243,
+      "ppp_adj_gap_pct_vs_usd": -17.91
+    },
+    "NOK": {
+      "ppp_gap_pct_vs_usd": 29.47,
+      "big_mac_anchor_fx": 9.68565,
+      "ppp_adj_gap_pct_vs_usd": 25.37
+    },
+    "OMR": {
+      "ppp_gap_pct_vs_usd": -36.12,
+      "big_mac_anchor_fx": 0.38505,
+      "ppp_adj_gap_pct_vs_usd": -36.03
+    },
+    "PKR": {
+      "ppp_gap_pct_vs_usd": -37.52,
+      "big_mac_anchor_fx": 277.925,
+      "ppp_adj_gap_pct_vs_usd": -37.14
+    },
+    "PEN": {
+      "ppp_gap_pct_vs_usd": -19.75,
+      "big_mac_anchor_fx": 3.3857,
+      "ppp_adj_gap_pct_vs_usd": -22.46
+    },
+    "PHP": {
+      "ppp_gap_pct_vs_usd": -55.95,
+      "big_mac_anchor_fx": 61.685,
+      "ppp_adj_gap_pct_vs_usd": -57.71
+    },
+    "PLN": {
+      "ppp_gap_pct_vs_usd": -0.03,
+      "big_mac_anchor_fx": 3.77915,
+      "ppp_adj_gap_pct_vs_usd": -9.67
+    },
+    "QAR": {
+      "ppp_gap_pct_vs_usd": -20.52,
+      "big_mac_anchor_fx": 3.641,
+      "ppp_adj_gap_pct_vs_usd": -20.5
+    },
+    "RON": {
+      "ppp_gap_pct_vs_usd": -35.61,
+      "big_mac_anchor_fx": 4.58165,
+      "ppp_adj_gap_pct_vs_usd": -41.49
+    },
+    "SAR": {
+      "ppp_gap_pct_vs_usd": -18.65,
+      "big_mac_anchor_fx": 3.755,
+      "ppp_adj_gap_pct_vs_usd": -18.54
+    },
+    "SGD": {
+      "ppp_gap_pct_vs_usd": -7.16,
+      "big_mac_anchor_fx": 1.29005,
+      "ppp_adj_gap_pct_vs_usd": -7.96
+    },
+    "ZAR": {
+      "ppp_gap_pct_vs_usd": -43.96,
+      "big_mac_anchor_fx": 16.325,
+      "ppp_adj_gap_pct_vs_usd": -48.91
+    },
+    "KRW": {
+      "ppp_gap_pct_vs_usd": -38.33,
+      "big_mac_anchor_fx": 1485.9,
+      "ppp_adj_gap_pct_vs_usd": -31.26
+    },
+    "SEK": {
+      "ppp_gap_pct_vs_usd": 15.14,
+      "big_mac_anchor_fx": 9.63495,
+      "ppp_adj_gap_pct_vs_usd": 4.92
+    },
+    "CHF": {
+      "ppp_gap_pct_vs_usd": 45.37,
+      "big_mac_anchor_fx": 0.80735,
+      "ppp_adj_gap_pct_vs_usd": 35.25
+    },
+    "TWD": {
+      "ppp_gap_pct_vs_usd": -61.04,
+      "big_mac_anchor_fx": 32.1875,
+      "ppp_adj_gap_pct_vs_usd": -62.08
+    },
+    "THB": {
+      "ppp_gap_pct_vs_usd": -35.44,
+      "big_mac_anchor_fx": 33.62,
+      "ppp_adj_gap_pct_vs_usd": -36.15
+    },
+    "TRY": {
+      "ppp_gap_pct_vs_usd": 11.11,
+      "big_mac_anchor_fx": 47.0275,
+      "ppp_adj_gap_pct_vs_usd": 1.03
+    },
+    "UAH": {
+      "ppp_gap_pct_vs_usd": -46.37,
+      "big_mac_anchor_fx": 44.6702,
+      "ppp_adj_gap_pct_vs_usd": -47.06
+    },
+    "AED": {
+      "ppp_gap_pct_vs_usd": -16.83,
+      "big_mac_anchor_fx": 3.67285,
+      "ppp_adj_gap_pct_vs_usd": -16.82
+    },
+    "UYU": {
+      "ppp_gap_pct_vs_usd": 43.7,
+      "big_mac_anchor_fx": 40.165,
+      "ppp_adj_gap_pct_vs_usd": 39.35
+    },
+    "VES": {
+      "ppp_gap_pct_vs_usd": -27.54,
+      "big_mac_anchor_fx": 724.8398,
+      "ppp_adj_gap_pct_vs_usd": -44.7
+    },
+    "VND": {
+      "ppp_gap_pct_vs_usd": -53.46,
+      "big_mac_anchor_fx": 26255.5,
+      "ppp_adj_gap_pct_vs_usd": -52.95
     }
   },
   "partners": [
@@ -54,5 +315,6 @@
       "cta": "Methodology",
       "href": "#methodology"
     }
-  ]
+  ],
+  "ppp_adj_as_of": "2026-12-31"
 }
