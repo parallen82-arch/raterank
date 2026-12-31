@@ -12,6 +12,36 @@ WB_INDICATORS = {
     "wb_ppp_factor": "PA.NUS.PRVT.PP",
 }
 
+# Primary ISO-3 country mapping for FX currency rows so the main table & Inspector show CPI/PPP
+CURRENCY_TO_ISO3 = {
+    "AUD": "AUS",
+    "BRL": "BRA",
+    "CAD": "CAN",
+    "CHF": "CHE",
+    "CNY": "CHN",
+    "CZK": "CZE",
+    "DKK": "DNK",
+    "EUR": "DEU",
+    "GBP": "GBR",
+    "HKD": "HKG",
+    "HUF": "HUN",
+    "IDR": "IDN",
+    "ILS": "ISR",
+    "INR": "IND",
+    "JPY": "JPN",
+    "KRW": "KOR",
+    "MXN": "MEX",
+    "NOK": "NOR",
+    "NZD": "NZL",
+    "PLN": "POL",
+    "SEK": "SWE",
+    "SGD": "SGP",
+    "THB": "THA",
+    "TRY": "TUR",
+    "USD": "USA",
+    "ZAR": "ZAF",
+}
+
 # ISO-2 -> ISO-3 mapping for Eurozone countries in Eurostat HICP
 EUROSTAT_TO_ISO3 = {
     "AT": "AUT", "BE": "BEL", "HR": "HRV", "CY": "CYP", "EE": "EST",
@@ -31,7 +61,7 @@ EUROSTAT_COICOP = {
 def fetch_json(url: str, timeout: int = 20):
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "RateRank-MacroUpdater/1.1"},
+        headers={"User-Agent": "RateRank-MacroUpdater/1.2"},
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
@@ -119,6 +149,26 @@ def load_existing_context() -> dict:
         return {"currencies": {}, "countries": {}, "partners": []}
 
 
+def sync_currencies_from_countries(ctx: dict):
+    countries = ctx.get("countries", {})
+    currencies = ctx.setdefault("currencies", {})
+    fields = [
+        "cpi_yoy_pct", "cpi_yoy_pct_year",
+        "wb_ppp_factor", "wb_ppp_factor_year",
+        "eu_hicp_all_yoy", "eu_hicp_all_yoy_period",
+        "eu_hicp_food_yoy", "eu_hicp_food_yoy_period",
+        "eu_hicp_housing_yoy", "eu_hicp_housing_yoy_period",
+    ]
+    for ccy, iso3 in CURRENCY_TO_ISO3.items():
+        c_entry = countries.get(iso3)
+        if not isinstance(c_entry, dict):
+            continue
+        ccy_entry = currencies.setdefault(ccy, {})
+        for field in fields:
+            if field in c_entry:
+                ccy_entry[field] = c_entry[field]
+
+
 def main():
     ctx = load_existing_context()
     countries = ctx["countries"]
@@ -153,6 +203,7 @@ def main():
         except Exception as exc:
             print(f"Warning: Eurostat {coicop} failed ({exc}); preserving existing values.")
 
+    sync_currencies_from_countries(ctx)
     ctx["macro_sources"] = "World Bank WDI (annual) & Eurostat HICP (monthly, EU countries)"
 
     if wb_updated > 0 or eu_updated > 0 or not CONTEXT_PATH.exists():
