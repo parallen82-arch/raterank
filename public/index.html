@@ -389,6 +389,7 @@
       <p><strong>FX Score &amp; 1Y Rank:</strong> Computed daily from Frankfurter API v2 reference rates using a log Z-score valuation model, 50/200d trend tags, and 365-day rank distribution.</p>
       <p><strong>How to read PPP / Big Mac Gap:</strong> Uses <em>The Economist</em>'s semi-annual Big Mac survey as a simple purchasing-power benchmark. A <strong>negative</strong> value (e.g. <code>-31%</code> for Peru) means a Big Mac costs ~31% less there than at home after converting at today's exchange rate — more buying power for your currency. A <strong>positive</strong> value (e.g. <code>+20%</code> for Switzerland) means it costs ~20% more.</p>
       <p><strong>Daily FX-Adjustment (<code>FX-adj</code>):</strong> Between McDonald's survey dates, the local menu price is held constant at the anchor date and re-converted every day using today's spot FX rate from <code>scores.json</code>. If a destination currency weakens against your home currency, its converted burger price and PPP gap fall automatically.</p>
+      <p><strong>Individual Eurozone Countries:</strong> When country-level Big Mac data is present in <code>context.json</code>, Eurozone rows expand into individual member countries sharing the live <code>EUR</code> spot rate, score, trend, and rank.</p>
       <p><strong>Monetisation:</strong> Affiliate/partner slots are clearly labelled and never alter rank order.</p>
       <button class="ghost-btn" id="closeMethodBtn" type="button">Close</button>
     </div>
@@ -464,7 +465,7 @@
       const TREND_ORDER = { UP: 1, FLAT: 0, DOWN: -1 };
 
       let DATA = null;
-      let CTX = { currencies: {}, partners: [], ppp_anchor_date: "", ppp_adj_as_of: "", ppp_source: "" };
+      let CTX = { currencies: {}, countries: {}, partners: [], ppp_anchor_date: "", ppp_adj_as_of: "", ppp_source: "" };
       let LEADERBOARD_TRENDS = {};
       let DEST_TREND_FILTER = "ALL";
       let BOARD_TREND_FILTER = "ALL";
@@ -543,9 +544,9 @@
         return out;
       }
 
-      function computeRelativePppGap(base, dest) {
+      function computeRelativePppGap(base, dest, countryObj = null) {
         const cMap = CTX.currencies || {};
-        const d = cMap[dest];
+        const d = countryObj || cMap[dest];
         if (!d) return null;
 
         const dGap = typeof d.ppp_adj_gap_pct_vs_usd === "number"
@@ -570,8 +571,8 @@
         };
       }
 
-      function computeBigMacHomePrice(base, dest, spotRate) {
-        const d = (CTX.currencies || {})[dest];
+      function computeBigMacHomePrice(base, dest, spotRate, countryObj = null) {
+        const d = countryObj || (CTX.currencies || {})[dest];
         if (!d || typeof d.big_mac_local_price !== "number") return null;
         const spot = Number(spotRate);
         if (!spot || Number.isNaN(spot) || spot <= 0) return null;
@@ -640,33 +641,36 @@
         `;
       }
 
-      function renderInspector(base, row) {
-        if (!row) return;
-        const code = getCode(row);
-        const ctx = (CTX.currencies || {})[code] || {};
+      function renderInspector(base, item) {
+        if (!item) return;
+        const row = item.r || item;
+        const code = item.code || getCode(row);
+        const displayName = item.name || getName(code);
+        const countryObj = item.countryObj || null;
+        const ctx = countryObj || (CTX.currencies || {})[code] || {};
         const spot = row.spot ?? row.rate;
-        const ppp = computeRelativePppGap(base, code);
-        const bm = computeBigMacHomePrice(base, code, spot);
+        const ppp = computeRelativePppGap(base, code, countryObj);
+        const bm = computeBigMacHomePrice(base, code, spot, countryObj);
 
-        document.getElementById("inspTitle").textContent = `${getName(code)} (${code}) vs ${base}`;
-        document.getElementById("inspSubtitle").textContent = `Spot ${formatSpot(spot)} · Score ${formatScore(row.score ?? 0)}`;
-        document.getElementById("inspPairBadge").textContent = `${base} / ${code}`;
+        document.getElementById("inspTitle").textContent = `${displayName} (${code}) vs ${base}`;
+        document.getElementById("inspSubtitle").textContent = `Spot ${formatSpot(spot)} · Score ${formatScore(row.score ?? 0)}${countryObj ? " · EUR FX bloc" : ""}`;
+        document.getElementById("inspPairBadge").textContent = countryObj ? `${base} / ${code} (${countryObj.iso_a3})` : `${base} / ${code}`;
 
         if (ppp) {
           document.getElementById("inspPpp").textContent = `${ppp.rel > 0 ? "+" : ""}${ppp.rel}% vs ${base} (${ppp.label})`;
           if (ppp.rel < 0) {
             document.getElementById("inspPppHint").textContent =
-              `At today's exchange rate, a Big Mac costs ~${Math.abs(ppp.rel)}% less in ${getName(code)} than in ${getName(base)} (more buying power for ${base}).`;
+              `At today's exchange rate, a Big Mac costs ~${Math.abs(ppp.rel)}% less in ${displayName} than in ${getName(base)} (more buying power for ${base}).`;
           } else if (ppp.rel > 0) {
             document.getElementById("inspPppHint").textContent =
-              `At today's exchange rate, a Big Mac costs ~${ppp.rel}% more in ${getName(code)} than in ${getName(base)} (less buying power for ${base}).`;
+              `At today's exchange rate, a Big Mac costs ~${ppp.rel}% more in ${displayName} than in ${getName(base)} (less buying power for ${base}).`;
           } else {
             document.getElementById("inspPppHint").textContent =
               `Roughly at parity with ${getName(base)} after converting at today's spot rate.`;
           }
         } else {
           document.getElementById("inspPpp").textContent = "Not imported";
-          document.getElementById("inspPppHint").textContent = "This currency is not in The Economist's Big Mac survey.";
+          document.getElementById("inspPppHint").textContent = "This destination is not in The Economist's Big Mac survey.";
         }
 
         if (bm) {
@@ -679,8 +683,8 @@
           document.getElementById("inspBigMacHint").textContent = "Local menu price will appear here once update_ppp_proxy.py writes big_mac_local_price.";
         }
 
-        document.getElementById("inspCarry").textContent = ctx.carry_note || "-";
-        document.getElementById("inspSeason").textContent = ctx.seasonality_note || "No seasonality note recorded for this currency.";
+        document.getElementById("inspCarry").textContent = ctx.carry_note || (CTX.currencies && CTX.currencies[code] && CTX.currencies[code].carry_note) || "-";
+        document.getElementById("inspSeason").textContent = ctx.seasonality_note || (CTX.currencies && CTX.currencies[code] && CTX.currencies[code].seasonality_note) || "No seasonality note recorded for this destination.";
       }
 
       function renderPartners(base, rows) {
@@ -744,22 +748,51 @@
           renderKPIs(allRows, base);
           renderPartners(base, allRows);
 
+          const eurCountries = Object.values(CTX.countries || {}).filter((c) => c && c.currency === "EUR");
+          const expandedRows = [];
+          allRows.forEach((r, idx) => {
+            const code = getCode(r);
+            const rank = idx + 1;
+            if (code === "EUR" && eurCountries.length > 0) {
+              eurCountries.forEach((c) => {
+                expandedRows.push({
+                  r,
+                  rank,
+                  rowId: `${code}:${c.iso_a3}`,
+                  code,
+                  name: c.name || getName(code),
+                  countryObj: c
+                });
+              });
+            } else {
+              expandedRows.push({
+                r,
+                rank,
+                rowId: code,
+                code,
+                name: getName(code),
+                countryObj: null
+              });
+            }
+          });
+
           const maxAbs = Math.max(1, ...allRows.map((r) => Math.abs(Number(r.score ?? r.avg_score ?? 0))));
-          const enriched = allRows
-            .map((r, idx) => {
-              const code = getCode(r);
+          const enriched = expandedRows
+            .map(({ r, rank, rowId, code, name, countryObj }) => {
               const spotRaw = r.spot ?? r.rate ?? r.fx_rate;
               const spotNum = spotRaw !== undefined && spotRaw !== null && spotRaw !== "" && !Number.isNaN(Number(spotRaw)) ? Number(spotRaw) : null;
               const scoreNum = r.score ?? r.avg_score;
               const score = scoreNum !== undefined && scoreNum !== null && !Number.isNaN(Number(scoreNum)) ? Number(scoreNum) : 0;
               const trend = String(r.momentum ?? r.trend ?? r.direction ?? "FLAT").toUpperCase();
-              const ppp = computeRelativePppGap(base, code);
-              const bm = computeBigMacHomePrice(base, code, spotNum);
+              const ppp = computeRelativePppGap(base, code, countryObj);
+              const bm = computeBigMacHomePrice(base, code, spotNum, countryObj);
               return {
                 r,
-                rank: idx + 1,
+                rank,
+                rowId,
                 code,
-                name: getName(code),
+                name,
+                countryObj,
                 spot: spotNum,
                 score,
                 trend,
@@ -767,10 +800,11 @@
                 bm
               };
             })
-            .filter(({ code, name, trend }) => {
+            .filter(({ code, name, countryObj, trend }) => {
               if (DEST_TREND_FILTER !== "ALL" && trend !== DEST_TREND_FILTER) return false;
               if (!query) return true;
-              return code.toLowerCase().includes(query) || name.toLowerCase().includes(query);
+              const iso = countryObj && countryObj.iso_a3 ? String(countryObj.iso_a3).toLowerCase() : "";
+              return code.toLowerCase().includes(query) || name.toLowerCase().includes(query) || iso.includes(query);
             });
 
           enriched.sort((a, b) => {
@@ -787,7 +821,7 @@
               case "yearRank": cmp = compareNullable(a.rank, b.rank, DEST_SORT.dir); break;
               default: cmp = compareNullable(a.rank, b.rank, "asc");
             }
-            return cmp !== 0 ? cmp : a.rank - b.rank;
+            return cmp !== 0 ? cmp : a.name.localeCompare(b.name);
           });
 
           if (!enriched.length) {
@@ -795,8 +829,8 @@
             return;
           }
 
-          if (!SELECTED_DEST || !enriched.some(({ code }) => code === SELECTED_DEST)) {
-            SELECTED_DEST = enriched[0].code;
+          if (!SELECTED_DEST || !enriched.some(({ rowId }) => rowId === SELECTED_DEST)) {
+            SELECTED_DEST = enriched[0].rowId;
           }
 
           let html = `
@@ -817,7 +851,8 @@
               <tbody>
           `;
 
-          enriched.forEach(({ r, rank, code, name, spot, score, trend, ppp, bm }) => {
+          enriched.forEach((item) => {
+            const { r, rank, rowId, code, name, spot, score, trend, ppp, bm } = item;
             const isPos = score >= 0;
             const barPct = Math.min(100, (Math.abs(score) / maxAbs) * 100);
 
@@ -828,10 +863,10 @@
             const pppText = ppp
               ? `<span class="num ${ppp.rel <= 0 ? "pos" : "neg"}" title="${ppp.rel <= 0 ? Math.abs(ppp.rel) + "% cheaper than " + base : ppp.rel + "% pricier than " + base} (${ppp.label})">${ppp.rel > 0 ? "+" : ""}${ppp.rel}%</span>`
               : '<span class="muted-cell">-</span>';
-            const selected = code === SELECTED_DEST;
+            const selected = rowId === SELECTED_DEST;
 
             html += `
-              <tr class="dest-row ${selected ? "selected" : ""}" data-code="${code}">
+              <tr class="dest-row ${selected ? "selected" : ""}" data-row-id="${rowId}">
                 <td class="num">${rank}</td>
                 <td>${name}</td>
                 <td><span class="code-cell">${code || "-"}</span></td>
@@ -852,8 +887,8 @@
 
           wrap.innerHTML = `${html}</tbody></table>`;
 
-          const activeRow = enriched.find(({ code }) => code === SELECTED_DEST)?.r || enriched[0].r;
-          renderInspector(base, activeRow);
+          const activeItem = enriched.find(({ rowId }) => rowId === SELECTED_DEST) || enriched[0];
+          renderInspector(base, activeItem);
 
           wrap.querySelectorAll(".sort-btn").forEach((btn) => {
             btn.addEventListener("click", (e) => {
@@ -871,7 +906,7 @@
 
           wrap.querySelectorAll(".dest-row").forEach((tr) => {
             tr.addEventListener("click", () => {
-              SELECTED_DEST = tr.getAttribute("data-code");
+              SELECTED_DEST = tr.getAttribute("data-row-id");
               renderDestinations();
             });
           });
