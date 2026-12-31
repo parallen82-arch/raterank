@@ -207,21 +207,21 @@
         name: "Wise Business",
         persona: "SMB Importers",
         summary: "Multi-currency accounts and transparent FX conversion for supplier invoices.",
-        url: "" // Paste approved Partnerize https://prf.hn/click/... URL when live
+        url: ""
       },
       {
         id: "revolut-biz",
         name: "Revolut Business",
         persona: "FX & Card Spend",
         summary: "International transfers and corporate card controls.",
-        url: "" // Paste approved Impact URL when live
+        url: ""
       },
       {
         id: "airalo-esim",
         name: "Airalo",
         persona: "Frequent Flyers & Nomads",
         summary: "Regional and global travel eSIM data on arrival.",
-        url: "" // Paste approved Impact URL when live
+        url: ""
       }
     ];
 
@@ -231,12 +231,12 @@
       watchlist: loadWatchlist(),
       expandedEuro: false,
       fxDate: "-",
+      contextLoaded: false,
       rates: {},
-      context: { currencies: {}, countries: {}, partners: [] }
+      context: { currencies: {}, countries: {}, partners: [], macro_sources: "" }
     };
 
     function trackEvent(name, payload = {}) {
-      // Lightweight hook for aggregate/privacy-first analytics without cookies
       if (window.__rrEvents) window.__rrEvents.push({ name, payload, ts: Date.now() });
     }
 
@@ -264,16 +264,26 @@
       if (sel) state.selectedKey = sel;
     }
 
-    function verdictFromGap(gapPct) {
-      if (typeof gapPct !== "number" || Number.isNaN(gapPct)) {
-        return { label: "Reference", cls: "" };
+    function verdictFromMeta(meta) {
+      const gap = typeof meta?.ppp_gap_pct === "number" ? meta.ppp_gap_pct : null;
+      if (gap !== null && !Number.isNaN(gap)) {
+        if (gap <= -15) return { label: "Cheap vs PPP", cls: "good" };
+        if (gap >= 15) return { label: "Rich vs PPP", cls: "bad" };
+        return { label: "Near PPP", cls: "warn" };
       }
-      if (gapPct <= -15) return { label: "Cheap vs PPP", cls: "good" };
-      if (gapPct >= 15) return { label: "Rich vs PPP", cls: "bad" };
-      return { label: "Near PPP", cls: "warn" };
+      const cpi = typeof meta?.eu_hicp_all_yoy === "number"
+        ? meta.eu_hicp_all_yoy
+        : (typeof meta?.cpi_yoy_pct === "number" ? meta.cpi_yoy_pct : null);
+      if (cpi !== null && !Number.isNaN(cpi)) {
+        if (cpi >= 5) return { label: `CPI ${cpi.toFixed(1)}%`, cls: "bad" };
+        if (cpi <= 2.5) return { label: `CPI ${cpi.toFixed(1)}%`, cls: "good" };
+        return { label: `CPI ${cpi.toFixed(1)}%`, cls: "warn" };
+      }
+      return { label: "Reference", cls: "" };
     }
 
     async function loadData() {
+      state.contextLoaded = false;
       try {
         const ctxRes = await fetch("data/context.json", { cache: "no-store" });
         if (ctxRes.ok) {
@@ -282,8 +292,10 @@
             state.context = {
               currencies: ctxJson.currencies || {},
               countries: ctxJson.countries || {},
-              partners: Array.isArray(ctxJson.partners) ? ctxJson.partners : []
+              partners: Array.isArray(ctxJson.partners) ? ctxJson.partners : [],
+              macro_sources: ctxJson.macro_sources || ""
             };
+            state.contextLoaded = true;
           }
         }
       } catch {}
@@ -307,8 +319,12 @@
         state.selectedKey = `FX:${targets[0]}`;
       }
 
+      const macroStatus = state.contextLoaded
+        ? (state.context.macro_sources || "World Bank & Eurostat")
+        : "data/context.json not found yet (run Update Macro Context workflow)";
+
       document.getElementById("statusBanner").textContent =
-        `Base: ${state.base} · FX reference date: ${state.fxDate} · Macro: ${state.context.currencies?.[state.base]?.note || "World Bank & Eurostat"}`;
+        `Base: ${state.base} · FX reference date: ${state.fxDate} · Macro: ${macroStatus}`;
 
       renderAll(targets);
     }
@@ -341,7 +357,7 @@
         const spot = state.rates[code];
         const currMeta = state.context.currencies[code] || {};
         const gap = typeof currMeta.ppp_gap_pct === "number" ? currMeta.ppp_gap_pct : null;
-        const v = verdictFromGap(gap);
+        const v = verdictFromMeta(currMeta);
         const pinned = state.watchlist.includes(key);
 
         rows.push(`
@@ -359,7 +375,7 @@
             const cKey = `EUR:${c.iso3}`;
             const cMeta = state.context.countries[c.iso3] || {};
             const cGap = typeof cMeta.ppp_gap_pct === "number" ? cMeta.ppp_gap_pct : gap;
-            const cv = verdictFromGap(cGap);
+            const cv = verdictFromMeta(cMeta);
             rows.push(`
               <tr class="row-item sub-row ${state.selectedKey === cKey ? "active" : ""}" data-key="${cKey}" data-iso3="${c.iso3}">
                 <td></td>
