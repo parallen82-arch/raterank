@@ -312,7 +312,7 @@
           <label class="control-label" for="baseSelect">Home Currency</label>
           <select id="baseSelect"></select>
         </div>
-        <button class="ghost-btn" id="openMethodBtn" type="button">Methodology</button>
+        <button class="ghost-btn" id="openBtn" type="button">Methodology</button>
       </div>
     </header>
 
@@ -473,6 +473,7 @@
     <div class="modal-body">
       <h3>Methodology &amp; Disclosures</h3>
       <p><strong>FX Score &amp; Trend:</strong> Scores reflect how favorable a destination's current exchange rate is relative to its recent historical range, using end-of-day reference rates from Frankfurter API v2. The model combines a log Z-score valuation signal with 50-day and 200-day moving average trends (<strong>UP</strong>, <strong>FLAT</strong>, or <strong>DOWN</strong>).</p>
+      <p><strong>Currency Leaderboard:</strong> Ranks each currency by its average FX score across all tracked pairs in the matrix, showing broad strength or weakness rather than a single corridor. The <strong>Trend</strong> badge reflects the consensus direction across that currency&rsquo;s pairs (<strong>UP</strong> when more than 15% net are trending higher, <strong>DOWN</strong> when more than 15% net are trending lower, and <strong>FLAT</strong> otherwise). Click any row to set it as your home currency.</p>
       <p><strong>1-Year Rank:</strong> Shows where today's score sits between the corridor's best and worst readings over the past 365 days, alongside its 1-year mean.</p>
       <p><strong>Purchasing Power (PPP) &amp; Verdict Badges:</strong> PPP compares a destination's Big Mac price converted at today's spot rate against your home currency benchmark (<em>The Economist</em>, CC BY 4.0, rolled forward daily with FX). The <strong>Verdict</strong> combines two thresholds: <em>FX timing</em> (Score &ge; +0.5 = Favourable FX, &le; &minus;0.5 = Unfavourable FX) and <em>local cost</em> (PPP &le; &minus;10% = Lower local cost, &ge; +10% = Higher local cost).</p>
       <table class="verdict-table" aria-label="Verdict matrix">
