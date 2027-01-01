@@ -9,8 +9,8 @@ SCORES_PATH = Path("public/data/scores.json")
 CONTEXT_PATH = Path("public/data/context.json")
 PUBLIC_DIR = Path("public")
 
-# Highest-intent corridors for travel, remote work, and SME invoicing
-TARGET_CORRIDORS = [
+# Highest-intent currency pairs for travel, remote work, and SME invoicing
+TARGET_PAIRS = [
     ("GBP", "USD"), ("GBP", "EUR"), ("GBP", "JPY"), ("GBP", "PLN"),
     ("GBP", "RON"), ("GBP", "THB"), ("GBP", "VND"), ("GBP", "CHF"),
     ("GBP", "AUD"), ("GBP", "CAD"), ("GBP", "SGD"), ("GBP", "IDR"),
@@ -49,13 +49,13 @@ def get_verdict(score: float, ppp_rel: int | None) -> str:
     return "Neutral"
 
 
-def calc_menu_math(spot: float, dest: str) -> str:
+def calc_rule_of_thumb(spot: float, dest: str) -> str:
     recip = 1.0 / spot
     if 0.05 <= recip <= 2:
-        return f"Multiply {dest} prices by ~{recip:.2f} (take ~{round(recip * 100)}%)"
+        return f"~{recip:.2f}x {dest} price (about {round(recip * 100)}%)"
     if recip > 2:
-        return f"Multiply {dest} prices by ~{recip:,.1f}"
-    return f"Divide {dest} prices by ~{round(spot):,}"
+        return f"~{recip:,.1f}x {dest} price"
+    return f"{dest} price / ~{round(spot):,}"
 
 
 def compute_ppp_rel(base: str, dest: str, currencies: dict) -> int | None:
@@ -81,7 +81,7 @@ def main() -> None:
 
     sitemap_urls = [f"{SITE_URL}/"]
 
-    for base, dest in TARGET_CORRIDORS:
+    for base, dest in TARGET_PAIRS:
         rows = rankings.get(base, [])
         match = next((r for r in rows if (r.get("code") or r.get("currency")) == dest), None)
         if not match:
@@ -95,7 +95,7 @@ def main() -> None:
         ppp_rel = compute_ppp_rel(base, dest, currencies)
         verdict = get_verdict(score, ppp_rel)
         recip = 1.0 / spot
-        menu_math = calc_menu_math(spot, dest)
+        rule_of_thumb = calc_rule_of_thumb(spot, dest)
         ppp_line = (
             f"{ppp_rel:+d}% vs {base} (Big Mac PPP)" if ppp_rel is not None else "No Big Mac PPP data"
         )
@@ -111,11 +111,11 @@ def main() -> None:
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{base} to {dest}: FX Timing, PPP Gap &amp; Menu Math | RateRank</title>
-  <meta name="description" content="{base} to {dest} reference rate {spot:.4f} ({verdict}). {ppp_line}. Quick travel math: {menu_math}." />
+  <title>{base}/{dest} Exchange Rate, PPP Gap &amp; Converter | RateRank</title>
+  <meta name="description" content="{base}/{dest} reference rate {spot:.4f} ({verdict}). {ppp_line}. Quick check: {rule_of_thumb}." />
   <link rel="canonical" href="{page_url}" />
-  <meta property="og:title" content="{base} to {dest} — {verdict} | RateRank" />
-  <meta property="og:description" content="1 {base} = {spot:.4f} {dest} | {ppp_line} | {menu_math}." />
+  <meta property="og:title" content="{base}/{dest} — {verdict} | RateRank" />
+  <meta property="og:description" content="1 {base} = {spot:.4f} {dest} | {ppp_line} | {rule_of_thumb}." />
   <meta property="og:url" content="{page_url}" />
   <style>
     body {{ font-family: Inter, -apple-system, sans-serif; background: #f3f5f8; color: #0f172a; margin: 0; padding: 2rem 1rem; }}
@@ -131,15 +131,15 @@ def main() -> None:
 <body>
   <main class="card">
     <span class="badge">{verdict}</span>
-    <h1>{base} to {dest} ({NAMES.get(base, base)} &rarr; {NAMES.get(dest, dest)})</h1>
-    <p>Updated {today} using indicative end-of-day reference rates (Frankfurter API v2) and Big Mac PPP (&copy; The Economist, CC BY 4.0).</p>
+    <h1>{base}/{dest} ({NAMES.get(base, base)} &rarr; {NAMES.get(dest, dest)})</h1>
+    <p>Updated {today} using indicative daily reference rates (Frankfurter API v2) and Big Mac PPP (&copy; The Economist, CC BY 4.0).</p>
     <div class="grid">
       <div class="box"><div class="k">Spot Reference</div><div class="v">1 {base} = {spot:.4f} {dest}</div></div>
       <div class="box"><div class="k">Reciprocal</div><div class="v">1 {dest} = {recip:.4f} {base}</div></div>
       <div class="box"><div class="k">FX Score / Trend</div><div class="v">{score:.2f} &middot; {trend}</div></div>
       <div class="box"><div class="k">Purchasing Power</div><div class="v">{ppp_line}</div></div>
     </div>
-    <p><strong>Travel Menu Math:</strong> {menu_math}.</p>
+    <p><strong>Quick check:</strong> {rule_of_thumb}.</p>
     <a class="cta" href="/?base={base}&dest={dest}">Open Full Converter &amp; Inspector &rarr;</a>
   </main>
 </body>
@@ -147,7 +147,6 @@ def main() -> None:
 """
         (out_dir / "index.html").write_text(html, encoding="utf-8")
 
-    # Write sitemap.xml
     urls_xml = "\n".join(
         f"  <url><loc>{u}</loc><lastmod>{today}</lastmod><changefreq>daily</changefreq></url>"
         for u in sitemap_urls
@@ -157,12 +156,11 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    # Write robots.txt
     (PUBLIC_DIR / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n",
         encoding="utf-8",
     )
-    print(f"Generated {len(sitemap_urls) - 1} corridor pages, sitemap.xml, and robots.txt.")
+    print(f"Generated {len(sitemap_urls) - 1} pair pages, sitemap.xml, and robots.txt.")
 
 
 if __name__ == "__main__":
